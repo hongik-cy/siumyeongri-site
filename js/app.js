@@ -6,7 +6,7 @@
 
   // Paste the live checkout link here at launch (Lemon Squeezy or Gumroad).
   // While it is empty the call-to-action shows a launch note instead of leaving the site.
-  var CHECKOUT_URL = "";
+  var CHECKOUT_URL = "https://siumyeongri.gumroad.com/l/saju-master-report";
 
   var C = window.SAJU_CONTENT;
   var S = window.Saju;
