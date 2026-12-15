@@ -52,6 +52,39 @@
     { han: "亥", roman: "Hai", animal: "Pig", element: "water", hidden: [8, 0] }
   ];
 
+  // Ten gods: the relation of another stem to the day master.
+  // BI 比肩 JIE 劫財 SI 食神 SH 傷官 PC 偏財 ZC 正財 QS 七殺 ZG 正官 PY 偏印 ZY 正印
+  var TEN_GOD_HAN = { BI: "比肩", JIE: "劫財", SI: "食神", SH: "傷官", PC: "偏財",
+                      ZC: "正財", QS: "七殺", ZG: "正官", PY: "偏印", ZY: "正印" };
+  var TEN_GOD_EN = { BI: "Friend", JIE: "Rob Wealth", SI: "Eating God", SH: "Hurting Officer",
+                     PC: "Indirect Wealth", ZC: "Direct Wealth", QS: "Seven Killings",
+                     ZG: "Direct Officer", PY: "Indirect Resource", ZY: "Direct Resource" };
+
+  function tenGod(dayStem, otherStem) {
+    var dEl = STEMS[dayStem].element, oEl = STEMS[otherStem].element;
+    var same = STEMS[dayStem].yang === STEMS[otherStem].yang;
+    if (oEl === dEl) return same ? "BI" : "JIE";
+    if (GENERATES[dEl] === oEl) return same ? "SI" : "SH";
+    if (CONTROLS[dEl] === oEl) return same ? "PC" : "ZC";
+    if (CONTROLS[oEl] === dEl) return same ? "QS" : "ZG";
+    return same ? "PY" : "ZY";
+  }
+
+  // weight of the hidden stems of one branch (main qi first)
+  function hiddenWeights(n) {
+    if (n >= 3) return [0.6, 0.25, 0.15];
+    if (n === 2) return [0.7, 0.3];
+    return [1.0];
+  }
+
+  // 空亡: the two branches a sexagenary decade leaves empty
+  function voidBranches(index) {
+    var head = ((index - index % 10) % 60 + 60) % 60, filled = {}, out = [];
+    for (var k = 0; k < 10; k++) filled[(head + k) % 12] = true;
+    for (var b = 0; b < 12; b++) if (!filled[b]) out.push(b);
+    return out;
+  }
+
   var ELEMENTS = ["wood", "fire", "earth", "metal", "water"];
   var ELEMENT_HAN = { wood: "木", fire: "火", earth: "土", metal: "金", water: "水" };
   var ELEMENT_EN = { wood: "Wood", fire: "Fire", earth: "Earth", metal: "Metal", water: "Water" };
@@ -219,11 +252,15 @@
 
   // ------------------------------------------------------------ pillars
 
-  function pillar(stemIdx, branchIdx) {
+  function pillar(stemIdx, branchIdx, dayStem) {
     var s = STEMS[stemIdx], b = BRANCHES[branchIdx];
+    var idx = -1;
+    for (var i = 0; i < 60; i++) { if (i % 10 === stemIdx && i % 12 === branchIdx) { idx = i; break; } }
+    var main = b.hidden[0];            // 본기 — the qi a branch is named for
     return {
       stem: stemIdx,
       branch: branchIdx,
+      index: idx,
       han: s.han + b.han,
       stemHan: s.han, branchHan: b.han,
       stemRoman: s.roman, branchRoman: b.roman,
@@ -232,6 +269,11 @@
       branchElement: b.element,
       animal: b.animal,
       yang: s.yang,
+      // the day stem is the reader itself, never a god of its own
+      stemGod: dayStem === undefined ? null : (stemIdx === dayStem ? "DM" : tenGod(dayStem, stemIdx)),
+      branchGod: dayStem === undefined ? null : tenGod(dayStem, main),
+      branchGodStem: main,
+      void: idx < 0 ? [] : voidBranches(idx).map(function (x) { return BRANCHES[x].han; }),
       hidden: b.hidden.slice()
     };
   }
@@ -243,10 +285,10 @@
     list.forEach(function (p) {
       v[p.stemElement] += 1;
       v[p.branchElement] += 1;
-      // hidden stems in the branch, primary root weighs most
-      var w = [0.6, 0.25, 0.15];
+      // hidden stems in the branch, main qi weighs most
+      var w = hiddenWeights(p.hidden.length);
       p.hidden.forEach(function (si, i) {
-        h[STEMS[si].element] += w[Math.min(i, 2)];
+        h[STEMS[si].element] += w[Math.min(i, w.length - 1)];
       });
     });
     return { visible: v, hidden: h, totalVisible: list.length * 2, pillarCount: list.length };
@@ -267,7 +309,7 @@
   }
 
   // Luck cycles (daewoon): direction and starting age
-  function luckCycles(yearPillar, monthPillar, gender, jdUT, lambda) {
+  function luckCycles(yearPillar, monthPillar, gender, jdUT, lambda, tz) {
     var yangYear = yearPillar.yang;
     var forward = (gender === "male") ? yangYear : !yangYear;
     // distance to the boundary 節 in the relevant direction
@@ -278,10 +320,17 @@
     var guess = jdUT + wrap180(boundaryDeg - lambda) / 0.9856473;
     var boundaryJD = solveTerm(0, boundaryDeg, guess);
     var days = Math.abs(boundaryJD - jdUT);
-    var years = days / 3; // 3 days = 1 year
-    var startAge = Math.floor(years);
-    var startMonths = Math.round((years - startAge) * 12);
+    // 3 days = 1 year on a continuous scale (三命通會 / 정확한 대운).
+    // 19d 6h 25m -> 6.42 years -> the first luck pillar starts 6 years 154 days after birth.
+    var exactYears = days / 3;
+    var startYears = exactYears;
+    var startAge = Math.floor(startYears);
+    var startMonths = Math.round((startYears - startAge) * 12);
     if (startMonths === 12) { startAge += 1; startMonths = 0; }
+    var daewoonSu = Math.round(startYears * 10) / 10;
+    // the whole years count as 365 days each, the remainder as a solar-year fraction
+    // (19일 6시간 25분 -> 6년 + 154일 7시간 -> 1979-05-19, as 명리보감 prints it)
+    var startJD = jdUT + startAge * 365 + (startYears - startAge) * 365.2425;
     // sexagenary index of the month pillar
     var mIndex = -1;
     for (var i = 0; i < 60; i++) {
@@ -291,10 +340,19 @@
     var pillars = [];
     for (var n = 0; n < 8; n++) {
       var ix = ((firstIdx + n * (forward ? 1 : -1)) % 60 + 60) % 60;
-      pillars.push({ index: ix, stem: ix % 10, branch: ix % 12, startAge: startAge + n * 10, han: STEMS[ix % 10].han + BRANCHES[ix % 12].han });
+      var pJD = startJD + n * 10 * 365.2425;
+      var pDate = jdToDate(pJD, tz === undefined ? 9 : tz);
+      pillars.push({ index: ix, stem: ix % 10, branch: ix % 12,
+                     startAge: startAge + n * 10, startAgeExact: Math.round((startYears + n * 10) * 10) / 10,
+                     startYear: pDate.year, startDate: pDate,
+                     han: STEMS[ix % 10].han + BRANCHES[ix % 12].han });
     }
     return {
       forward: forward, startAge: startAge, startMonths: startMonths,
+      startYears: Math.round(startYears * 1000) / 1000, daewoonSu: daewoonSu,
+      boundaryDays: Math.round(days * 100) / 100, exactYears: Math.round(exactYears * 100) / 100,
+      startJD: startJD, startDate: jdToDate(startJD, tz === undefined ? 9 : tz),
+      monthIndex: mIndex, firstIndex: firstIdx,
       boundary: TERMS.filter(function (t) { return t.deg === boundaryDeg; })[0] || null,
       boundaryJD: boundaryJD, pillars: pillars
     };
@@ -338,6 +396,14 @@
     }
 
     var pillars = { year: yearPillar, month: monthPillar, day: dayPillar, hour: hourPillar };
+    // every stem is read against the day master; the day stem is the reader itself
+    var dmStem = dayPillar.stem;
+    ["year", "month", "day", "hour"].forEach(function (k) {
+      var p = pillars[k];
+      if (!p) return;
+      p.stemGod = (k === "day") ? "DM" : tenGod(dmStem, p.stem);
+      p.branchGod = tenGod(dmStem, p.branchGodStem);
+    });
     var counts = elementCounts(pillars);
     var vis = counts.visible;
     var maxE = ELEMENTS[0], minE = ELEMENTS[0];
@@ -355,7 +421,7 @@
     var wealth = CONTROLS[dmElement];
     var power = ELEMENTS.filter(function (e) { return CONTROLS[e] === dmElement; })[0];
 
-    var luck = luckCycles(yearPillar, monthPillar, input.gender || "male", jdUT, lambda);
+    var luck = luckCycles(yearPillar, monthPillar, input.gender || "male", jdUT, lambda, tz);
 
     // does a solar term turn inside this local civil day?
     var termOnBirthDay = null;
@@ -398,6 +464,16 @@
       },
       season: season,
       monthTerm: monthTerm,
+      monthCommand: (function () {
+        var main = BRANCHES[monthBranch].hidden[0];
+        return { stem: main, han: STEMS[main].han, roman: STEMS[main].roman,
+                 element: STEMS[main].element, god: tenGod(dmStem, main) };
+      })(),
+      voids: ["year", "day"].map(function (k) {
+        var p = pillars[k];
+        return { pillar: k, han: p.han, branches: p.void };
+      }),
+      tenGodHan: TEN_GOD_HAN, tenGodEn: TEN_GOD_EN,
       termOnBirthDay: termOnBirthDay,
       luck: luck
     };
@@ -411,6 +487,8 @@
     jdToDate: jdToDate,
     jdn: jdn,
     deltaT: deltaT,
+    tenGod: tenGod,
+    voidBranches: voidBranches,
     STEMS: STEMS, BRANCHES: BRANCHES, ELEMENTS: ELEMENTS, TERMS: TERMS,
     ELEMENT_HAN: ELEMENT_HAN, ELEMENT_EN: ELEMENT_EN,
     GENERATES: GENERATES, CONTROLS: CONTROLS
