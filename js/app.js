@@ -116,19 +116,23 @@
     dateInput.hidden = on;
     leapWrap.hidden = !on;
     dateLabel.setAttribute("for", on ? "lunar-y" : "birth-date");
+    leapBox.checked = false;   // 토글할 때마다 평달에서 시작한다(윤달은 사용자가 직접 체크)
     if (on) {
-      // 양력 칸에 날짜가 있으면 그 날의 음력으로 맞춰 준다
+      // 양력 칸에 적힌 연·월·일 숫자를 그대로 음력 칸으로 옮긴다 (환산하지 않는다)
       var p = dateInput.value ? dateInput.value.split("-").map(Number) : null;
-      var l = p ? LUN.solarToLunar(p[0], p[1], p[2]) : null;
-      if (l) {
-        lunarY.value = String(l.year); lunarM.value = String(l.month);
-        syncLeap(); leapBox.checked = l.leap && !leapBox.disabled;
-        syncDays(); lunarD.value = String(l.day);
+      if (p && p[0] >= LUN.FIRST && p[0] <= LUN.LAST) {
+        lunarY.value = String(p[0]);
+        lunarM.value = String(p[1]);
+        syncLeap();
+        syncDays();
+        var len = LUN.monthLength(p[0], p[1], false) || 30;   // 그 음력 달의 실제 일수
+        lunarD.value = String(Math.min(p[2], len));           // 달 길이를 넘으면 말일로 클램프
       } else { syncLeap(); syncDays(); }
     } else {
-      var s = LUN.lunarToSolar(+lunarY.value, +lunarM.value, +lunarD.value, leapBox.checked);
-      if (s) dateInput.value = s.year + "-" + pad(s.month) + "-" + pad(s.day);
-      leapBox.checked = false;
+      // 음력 칸에 고른 연·월·일 숫자를 그대로 양력 칸에 넣는다 (환산하지 않는다)
+      var ly = +lunarY.value, lm = +lunarM.value, ld = +lunarD.value;
+      var solarLen = new Date(ly, lm, 0).getDate();           // 그 양력 달의 실제 일수
+      dateInput.value = ly + "-" + pad(lm) + "-" + pad(Math.min(ld, solarLen));
     }
   }
 
