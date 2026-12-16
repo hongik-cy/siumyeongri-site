@@ -464,3 +464,39 @@ input[type="time"]:disabled { opacity: .45; }
 .sample { margin: 1.5rem 0 0; padding: 1.1rem 1.2rem; border-left: 2px solid var(--gold-soft); background: var(--paper); }
 .sample figcaption { font-family: var(--sans); font-size: .62rem; letter-spacing: .16em; text-transform: uppercase; color: var(--ink-faint); margin-bottom: .6rem; }
 .sample blockquote { margin: 0; font-size: .93rem; line-height: 1.7; color: var(--ink-soft); font-style: italic; }
+
+/* ── 언어 전환 · 음력 입력 · 양력/음력 병기 (2026-12-16) ───────── */
+.head-end { display: flex; align-items: center; gap: 1.4rem; }
+.lang-switch { display: inline-flex; align-items: center; font-family: var(--sans); font-size: .78rem; letter-spacing: .04em; white-space: nowrap; }
+.lang-switch button {
+  background: none; border: 0; padding: .35rem .15rem; margin: 0; cursor: pointer;
+  font: inherit; color: var(--ink-faint); border-bottom: 1px solid transparent;
+}
+.lang-switch button + button::before { content: "|"; color: var(--line); margin: 0 .45rem; display: inline-block; }
+.lang-switch button[aria-pressed="true"] { color: var(--ink); font-weight: 600; }
+.lang-switch button[aria-pressed="true"] span { border-bottom: 2px solid var(--gold); padding-bottom: 1px; }
+.lang-switch button:focus-visible { outline: 2px solid var(--gold-soft); outline-offset: 2px; }
+@media (max-width: 480px) {
+  .head-inner { gap: .5rem; }
+  .brand { gap: .45rem; }
+  .seal { transform: scale(.88); }
+  .brand-text { font-size: .78rem; letter-spacing: .06em; }
+  .brand-text em { font-size: .82rem; }
+  .lang-switch { font-size: .74rem; }
+  .lang-switch button + button::before { margin: 0 .3rem; }
+}
+@media (max-width: 340px) { .brand-text em { display: none; } }
+
+.date-modes { display: flex; flex-wrap: wrap; gap: 0 1.2rem; }
+.date-modes .check { margin-top: .2rem; }
+.check input:disabled + span { color: var(--line); cursor: not-allowed; }
+.lunar-pick { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: .5rem; }
+.lunar-pick[hidden] { display: none; }
+input[type="date"][hidden] { display: none; }
+
+.date-basis { margin: -.2rem 0 .5rem; color: var(--ink); letter-spacing: .01em; }
+.date-basis .db-sep { color: var(--gold); margin: 0 .5rem; }
+.date-basis .db-note { color: var(--ink-faint); margin-left: .4rem; }
+.pillar-order { font-size: .78rem; color: var(--ink-faint); margin: -.6rem 0 .9rem; font-family: var(--sans); letter-spacing: .02em; }
+html[lang="ko"] .pillar-el, html[lang="ko"] .pillar-label, html[lang="ko"] .dm-glyph .el, html[lang="ko"] .pillar-roman { letter-spacing: .02em; }
+.check[hidden] { display: none; }

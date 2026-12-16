@@ -15,20 +15,26 @@
 </head>
 <body>
 
-<a class="skip" href="#cast">Skip to the chart</a>
+<a class="skip" href="#cast" data-i18n="skip">Skip to the chart</a>
 
 <header class="site-head">
   <div class="wrap head-inner">
-    <a class="brand" href="#top" aria-label="Siu Myeongri · 사주팔자 home">
-      <span class="seal" aria-hidden="true">四柱</span>
-      <span class="brand-text">SIU MYEONGRI <em>· 사주팔자</em></span>
+    <a class="brand" href="#top" aria-label="Siu Myeongri · 사주팔자 home" data-i18n-attr="aria-label:brand.aria">
+      <span class="seal notranslate" aria-hidden="true" translate="no">四柱</span>
+      <span class="brand-text notranslate" translate="no">SIU MYEONGRI <em>· 사주팔자</em></span>
     </a>
-    <nav class="site-nav" aria-label="Sections">
-      <a href="#cast">Free chart</a>
-      <a href="#full">Full report</a>
-      <a href="#method">Method</a>
-      <a href="#faq">Questions</a>
-    </nav>
+    <div class="head-end">
+      <nav class="site-nav" aria-label="Sections" data-i18n-attr="aria-label:nav.aria">
+        <a href="#cast" data-i18n="nav.free">Free chart</a>
+        <a href="#full" data-i18n="nav.full">Full report</a>
+        <a href="#method" data-i18n="nav.method">Method</a>
+        <a href="#faq" data-i18n="nav.faq">Questions</a>
+      </nav>
+      <div class="lang-switch notranslate" translate="no" role="group" aria-label="Language / 언어">
+        <button type="button" data-lang="en" aria-pressed="true" lang="en"><span>EN</span></button>
+        <button type="button" data-lang="ko" aria-pressed="false" lang="ko"><span>한국어</span></button>
+      </div>
+    </div>
   </div>
 </header>
 
@@ -38,26 +44,26 @@
   <section class="hero">
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <p class="eyebrow">Korean Four Pillars · 사주팔자 · 四柱八字</p>
-        <h1>Your life,<br>written in four pillars.</h1>
-        <p class="lede">
+        <p class="eyebrow" data-i18n-html="hero.eyebrow">Korean Four Pillars · 사주팔자 · <span class="notranslate" translate="no">四柱八字</span></p>
+        <h1 data-i18n-html="hero.h1">Your life,<br>written in four pillars.</h1>
+        <p class="lede" data-i18n="hero.lede">
           Saju reads the sky you were born under as four characters — year, month, day, hour —
           and unfolds what they say about how you are built. Most sites guess the month.
           This one solves for the Sun's true longitude, so your chart changes at the exact
           minute a solar term turns.
         </p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="#cast">Cast my chart — free</a>
-          <a class="btn btn-ghost" href="#full">See the $19 report</a>
+          <a class="btn btn-primary" href="#cast" data-i18n="hero.cta">Cast my chart — free</a>
+          <a class="btn btn-ghost" href="#full" data-i18n="hero.cta2">See the $19 report</a>
         </div>
         <ul class="hero-facts">
-          <li><b>24 solar terms</b> solved to the minute, 1900–2100</li>
-          <li><b>Nothing stored</b> — your birth data is calculated in your browser</li>
-          <li><b>Two minutes</b> from birth date to a full four-pillar reading</li>
+          <li data-i18n-html="hero.f1"><b>24 solar terms</b> solved to the minute, 1900–2100</li>
+          <li data-i18n-html="hero.f2"><b>Nothing stored</b> — your birth data is calculated in your browser</li>
+          <li data-i18n-html="hero.f3"><b>Two minutes</b> from birth date to a full four-pillar reading</li>
         </ul>
       </div>
 
-      <div class="hero-art" aria-hidden="true">
+      <div class="hero-art notranslate" aria-hidden="true" translate="no">
         <div class="ink-disc">
           <span class="ink-char c1">子</span>
           <span class="ink-char c2">午</span>
@@ -65,7 +71,7 @@
           <span class="ink-char c4">酉</span>
           <span class="ink-center">四柱</span>
         </div>
-        <p class="hero-caption">A chart is a portrait drawn in elements —<br>not a verdict.</p>
+        <p class="hero-caption" data-i18n-html="hero.caption">A chart is a portrait drawn in elements —<br>not a verdict.</p>
       </div>
     </div>
   </section>
@@ -75,65 +81,80 @@
     <div class="wrap">
       <div class="form-card">
         <div class="form-head">
-          <p class="eyebrow">Step one</p>
-          <h2>Cast your chart</h2>
-          <p class="small">Your birth date and time are used for this calculation only. Nothing is sent anywhere.</p>
+          <p class="eyebrow" data-i18n="form.eyebrow">Step one</p>
+          <h2 data-i18n="form.title">Cast your chart</h2>
+          <p class="small" data-i18n="form.privacy">Your birth date and time are used for this calculation only. Nothing is sent anywhere.</p>
         </div>
 
         <form id="chart-form" novalidate>
           <div class="field">
-            <label for="birth-date">Birth date</label>
+            <label for="birth-date" id="birth-date-label" data-i18n="form.date">Birth date</label>
             <input type="date" id="birth-date" name="birth-date" min="1900-01-01" max="2100-12-31" required>
-            <p class="hint">As written on your birth record, local calendar.</p>
+            <div class="lunar-pick" id="lunar-pick" hidden>
+              <select id="lunar-y" aria-label="Lunar year" data-i18n-attr="aria-label:form.lunarY"></select>
+              <select id="lunar-m" aria-label="Lunar month" data-i18n-attr="aria-label:form.lunarM"></select>
+              <select id="lunar-d" aria-label="Lunar day" data-i18n-attr="aria-label:form.lunarD"></select>
+            </div>
+            <div class="date-modes">
+              <label class="check" for="date-lunar">
+                <input type="checkbox" id="date-lunar" name="date-lunar">
+                <span data-i18n="form.lunar">Lunar (음력)</span>
+              </label>
+              <label class="check" for="date-leap" id="date-leap-wrap" hidden>
+                <input type="checkbox" id="date-leap" name="date-leap" disabled>
+                <span data-i18n="form.leap">Leap month (윤달)</span>
+              </label>
+            </div>
+            <p class="hint" id="date-hint" data-i18n="form.dateHint">Solar (Gregorian) by default. Tick Lunar (음력) if your birth record uses the Korean lunar calendar.</p>
           </div>
 
           <div class="field">
-            <label for="birth-time">Birth time</label>
+            <label for="birth-time" data-i18n="form.time">Birth time</label>
             <input type="time" id="birth-time" name="birth-time" value="12:00">
             <label class="check" for="time-unknown">
               <input type="checkbox" id="time-unknown" name="time-unknown">
-              <span>I don't know my birth time</span>
+              <span data-i18n="form.unknown">I don't know my birth time</span>
             </label>
             <p class="hint" id="time-hint">The hour pillar needs the clock time. Without it we read three pillars and hold the fourth open.</p>
           </div>
 
           <div class="field">
-            <span class="label">Gender</span>
-            <div class="segmented" role="radiogroup" aria-label="Gender">
-              <label><input type="radio" name="gender" value="female" checked><span>Female</span></label>
-              <label><input type="radio" name="gender" value="male"><span>Male</span></label>
+            <span class="label" data-i18n="form.gender">Gender</span>
+            <div class="segmented" role="radiogroup" aria-label="Gender" data-i18n-attr="aria-label:form.gender">
+              <label><input type="radio" name="gender" value="female" checked><span data-i18n="form.female">Female</span></label>
+              <label><input type="radio" name="gender" value="male"><span data-i18n="form.male">Male</span></label>
             </div>
-            <p class="hint">Sets the direction of your ten-year luck cycles (daewoon).</p>
+            <p class="hint" data-i18n="form.genderHint">Sets the direction of your ten-year luck cycles (daewoon).</p>
           </div>
 
           <div class="field">
-            <label for="tz">Time zone of your birth time</label>
+            <label for="tz" data-i18n="form.tz">Time zone of your birth time</label>
             <select id="tz" name="tz">
-              <option value="9" selected>Seoul · Korea (UTC+9)</option>
-              <option value="8">Taipei / Beijing / Singapore (UTC+8)</option>
-              <option value="10">Sydney (UTC+10)</option>
-              <option value="7">Bangkok / Jakarta (UTC+7)</option>
-              <option value="5.5">India (UTC+5:30)</option>
-              <option value="4">Dubai (UTC+4)</option>
-              <option value="1">Paris / Berlin (UTC+1)</option>
-              <option value="0">London (UTC+0)</option>
-              <option value="-3">São Paulo (UTC−3)</option>
-              <option value="-5">New York (UTC−5)</option>
-              <option value="-6">Chicago (UTC−6)</option>
-              <option value="-7">Denver (UTC−7)</option>
-              <option value="-8">Los Angeles (UTC−8)</option>
-              <option value="-10">Honolulu (UTC−10)</option>
+              <option value="9" selected data-i18n="tz.9">Seoul · Korea (UTC+9)</option>
+              <option value="8" data-i18n="tz.8">Taipei / Beijing / Singapore (UTC+8)</option>
+              <option value="10" data-i18n="tz.10">Sydney (UTC+10)</option>
+              <option value="7" data-i18n="tz.7">Bangkok / Jakarta (UTC+7)</option>
+              <option value="5.5" data-i18n="tz.5_5">India (UTC+5:30)</option>
+              <option value="4" data-i18n="tz.4">Dubai (UTC+4)</option>
+              <option value="1" data-i18n="tz.1">Paris / Berlin (UTC+1)</option>
+              <option value="0" data-i18n="tz.0">London (UTC+0)</option>
+              <option value="-3" data-i18n="tz.m3">São Paulo (UTC−3)</option>
+              <option value="-5" data-i18n="tz.m5">New York (UTC−5)</option>
+              <option value="-6" data-i18n="tz.m6">Chicago (UTC−6)</option>
+              <option value="-7" data-i18n="tz.m7">Denver (UTC−7)</option>
+              <option value="-8" data-i18n="tz.m8">Los Angeles (UTC−8)</option>
+              <option value="-10" data-i18n="tz.m10">Honolulu (UTC−10)</option>
             </select>
-            <p class="hint">Enter your time as the clock showed it. Daylight saving is not applied — the classical chart is cast from local clock time.</p>
+            <p class="hint" data-i18n="form.tzHint">Enter your time as the clock showed it. Daylight saving is not applied — the classical chart is cast from local clock time.</p>
           </div>
 
-          <button class="btn btn-primary btn-block" type="submit">Reveal my chart</button>
+          <button class="btn btn-primary btn-block" type="submit" data-i18n="form.submit">Reveal my chart</button>
           <p class="form-error" id="form-error" role="alert" hidden></p>
         </form>
       </div>
 
       <p class="form-aside">
-        Try it with a sample: <button type="button" class="linkish" data-sample="1990-06-15">15 June 1990, 14:30</button>
+        <span data-i18n="form.sample">Try it with a sample:</span> <button type="button" class="linkish" data-sample="1990-06-15" data-i18n="form.sampleDate">15 June 1990, 14:30</button>
       </p>
     </div>
   </section>
@@ -145,11 +166,13 @@
       <header class="results-head">
         <p class="eyebrow" id="result-eyebrow">Your chart</p>
         <h2 id="result-title">The chart</h2>
+        <p class="small date-basis notranslate" id="result-dates" translate="no"></p>
         <p class="small" id="result-sub"></p>
       </header>
 
-      <!-- four pillars -->
-      <div class="pillars" id="pillars"></div>
+      <!-- four pillars: 전통 표기대로 왼쪽부터 시주·일주·월주·년주 -->
+      <p class="pillar-order" id="pillar-order" data-i18n="pillars.order">Traditional order: read right to left, Year · Month · Day · Hour</p>
+      <div class="pillars" id="pillars" role="group" aria-label="Four pillars, from the left: Hour, Day, Month, Year" data-i18n-attr="aria-label:pillars.aria"></div>
 
       <!-- day master -->
       <article class="daymaster" id="daymaster"></article>
@@ -157,24 +180,24 @@
       <div class="two-col">
         <!-- elements -->
         <article class="panel" id="elements-panel">
-          <p class="eyebrow">Five elements</p>
-          <h3>The balance of your chart</h3>
+          <p class="eyebrow" data-i18n="el.eyebrow">Five elements</p>
+          <h3 data-i18n="el.title">The balance of your chart</h3>
           <div id="element-chart" class="element-chart"></div>
           <p class="small element-note" id="element-note"></p>
         </article>
 
         <!-- season / structure teaser -->
         <article class="panel" id="season-panel">
-          <p class="eyebrow">Season &amp; rooting</p>
-          <h3>Where your day master stands</h3>
+          <p class="eyebrow" data-i18n="season.eyebrow">Season &amp; rooting</p>
+          <h3 data-i18n="season.title">Where your day master stands</h3>
           <div id="season-body"></div>
         </article>
       </div>
 
       <!-- 2027 -->
       <article class="year-ahead" id="year-ahead">
-        <p class="eyebrow">A first look</p>
-        <h3>2027 · 丁未 — the Fire Goat</h3>
+        <p class="eyebrow" data-i18n="year.eyebrow">A first look</p>
+        <h3 data-i18n-html="year.title">2027 · <span class="notranslate" translate="no">丁未</span> — the Fire Goat</h3>
         <div id="year-ahead-body"></div>
       </article>
 
@@ -182,38 +205,38 @@
       <article class="report-cta" id="full">
         <div class="report-cta-inner">
           <div class="report-intro">
-            <p class="eyebrow">The full master report</p>
-            <h3><span class="price">$19</span> · nineteen pages, written from your chart alone</h3>
-            <p>
+            <p class="eyebrow" data-i18n="report.eyebrow">The full master report</p>
+            <h3 data-i18n-html="report.title"><span class="price">$19</span> · nineteen pages, written from your chart alone</h3>
+            <p data-i18n="report.body">
               The free chart above shows what you are made of. The report reads it the way a
               classical Korean reading does: which element your chart needs, where your strength
               actually sits, and how 2027's twelve months meet it.
             </p>
             <ul class="includes">
-              <li>Your complete chart, with hidden stems in every branch</li>
-              <li>The useful god (用神) reading: which element your chart needs</li>
-              <li>Work, money, and the shape of your ambition</li>
-              <li>How you love, and what you need from a partner</li>
-              <li>All twelve months of 2027, one by one</li>
-              <li>Your ten-year luck cycles from birth to your eighties</li>
-              <li>A nineteen-page printable PDF, laid out like a book page</li>
+              <li data-i18n="report.i1">Your complete chart, with hidden stems in every branch</li>
+              <li data-i18n-html="report.i2">The useful god (<span class="notranslate" translate="no">用神</span>) reading: which element your chart needs</li>
+              <li data-i18n="report.i3">Work, money, and the shape of your ambition</li>
+              <li data-i18n="report.i4">How you love, and what you need from a partner</li>
+              <li data-i18n="report.i5">All twelve months of 2027, one by one</li>
+              <li data-i18n="report.i6">Your ten-year luck cycles from birth to your eighties</li>
+              <li data-i18n="report.i7">A nineteen-page printable PDF, laid out like a book page</li>
             </ul>
 
             <figure class="sample">
-              <figcaption>Sample passage · the useful-god page, from the sample report (辛亥 day master)</figcaption>
-              <blockquote>“Your useful god is support: learning, credentials, shelter, an institution or a
+              <figcaption data-i18n-html="report.sampleCap">Sample passage · the useful-god page, from the sample report (<span class="notranslate" translate="no">辛亥</span> day master)</figcaption>
+              <blockquote data-i18n="report.quote">“Your useful god is support: learning, credentials, shelter, an institution or a
               person standing behind you. This is not a passive prescription. It means that time spent being
               taught, protected or backed pays better in this life than time spent pushing.”</blockquote>
             </figure>
           </div>
 
           <div class="chapters">
-            <h4>What is inside</h4>
+            <h4 data-i18n="report.inside">What is inside</h4>
             <ol id="chapter-list"></ol>
             <div class="buy">
-              <a class="btn btn-primary btn-block" id="checkout" href="https://siumyeongri.gumroad.com/l/saju-master-report" target="_blank" rel="noopener">Unlock the Full Report — $19</a>
-              <p class="buy-note" id="checkout-note">Secure checkout by Gumroad · 19-page custom PDF delivered by email</p>
-              <a class="sample-link" href="sample_master_report.pdf" target="_blank" rel="noopener">Read a sample report — 19 pages, A4 PDF</a>
+              <a class="btn btn-primary btn-block" id="checkout" href="https://siumyeongri.gumroad.com/l/saju-master-report" target="_blank" rel="noopener" data-i18n="report.buy">Unlock the Full Report — $19</a>
+              <p class="buy-note" id="checkout-note" data-i18n="report.buyNote">Secure checkout by Gumroad · 19-page custom PDF delivered by email</p>
+              <a class="sample-link" href="sample_master_report.pdf" target="_blank" rel="noopener" data-i18n="report.sampleLink">Read a sample report — 19 pages, A4 PDF</a>
             </div>
           </div>
         </div>
@@ -225,43 +248,43 @@
   <!-- ───────────────────────────── method ───────────────────────────── -->
   <section id="method" class="method">
     <div class="wrap">
-      <p class="eyebrow">Method</p>
-      <h2>How this chart is calculated</h2>
-      <p class="lede narrow">
+      <p class="eyebrow" data-i18n="method.eyebrow">Method</p>
+      <h2 data-i18n="method.title">How this chart is calculated</h2>
+      <p class="lede narrow" data-i18n="method.lede">
         Saju is only as good as its calendar. The four pillars are not a simple date formula —
         the year and month change at astronomical instants, and a chart cast a day off is a
         different chart. Here is exactly what this page does.
       </p>
       <ol class="method-list">
         <li>
-          <h4>Solar longitude from planetary theory</h4>
-          <p>The Sun's apparent longitude is computed from a 180-term truncation of VSOP87D — the
+          <h4 data-i18n="method.h1">Solar longitude from planetary theory</h4>
+          <p data-i18n="method.p1">The Sun's apparent longitude is computed from a 180-term truncation of VSOP87D — the
           same planetary series used by observatories — with nutation and aberration. Checked
           against the full series for every year from 1900 to 2100: the largest error is
           0.09 arcseconds, about two seconds of time.</p>
         </li>
         <li>
-          <h4>The twenty-four solar terms, solved — not tabulated</h4>
-          <p>Each 節氣 is found by solving for the instant the Sun reaches its exact degree, using
+          <h4 data-i18n="method.h2">The twenty-four solar terms, solved — not tabulated</h4>
+          <p data-i18n-html="method.p2">Each <span class="notranslate" translate="no">節氣</span> is found by solving for the instant the Sun reaches its exact degree, using
           the ΔT polynomials of Espenak &amp; Meeus to convert between dynamical and civil time.
           Published times match to within a few seconds.</p>
         </li>
         <li>
-          <h4>Year and month turn at 立春</h4>
-          <p>The year pillar changes at the start of spring, not on 1 January. The month pillar
-          advances 30° of solar longitude at a time, from 寅 at 立春. If you were born within a
+          <h4 data-i18n-html="method.h3">Year and month turn at <span class="notranslate" translate="no">立春</span></h4>
+          <p data-i18n-html="method.p3">The year pillar changes at the start of spring, not on 1 January. The month pillar
+          advances 30° of solar longitude at a time, from <span class="notranslate" translate="no">寅</span> at <span class="notranslate" translate="no">立春</span>. If you were born within a
           minute of a term, that minute decides your month.</p>
         </li>
         <li>
-          <h4>The day is a continuous sixty-day count</h4>
-          <p>Day pillars run on the unbroken sexagenary cycle, counted from the Julian Day Number,
+          <h4 data-i18n="method.h4">The day is a continuous sixty-day count</h4>
+          <p data-i18n-html="method.p4">Day pillars run on the unbroken sexagenary cycle, counted from the Julian Day Number,
           and the day turns at local midnight. Births between 23:00 and midnight keep the day's
-          stem and take the 子 hour (the jojasi convention).</p>
+          stem and take the <span class="notranslate" translate="no">子</span> hour (the jojasi convention).</p>
         </li>
         <li>
-          <h4>The hour is yours</h4>
-          <p>Two-hour branches from 23:00, with the hour stem derived from the day stem — the
-          classical 五鼠遁 rule. No birth time, no invented hour pillar: the chart is read as
+          <h4 data-i18n="method.h5">The hour is yours</h4>
+          <p data-i18n-html="method.p5">Two-hour branches from 23:00, with the hour stem derived from the day stem — the
+          classical <span class="notranslate" translate="no">五鼠遁</span> rule. No birth time, no invented hour pillar: the chart is read as
           three pillars, which is a legitimate reading in its own right.</p>
         </li>
       </ol>
@@ -271,12 +294,12 @@
   <!-- ───────────────────────────── faq ───────────────────────────── -->
   <section id="faq" class="faq">
     <div class="wrap">
-      <p class="eyebrow">Questions</p>
-      <h2>Before you cast one</h2>
+      <p class="eyebrow" data-i18n="faq.eyebrow">Questions</p>
+      <h2 data-i18n="faq.title">Before you cast one</h2>
       <div class="faq-grid">
         <details>
-          <summary>What is saju, in one paragraph?</summary>
-          <p>Saju (四柱, "four pillars") is the Korean reading of the Chinese four-pillars system,
+          <summary data-i18n="faq.q1">What is saju, in one paragraph?</summary>
+          <p data-i18n-html="faq.a1">Saju (<span class="notranslate" translate="no">四柱</span>, "four pillars") is the Korean reading of the Chinese four-pillars system,
           bazi. The year, month, day and hour of birth are each written as a stem and a branch —
           eight characters in all — and the reading is the study of how those characters' elements
           (wood, fire, earth, metal, water) support and restrain each other. It has been used in
@@ -284,33 +307,33 @@
           prediction of events.</p>
         </details>
         <details>
-          <summary>What if I don't know my birth time?</summary>
-          <p>Cast the chart without it. You lose the hour pillar — and with it a quarter of the
+          <summary data-i18n="faq.q2">What if I don't know my birth time?</summary>
+          <p data-i18n="faq.a2">Cast the chart without it. You lose the hour pillar — and with it a quarter of the
           picture, mostly the private, domestic side — but the year, month and day still give a
           real reading. Korean practitioners read three-pillar charts all the time. Your full
           report will say plainly which parts are held open.</p>
         </details>
         <details>
-          <summary>Why does the time zone matter so much?</summary>
-          <p>Because the month pillar is decided by which side of a solar term you were born on,
+          <summary data-i18n="faq.q3">Why does the time zone matter so much?</summary>
+          <p data-i18n="faq.a3">Because the month pillar is decided by which side of a solar term you were born on,
           and the hour pillar by your local clock. A birth certificate time from São Paulo is not
           Seoul time. Pick the zone the clock was in when you were born; the app converts the rest.</p>
         </details>
         <details>
-          <summary>Is this a horoscope? Will it tell me my future?</summary>
-          <p>No, and be suspicious of anyone who says theirs will. Saju describes disposition and
+          <summary data-i18n="faq.q4">Is this a horoscope? Will it tell me my future?</summary>
+          <p data-i18n="faq.a4">No, and be suspicious of anyone who says theirs will. Saju describes disposition and
           timing — which seasons favour a person of your build, where effort meets resistance. It
           says nothing certain about events, health, or other people's choices, and it should never
           stand in for medical, legal or financial advice.</p>
         </details>
         <details>
-          <summary>What happens to the birth date I type in?</summary>
-          <p>It is used to calculate your chart in this browser and is not sent to a server, stored,
+          <summary data-i18n="faq.q5">What happens to the birth date I type in?</summary>
+          <p data-i18n="faq.a5">It is used to calculate your chart in this browser and is not sent to a server, stored,
           or attached to any account. The free chart works offline once the page has loaded.</p>
         </details>
         <details>
-          <summary>Why $19, and what do I actually get?</summary>
-          <p>A nineteen-page PDF written for your chart rather than a template with a name dropped
+          <summary data-i18n="faq.q6">Why $19, and what do I actually get?</summary>
+          <p data-i18n="faq.a6">A nineteen-page PDF written for your chart rather than a template with a name dropped
           into it: the full eight characters with hidden stems, the element your chart actually
           needs and how to stand next to it, work and money, relationships, all twelve months of
           2027, and your ten-year cycles. Delivered by email within minutes of checkout.</p>
@@ -324,23 +347,26 @@
 <footer class="site-foot">
   <div class="wrap foot-grid">
     <div>
-      <span class="brand-text">SIU MYEONGRI <em>· 사주팔자</em></span>
-      <p class="small">Four pillars, read carefully.<br>사주팔자 · 시우명리학 · Seoul · since 2026</p>
+      <span class="brand-text notranslate" translate="no">SIU MYEONGRI <em>· 사주팔자</em></span>
+      <p class="small" data-i18n-html="foot.tag">Four pillars, read carefully.<br>사주팔자 · 시우명리학 · Seoul · since 2026</p>
     </div>
     <div class="foot-note">
-      <p class="small">
+      <p class="small" data-i18n="foot.disclaimer">
         Saju is a traditional system of interpretation. This site offers it for reflection and
         enjoyment, not as medical, legal, financial, or psychological advice, and not as a
         prediction of events. You are the authority on your own life.
       </p>
-      <p class="small">© 2026 Siu Myeongri · 사주팔자 (시우명리학). All charts calculated in your browser.</p>
+      <p class="small" data-i18n-html="foot.copy">© 2026 <span class="notranslate" translate="no">Siu Myeongri · 사주팔자 (시우명리학)</span>. All charts calculated in your browser.</p>
     </div>
   </div>
 </footer>
 
 <script src="js/vsop-earth.js"></script>
 <script src="js/saju-engine.js"></script>
+<script src="js/lunar-kr.js"></script>
 <script src="js/content.js"></script>
+<script src="js/content_ko.js"></script>
+<script src="js/i18n.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>
