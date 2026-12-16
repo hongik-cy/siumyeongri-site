@@ -7,9 +7,18 @@
 (function () {
   "use strict";
 
-  // Paste the live checkout link here at launch (Lemon Squeezy or Gumroad).
-  // While it is empty the call-to-action shows a launch note instead of leaving the site.
-  var CHECKOUT_URL = "https://siumyeongri.gumroad.com/l/saju-master-report";
+  // 결제·샘플 링크는 화면 언어에 따라 갈린다 (한국어 → 한국어판 상품·한국어 샘플 PDF).
+  var LINKS = {
+    en: {
+      checkout: "https://siumyeongri.gumroad.com/l/saju-master-report",
+      sample: "sample_master_report.pdf"
+    },
+    ko: {
+      checkout: "https://siumyeongri.gumroad.com/l/saju-master-report-kr",
+      sample: "sample_master_report_ko.pdf"
+    }
+  };
+  function links() { return LINKS[I.lang()] || LINKS.en; }
 
   var C_EN = window.SAJU_CONTENT;
   var C_KO = window.SAJU_CONTENT_KO;
@@ -224,7 +233,7 @@
     renderSeason(chart);
     renderYearAhead(chart);
     renderChapters();
-    wireCheckout();
+    wireLinks();
   }
 
   function fmtDate(dd) {
@@ -551,25 +560,25 @@
     }).join("");
   }
 
-  function wireCheckout() {
+  function wireLinks() {
+    var L = links();
     var btn = $("#checkout");
-    var note = $("#checkout-note");
-    if (CHECKOUT_URL) {
-      btn.href = CHECKOUT_URL;
+    var sample = $(".sample-link");
+    if (btn) {
+      btn.href = L.checkout;
       btn.target = "_blank";
       btn.rel = "noopener";
-    } else {
-      btn.href = "#checkout-note";
-      btn.addEventListener("click", function (ev) {
-        ev.preventDefault();
-        note.textContent = t("checkoutLater");
-        note.style.color = "var(--ink-soft)";
-      }, { once: true });
+    }
+    if (sample) {
+      sample.href = L.sample;
+      sample.target = "_blank";
+      sample.rel = "noopener";
     }
   }
 
   // ---------------------------------------------------------------- 언어 전환
   I.onChange(function () {
+    wireLinks();          // 언어가 바뀌면 결제·샘플 링크도 함께 바뀐다
     setTimeHint();
     fillLunarSelects();
     if (lastErr) errorBox.textContent = t(lastErr);
