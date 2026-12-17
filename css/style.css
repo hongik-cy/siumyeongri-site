@@ -402,6 +402,7 @@ input[type="date"]:focus, input[type="time"]:focus, select:focus {
 #chapter-list .ch-title { font-weight: 600; }
 #chapter-list .ch-blurb { display: block; font-size: .82rem; color: var(--ink-faint); margin-top: .1rem; }
 .buy-note { font-size: .72rem; color: var(--ink-faint); text-align: center; margin: .7rem 0 0; }
+.buy-note.vat-note { font-size: .78rem; color: var(--ink-soft); text-align: left; background: var(--paper); border: 1px solid var(--line-soft); padding: .7rem .8rem; margin: 0 0 .8rem; line-height: 1.55; }
 .sample-link { display: block; margin-top: .85rem; font-family: var(--sans); font-size: .74rem; letter-spacing: .04em;
   color: var(--ink-soft); text-align: center; border-bottom: 1px solid var(--gold-soft); text-decoration: none; padding-bottom: .35rem; }
 .sample-link:hover { color: var(--ink); }
@@ -504,6 +505,11 @@ input[type="time"]:disabled { opacity: .45; }
 .check input:disabled + span { color: var(--line); cursor: not-allowed; }
 .lunar-pick { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: .5rem; }
 .lunar-pick[hidden] { display: none; }
+.lunar-pick select { padding: .72rem .5rem; font-size: .98rem; min-width: 0; }
+@media (max-width: 420px) {
+  .lunar-pick { grid-template-columns: 1.25fr 1fr 1fr; gap: .35rem; }
+  .lunar-pick select { padding: .68rem .35rem; font-size: .9rem; }
+}
 input[type="date"][hidden] { display: none; }
 
 .date-basis { margin: -.2rem 0 .5rem; color: var(--ink); letter-spacing: .01em; }
@@ -512,3 +518,11 @@ input[type="date"][hidden] { display: none; }
 .pillar-order { font-size: .78rem; color: var(--ink-faint); margin: -.6rem 0 .9rem; font-family: var(--sans); letter-spacing: .02em; }
 html[lang="ko"] .pillar-el, html[lang="ko"] .pillar-label, html[lang="ko"] .dm-glyph .el, html[lang="ko"] .pillar-roman { letter-spacing: .02em; }
 .check[hidden] { display: none; }
+
+/* 2026-12-17 통합 QA: 무료 가이드 링크 · 항상 보이는 $19 리포트 구간 · 앵커가 고정 헤더 아래에 멈추게 */
+.nav-guide { color: var(--gold) !important; }
+.foot-guide { margin: .6rem 0 0; }
+.foot-guide a { color: var(--ink-soft); border-bottom: 1px solid var(--gold-soft); text-decoration: none; }
+.report-section { padding: 0 0 clamp(3rem, 6vw, 5.5rem); }
+.report-section .report-cta { border-top: 1px solid var(--line-soft); }
+#top, #cast, #full, #method, #faq { scroll-margin-top: 84px; }

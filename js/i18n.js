@@ -18,12 +18,14 @@
     "nav.full": "유료 리포트",
     "nav.method": "계산 방식",
     "nav.faq": "자주 묻는 질문",
+    "guide.nav": "무료 가이드",
 
     "hero.eyebrow": "한국 사주 · 사주팔자 · " + HZ("四柱八字"),
     "hero.h1": "네 기둥에 적힌<br>당신의 삶.",
     "hero.lede": "사주는 태어난 순간의 하늘을 시(時)·일(日)·월(月)·년(年) 네 기둥의 여덟 글자로 적고, 그 글자로 한 사람이 어떻게 생겼는지 읽습니다. 많은 사이트가 태어난 달을 어림으로 정합니다. 이 사이트는 태양의 실제 황경을 계산해, 절기가 바뀌는 바로 그 분(分)에 맞춰 사주를 세웁니다.",
     "hero.cta": "무료로 사주 보기",
     "hero.cta2": "$19 리포트 보기",
+    "guide.cta": "2027 무료 가이드",
     "hero.f1": "<b>24절기</b>를 분 단위로 계산, 1900~2100년",
     "hero.f2": "<b>저장하지 않음</b> · 생년월일은 브라우저 안에서만 계산합니다",
     "hero.f3": "<b>2분이면</b> 생년월일에서 네 기둥 풀이까지",
@@ -39,6 +41,7 @@
     "form.lunarM": "음력 월",
     "form.lunarD": "음력 일",
     "form.dateHint": "기본은 양력입니다. 출생 기록이 음력이면 '음력'을 고르세요.",
+    "form.lunarHint": "적힌 숫자를 그대로 음력 날짜로 읽어 사주를 세웁니다. 1990-06-15이면 음력 1990년 6월 15일이고, 양력 날짜를 음력으로 바꿔 넣지는 않습니다. 음력 입력은 1900~2050년을 지원합니다.",
     "form.time": "출생시간",
     "form.unknown": "출생시간을 몰라요",
     "form.gender": "성별",
@@ -89,8 +92,10 @@
     "report.quote": "“당신의 용신은 도움입니다. 배움, 자격, 보호, 기관이나 뒤에 서 주는 사람. 가만히 있으라는 처방은 아닙니다. 배우고, 보호받고, 뒷받침받는 데 쓴 시간이 밀어붙이는 데 쓴 시간보다 이 삶에서 더 크게 돌아온다는 뜻입니다.”",
     "report.inside": "리포트 구성",
     "report.buy": "정밀 리포트 받기 · $19",
-    "report.buyNote": "Gumroad 보안 결제 · 회신하신 생년월일시로 쓴 PDF 19쪽을 이메일로 보내 드립니다",
+    "report.buyNote": "Gumroad 보안 결제 · 맞춤 PDF 19쪽을 이메일로 보내 드립니다",
+    "report.vatNote": "해외 결제 플랫폼(Gumroad)을 통해 결제되며 부가세 포함 약 28,000원대($19 + VAT)가 청구됩니다. 결제 완료 후 영수증 메일 답장으로 생년월일시를 보내주시면 맞춤 제작해 드립니다.",
     "report.sampleLink": "샘플 리포트 보기 · 열아홉 쪽 A4 PDF (한국어)",
+    "guide.report": "리포트 전에 무료로 먼저 — 2027 정미년 가이드 5쪽",
 
     "method.eyebrow": "계산 방식",
     "method.title": "이 사주를 계산하는 방법",
@@ -123,7 +128,8 @@
 
     "foot.tag": "네 기둥을 차분히 읽습니다.<br>사주팔자 · 시우명리학 · 서울 · 2026년부터",
     "foot.disclaimer": "사주는 전통 해석 체계입니다. 이 사이트는 사주를 돌아보고 즐기는 용도로 내놓으며, 의료·법률·재정·심리 상담이나 사건 예언으로 내놓지 않습니다. 당신의 삶을 가장 잘 아는 사람은 당신입니다.",
-    "foot.copy": "© 2026 " + HZ("Siu Myeongri · 사주팔자 (시우명리학)") + ". 모든 사주는 브라우저 안에서 계산합니다."
+    "guide.foot": "2027 무료 가이드북 (5쪽 PDF)",
+    "foot.copy":"© 2026 " + HZ("Siu Myeongri · 사주팔자 (시우명리학)") + ". 모든 사주는 브라우저 안에서 계산합니다."
   };
 
   var META = {
@@ -152,7 +158,7 @@
   var MSG = {
     en: {
       eyebrow: "Your chart",
-      timeHintKnown: "The hour pillar needs the clock time. Without it we read three pillars and hold the fourth open.",
+      timeHintKnown: "The hour pillar needs the clock time. Without it the chart is read as three pillars, and the fourth is left open.",
       timeHintUnknown: "Reading three pillars. The hour is held open, and the report will say so.",
       errNoDate: "Add your birth date first.",
       errNoTime: "Add a birth time, or tick \"I don't know my birth time\".",
@@ -231,9 +237,21 @@
     listeners.forEach(function (fn) { fn(current); });
   }
 
+  // 언어 선택을 주소에도 남긴다(새로 고침·링크 공유에서 유지). ?lang= 값이 있으면 갈아 끼운다.
+  function syncUrl(lang) {
+    try {
+      var url = new URL(location.href);
+      if (url.searchParams.get("lang")) url.searchParams.set("lang", lang);
+      history.replaceState(null, "", url.pathname + (url.searchParams.toString() ? "?" + url.searchParams.toString() : "") + url.hash);
+    } catch (e) { /* replaceState 불가 환경 */ }
+  }
+
   function setLang(lang, save) {
     apply(lang);
-    if (save !== false) { try { localStorage.setItem(KEY, current); } catch (e) { /* 저장 불가 환경 */ } }
+    if (save !== false) {
+      try { localStorage.setItem(KEY, current); } catch (e) { /* 저장 불가 환경 */ }
+      syncUrl(current);
+    }
   }
 
   function initialLang() {

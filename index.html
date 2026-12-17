@@ -29,6 +29,7 @@
         <a href="#full" data-i18n="nav.full">Full report</a>
         <a href="#method" data-i18n="nav.method">Method</a>
         <a href="#faq" data-i18n="nav.faq">Questions</a>
+        <a class="nav-guide" data-guide href="https://siumyeongri.gumroad.com/l/saju-2027-guide" target="_blank" rel="noopener" data-i18n="guide.nav">Free guide</a>
       </nav>
       <div class="lang-switch notranslate" translate="no" role="group" aria-label="Language / 언어">
         <button type="button" data-lang="en" aria-pressed="true" lang="en"><span>EN</span></button>
@@ -47,14 +48,15 @@
         <p class="eyebrow" data-i18n-html="hero.eyebrow">Korean Four Pillars · 사주팔자 · <span class="notranslate" translate="no">四柱八字</span></p>
         <h1 data-i18n-html="hero.h1">Your life,<br>written in four pillars.</h1>
         <p class="lede" data-i18n="hero.lede">
-          Saju reads the sky you were born under as four characters — year, month, day, hour —
-          and unfolds what they say about how you are built. Most sites guess the month.
+          Saju reads the sky you were born under as four pillars — year, month, day, hour —
+          eight characters in all, and unfolds what they say about how you are built. Most sites guess the month.
           This one solves for the Sun's true longitude, so your chart changes at the exact
           minute a solar term turns.
         </p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="#cast" data-i18n="hero.cta">Cast my chart — free</a>
           <a class="btn btn-ghost" href="#full" data-i18n="hero.cta2">See the $19 report</a>
+          <a class="btn btn-ghost" data-guide href="https://siumyeongri.gumroad.com/l/saju-2027-guide" target="_blank" rel="noopener" data-i18n="guide.cta">Free 2027 guide</a>
         </div>
         <ul class="hero-facts">
           <li data-i18n-html="hero.f1"><b>24 solar terms</b> solved to the minute, 1900–2100</li>
@@ -106,6 +108,7 @@
               </label>
             </div>
             <p class="hint" id="date-hint" data-i18n="form.dateHint">Solar (Gregorian) by default. Tick Lunar (음력) if your birth record uses the Korean lunar calendar.</p>
+            <p class="hint" id="lunar-hint" data-i18n="form.lunarHint" hidden>The numbers you typed are read as lunar and converted for the chart; they are not carried over from the solar date. Lunar input covers 1900–2050.</p>
           </div>
 
           <div class="field">
@@ -201,47 +204,54 @@
         <div id="year-ahead-body"></div>
       </article>
 
-      <!-- locked report -->
-      <article class="report-cta" id="full">
-        <div class="report-cta-inner">
-          <div class="report-intro">
-            <p class="eyebrow" data-i18n="report.eyebrow">The full master report</p>
-            <h3 data-i18n-html="report.title"><span class="price">$19</span> · nineteen pages, written from your chart alone</h3>
-            <p data-i18n="report.body">
-              The free chart above shows what you are made of. The report reads it the way a
-              classical Korean reading does: which element your chart needs, where your strength
-              actually sits, and how 2027's twelve months meet it.
-            </p>
-            <ul class="includes">
-              <li data-i18n="report.i1">Your complete chart, with hidden stems in every branch</li>
-              <li data-i18n-html="report.i2">The useful god (<span class="notranslate" translate="no">用神</span>) reading: which element your chart needs</li>
-              <li data-i18n="report.i3">Work, money, and the shape of your ambition</li>
-              <li data-i18n="report.i4">How you love, and what you need from a partner</li>
-              <li data-i18n="report.i5">All twelve months of 2027, one by one</li>
-              <li data-i18n="report.i6">Your ten-year luck cycles from birth to your eighties</li>
-              <li data-i18n="report.i7">A nineteen-page printable PDF, laid out like a book page</li>
-            </ul>
 
-            <figure class="sample">
-              <figcaption data-i18n-html="report.sampleCap">Sample passage · the useful-god page, from the sample report (<span class="notranslate" translate="no">辛亥</span> day master)</figcaption>
-              <blockquote data-i18n="report.quote">“Your useful god is support: learning, credentials, shelter, an institution or a
-              person standing behind you. This is not a passive prescription. It means that time spent being
-              taught, protected or backed pays better in this life than time spent pushing.”</blockquote>
-            </figure>
-          </div>
+    </div>
+  </section>
 
-          <div class="chapters">
-            <h4 data-i18n="report.inside">What is inside</h4>
-            <ol id="chapter-list"></ol>
-            <div class="buy">
-              <a class="btn btn-primary btn-block" id="checkout" href="https://siumyeongri.gumroad.com/l/saju-master-report" target="_blank" rel="noopener" data-i18n="report.buy">Unlock the Full Report — $19</a>
-              <p class="buy-note" id="checkout-note" data-i18n="report.buyNote">Secure checkout by Gumroad · 19-page custom PDF delivered by email</p>
-              <a class="sample-link" href="sample_master_report.pdf" target="_blank" rel="noopener" data-i18n="report.sampleLink">Read a sample report — 19 pages, A4 PDF</a>
+  <!-- ───────────────────────────── the $19 report (always visible) ───────────────────────────── -->
+  <section id="full" class="report-section">
+    <div class="wrap">
+          <article class="report-cta">
+            <div class="report-cta-inner">
+              <div class="report-intro">
+                <p class="eyebrow" data-i18n="report.eyebrow">The full master report</p>
+                <h3 data-i18n-html="report.title"><span class="price">$19</span> · nineteen pages, written from your chart alone</h3>
+                <p data-i18n="report.body">
+                  The free chart above shows what you are made of. The report reads it the way a
+                  classical Korean reading does: which element your chart needs, where your strength
+                  actually sits, and how 2027's twelve months meet it.
+                </p>
+                <ul class="includes">
+                  <li data-i18n="report.i1">Your complete chart, with hidden stems in every branch</li>
+                  <li data-i18n-html="report.i2">The useful god (<span class="notranslate" translate="no">用神</span>) reading: which element your chart needs</li>
+                  <li data-i18n="report.i3">Work, money, and the shape of your ambition</li>
+                  <li data-i18n="report.i4">How you love, and what you need from a partner</li>
+                  <li data-i18n="report.i5">All twelve months of 2027, one by one</li>
+                  <li data-i18n="report.i6">Your ten-year luck cycles from birth to your eighties</li>
+                  <li data-i18n="report.i7">A nineteen-page printable PDF, laid out like a book page</li>
+                </ul>
+
+                <figure class="sample">
+                  <figcaption data-i18n-html="report.sampleCap">Sample passage · the useful-god page, from the sample report (<span class="notranslate" translate="no">辛亥</span> day master)</figcaption>
+                  <blockquote data-i18n="report.quote">“Your useful god is support: learning, credentials, shelter, an institution or a
+                  person standing behind you. This is not a passive prescription. It means that time spent being
+                  taught, protected or backed pays better in this life than time spent pushing.”</blockquote>
+                </figure>
+              </div>
+
+              <div class="chapters">
+                <h4 data-i18n="report.inside">What is inside</h4>
+                <ol id="chapter-list"></ol>
+                <div class="buy">
+                  <p class="buy-note vat-note" data-i18n="report.vatNote">Payments are handled by Gumroad, an overseas payment platform: a card is charged about $19 plus VAT (roughly ₩28,000 when paid from Korea). After paying, reply to the receipt with your birth date, time and gender, and the report is written to order.</p>
+                  <a class="btn btn-primary btn-block" id="checkout" href="https://siumyeongri.gumroad.com/l/saju-master-report" target="_blank" rel="noopener" data-i18n="report.buy">Unlock the Full Report — $19</a>
+                  <p class="buy-note" id="checkout-note" data-i18n="report.buyNote">Secure checkout by Gumroad · custom 19-page PDF delivered by email</p>
+                  <a class="sample-link" href="sample_master_report.pdf" target="_blank" rel="noopener" data-i18n="report.sampleLink">Read a sample report — 19 pages, A4 PDF</a>
+                  <a class="sample-link" data-guide href="https://siumyeongri.gumroad.com/l/saju-2027-guide" target="_blank" rel="noopener" data-i18n="guide.report">Not ready for the report? The 2027 guide is free — 5 pages</a>
+                </div>
+              </div>
             </div>
-          </div>
-        </div>
-      </article>
-
+          </article>
     </div>
   </section>
 
@@ -295,7 +305,7 @@
   <section id="faq" class="faq">
     <div class="wrap">
       <p class="eyebrow" data-i18n="faq.eyebrow">Questions</p>
-      <h2 data-i18n="faq.title">Before you cast one</h2>
+      <h2 data-i18n="faq.title">Before you cast your chart</h2>
       <div class="faq-grid">
         <details>
           <summary data-i18n="faq.q1">What is saju, in one paragraph?</summary>
@@ -348,7 +358,8 @@
   <div class="wrap foot-grid">
     <div>
       <span class="brand-text notranslate" translate="no">SIU MYEONGRI <em>· 사주팔자</em></span>
-      <p class="small" data-i18n-html="foot.tag">Four pillars, read carefully.<br>사주팔자 · 시우명리학 · Seoul · since 2026</p>
+      <p class="small" data-i18n-html="foot.tag">Four pillars, read carefully.<br>Siu Myeongri · Seoul · since 2026</p>
+      <p class="small foot-guide"><a data-guide href="https://siumyeongri.gumroad.com/l/saju-2027-guide" target="_blank" rel="noopener" data-i18n="guide.foot">Free 2027 guide (5-page PDF)</a></p>
     </div>
     <div class="foot-note">
       <p class="small" data-i18n="foot.disclaimer">

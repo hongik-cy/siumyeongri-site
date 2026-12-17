@@ -11,11 +11,13 @@
   var LINKS = {
     en: {
       checkout: "https://siumyeongri.gumroad.com/l/saju-master-report",
-      sample: "sample_master_report.pdf"
+      sample: "sample_master_report.pdf",
+      guide: "https://siumyeongri.gumroad.com/l/saju-2027-guide"
     },
     ko: {
       checkout: "https://siumyeongri.gumroad.com/l/saju-master-report-kr",
-      sample: "sample_master_report_ko.pdf"
+      sample: "sample_master_report_ko.pdf",
+      guide: "https://siumyeongri.gumroad.com/l/saju-2027-guide-kr"
     }
   };
   function links() { return LINKS[I.lang()] || LINKS.en; }
@@ -115,6 +117,8 @@
     lunarPick.hidden = !on;
     dateInput.hidden = on;
     leapWrap.hidden = !on;
+    var lunarHint = $("#lunar-hint");
+    if (lunarHint) lunarHint.hidden = !on;
     dateLabel.setAttribute("for", on ? "lunar-y" : "birth-date");
     leapBox.checked = false;   // 토글할 때마다 평달에서 시작한다(윤달은 사용자가 직접 체크)
     if (on) {
@@ -268,9 +272,9 @@
     else if (ko()) lunarTxt = l.year + "." + (l.leap ? "윤" + l.month : pad(l.month)) + "." + pad(l.day);
     else lunarTxt = l.year + "-" + pad(l.month) + "-" + pad(l.day) + (l.leap ? " " + t("leap") : "");
     var html = ko()
-      ? "양력 " + solarTxt + '<span class="db-sep">·</span>음력 ' + lunarTxt
-      : "Solar: " + solarTxt + '<span class="db-sep">|</span>Lunar: ' + lunarTxt;
-    if (D.basis === "lunar") html += '<span class="db-note">' + t("enteredLunar") + "</span>";
+      ? "양력 " + solarTxt + ' <span class="db-sep">·</span> 음력 ' + lunarTxt
+      : "Solar: " + solarTxt + ' <span class="db-sep">|</span> Lunar: ' + lunarTxt;
+    if (D.basis === "lunar") html += ' <span class="db-note">' + t("enteredLunar") + "</span>";
     $("#result-dates").innerHTML = html;
   }
 
@@ -391,9 +395,20 @@
     S.ELEMENTS.forEach(function (e) { maxHidden = Math.max(maxHidden, hid[e]); });
     var rootTitle = ko() ? "지장간으로 본 뿌리 깊이" : "rootedness from hidden stems";
 
+    // 오행 비율 합이 100이 되도록(반올림 오차 보정, largest remainder)
+    var pctMap = {};
+    (function () {
+      var raw = S.ELEMENTS.map(function (e) { return { e: e, v: total ? vis[e] / total * 100 : 0 }; });
+      var parts = raw.map(function (x) { return { e: x.e, n: Math.floor(x.v), rem: x.v - Math.floor(x.v) }; });
+      var sum = parts.reduce(function (a, x) { return a + x.n; }, 0);
+      var order = parts.slice().sort(function (a, b) { return b.rem - a.rem; });
+      for (var i = 0; total && sum < 100 && i < order.length; i++) { order[i].n += 1; sum += 1; }
+      parts.forEach(function (x) { pctMap[x.e] = x.n; });
+    })();
+
     var rows = S.ELEMENTS.map(function (e) {
       var n = vis[e];
-      var pct = total ? Math.round(n / total * 100) : 0;
+      var pct = pctMap[e];
       var rootPct = maxHidden ? Math.min(100, (hid[e] / maxHidden) * 100) : 0;
       return '<div class="el-row">' +
         '<div class="el-name"><span class="han notranslate" translate="no">' + S.ELEMENT_HAN[e] + '</span>' +
@@ -470,7 +485,7 @@
       var pi = chart.pillars[k];
       if (!pi) return;
       var has = pi.hidden.some(function (si) { return S.STEMS[si].element === dmEl; });
-      if (has) rooted.push((ko() ? P[k][0] : k) + " " + hz(pi.han));
+      if (has) rooted.push((ko() ? P[k][0] : P[k][0].split(" ")[0]) + " " + hz(pi.han));
     });
 
     var luck = chart.luck;
@@ -478,7 +493,7 @@
     var luckTxt = ko()
       ? hz(luck.pillars[0].han) + " 대운, " + luck.startAge + "세부터 · " + dir +
         (chart.input.hourUnknown ? " (세 기둥 사주라 출생시각에 따라 시작 나이가 달라짐)" : "")
-      : "begins at " + hz(luck.pillars[0].han) + ", from age " + luck.startAge + " · direction " + dir +
+      : "first cycle " + hz(luck.pillars[0].han) + " — from age " + luck.startAge + ", running " + dir +
         (chart.input.hourUnknown ? " (a three-pillar chart; the hour may shift it)" : "");
 
     var L = ko()
@@ -488,7 +503,7 @@
           rootYes: " · 일간의 오행을 속에 품은 지지",
           rootNo: "일간의 오행을 품은 지지가 없어, 힘을 타고나기보다 스스로 벌어 가는 사주입니다." }
       : { mb: "Month branch", se: "Season", ds: "Day master and season", ro: "Rooted in", fl: "First luck cycle",
-          month: hz(chart.pillars.month.han) + " · the month of " + chart.monthTerm.en.toLowerCase(),
+          month: hz(chart.pillars.month.han) + " · the month of the " + chart.monthTerm.en,
           season: sName + " · element " + S.ELEMENT_EN[seasonEl],
           rootYes: " — the branches that privately carry your element",
           rootNo: "no branch carries your element, so your strength is earned rather than given" };
@@ -578,6 +593,11 @@
       sample.target = "_blank";
       sample.rel = "noopener";
     }
+    $$("[data-guide]").forEach(function (a) {
+      a.href = L.guide;
+      a.target = "_blank";
+      a.rel = "noopener";
+    });
   }
 
   // ---------------------------------------------------------------- 언어 전환
@@ -591,4 +611,5 @@
   });
 
   I.init();   // 저장된 언어(또는 ?lang=)로 고정 문구를 바꾸고 위 onChange가 화면을 맞춘다
+  wireLinks(); // 사주를 세우기 전 첫 화면에서도 가이드·결제 링크를 언어에 맞춘다
 })();

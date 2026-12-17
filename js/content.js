@@ -135,19 +135,19 @@
     generated: "{season} feeds your element, so the month you were born in supplies you rather than using you up.",
     generating: "In {season} your element is the one doing the giving — the month draws on you, which builds influence and spends energy.",
     controlling: "In {season} your element is holding something else in check, which reads as responsibility and quiet strain.",
-    controlled: "In {season} the month is the element your own restrains you with — the season around your birth is not naturally obliging."
+    controlled: "In {season} the month's element restrains your own — the season around your birth is not naturally obliging."
   };
 
   // Mirrors the seven chapters of the $19 Full Master Report
   // (documents/k-saju-business/report-gen — the generator that writes the PDF).
   var CHAPTERS = [
     { title: "The four pillars & the day master", blurb: "Your eight characters in full, the hidden stems inside every branch, and the twelve life stages your pillars stand in." },
-    { title: "Five elements & your useful god", blurb: "Element weights, the strength of your day master, and the useful god (용신, 用神) your chart actually needs — with the reasoning shown." },
+    { title: "Five elements & your useful god", blurb: "Element weights, the strength of your day master, and the useful god (用神, yongsin) your chart actually needs — with the reasoning shown." },
     { title: "The ten gods & your life pattern", blurb: "How your chart distributes friend, output, wealth, power and resource — the structure your character is built on." },
     { title: "Career, wealth & working style", blurb: "Where your build is strongest, the roles that fit it, how you earn, and the visibility that suits you." },
     { title: "Relationships & partnership", blurb: "Your spouse palace, what you need from a partner, what you give too easily, and the dynamic you keep recreating." },
     { title: "2027, the Fire Goat — twelve months", blurb: "All twelve solar months of 丁未 read against your own chart, with the pressure points and the openings named." },
-    { title: "Ten-year luck pillars & reflections", blurb: "Your 대운 from birth to eighty: what each decade is for, where you are now, and twelve questions to keep." }
+    { title: "Ten-year luck pillars & reflections", blurb: "Your ten-year luck cycles (daewun) from birth to eighty: what each decade is for, where you are now, and twelve questions to keep." }
   ];
 
   var YEAR_2027 = {
