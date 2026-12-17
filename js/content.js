@@ -147,7 +147,7 @@
     { title: "Career, wealth & working style", blurb: "Where your build is strongest, the roles that fit it, how you earn, and the visibility that suits you." },
     { title: "Relationships & partnership", blurb: "Your spouse palace, what you need from a partner, what you give too easily, and the dynamic you keep recreating." },
     { title: "2027, the Fire Goat — twelve months", blurb: "All twelve solar months of 丁未 read against your own chart, with the pressure points and the openings named." },
-    { title: "Ten-year luck pillars & reflections", blurb: "Your ten-year luck cycles (daewun) from birth to eighty: what each decade is for, where you are now, and twelve questions to keep." }
+    { title: "Ten-year luck pillars & reflections", blurb: "Your ten-year luck cycles (daewoon) from birth to eighty: what each decade is for, where you are now, and twelve questions to keep." }
   ];
 
   var YEAR_2027 = {
