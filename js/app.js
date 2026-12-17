@@ -295,7 +295,7 @@
           day: ["Day", "you, and the partner you build a life with"],
           month: ["Month", "parents, career, the season of your birth"],
           year: ["Year", "ancestry, the era you were born into"],
-          dayLabel: "Day · day master", open: "held open", noTime: "no birth time", stem: "stem" },
+          dayLabel: "Day master", open: "held open", noTime: "no birth time", stem: "stem" },
     ko: { hour: ["시주", "자녀, 말년, 사적인 것"],
           day: ["일주", "나, 그리고 함께 살아갈 인연"],
           month: ["월주", "부모, 직업, 태어난 계절"],

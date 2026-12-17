@@ -142,7 +142,7 @@
   // (documents/k-saju-business/report-gen — the generator that writes the PDF).
   var CHAPTERS = [
     { title: "The four pillars & the day master", blurb: "Your eight characters in full, the hidden stems inside every branch, and the twelve life stages your pillars stand in." },
-    { title: "Five elements & your useful god", blurb: "Element weights, the strength of your day master, and the useful god (用神, yongsin) your chart actually needs — with the reasoning shown." },
+    { title: "Five elements & your useful element", blurb: "Element weights, the strength of your day master, and the useful element (yongsin, 用神) your chart actually needs — with the reasoning shown." },
     { title: "The ten gods & your life pattern", blurb: "How your chart distributes friend, output, wealth, power and resource — the structure your character is built on." },
     { title: "Career, wealth & working style", blurb: "Where your build is strongest, the roles that fit it, how you earn, and the visibility that suits you." },
     { title: "Relationships & partnership", blurb: "Your spouse palace, what you need from a partner, what you give too easily, and the dynamic you keep recreating." },
