@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<!-- build/make_ko_page.js가 web/index.html과 web/js/i18n.js·app.js로 만든 파일이다. 손으로 고치지 말고 그 스크립트를 다시 돌린다. -->
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+/* 언어별 주소: / = 영어, /ko/ = 한국어. ?lang= 값이나 전에 고른 언어(js/i18n.js와 같은 키)가
+   이 페이지 언어와 다르면 화면을 그리기 전에 그 주소로 옮긴다. 검색엔진은 고른 언어가 없어 이 페이지를 그대로 읽는다. */
+(function () {
+  var page = document.documentElement.lang, key = "siumyeongri.lang";
+  var q = /[?&]lang=(en|ko)\b/.exec(location.search), want = q && q[1];
+  try { if (want) localStorage.setItem(key, want); else if (page === "en") want = localStorage.getItem(key); } catch (e) {}
+  if ((want === "en" || want === "ko") && want !== page) location.replace((want === "ko" ? "ko/" : "../") + location.search + location.hash);
+})();
+</script>
+<title>무료 사주 계산기 — 사주팔자 만세력 | 시우명리학</title>
+<meta name="description" content="시우명리(時雨命理) · 사주팔자. 태양의 실제 위치와 절기 시각으로 뽑는 한국 사주. 무료로 사주를 보고 $19 정밀 리포트를 받습니다.">
+<meta property="og:title" content="무료 사주 계산기 — 사주팔자 만세력 | 시우명리학">
+<meta property="og:description" content="시우명리(時雨命理) · 사주팔자. 태양의 실제 위치와 절기 시각으로 뽑는 한국 사주. 무료로 사주를 보고 $19 정밀 리포트를 받습니다.">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://siumyeongri.com/ko/">
+<link rel="canonical" href="https://siumyeongri.com/ko/">
+<link rel="alternate" hreflang="en" href="https://siumyeongri.com/">
+<link rel="alternate" hreflang="ko" href="https://siumyeongri.com/ko/">
+<link rel="alternate" hreflang="x-default" href="https://siumyeongri.com/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2317150F'/%3E%3Ctext x='32' y='44' font-size='34' font-family='serif' text-anchor='middle' fill='%23C8A97E'%3E%E5%9B%9B%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<a class="skip" href="#cast" data-i18n="skip">사주 보기로 건너뛰기</a>
+
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="#top" aria-label="시우명리 · 사주팔자 처음으로" data-i18n-attr="aria-label:brand.aria">
+      <span class="seal notranslate" aria-hidden="true" translate="no">四柱</span>
+      <span class="brand-text notranslate" translate="no">SIU MYEONGRI <em>· 사주팔자</em></span>
+    </a>
+    <div class="head-end">
+      <nav class="site-nav" aria-label="섹션" data-i18n-attr="aria-label:nav.aria">
+        <a href="#cast" data-i18n="nav.free">무료 만세력</a>
+        <a href="#full" data-i18n="nav.full">유료 리포트</a>
+        <a href="#method" data-i18n="nav.method">계산 방식</a>
+        <a href="#faq" data-i18n="nav.faq">자주 묻는 질문</a>
+        <a class="nav-guide" data-guide href="https://siumyeongri.gumroad.com/l/saju-2027-guide-kr" target="_blank" rel="noopener" data-i18n="guide.nav">무료 가이드</a>
+      </nav>
+      <div class="lang-switch notranslate" translate="no" role="group" aria-label="Language / 언어">
+        <a href="../" data-lang="en" hreflang="en" lang="en"><span>EN</span></a>
+        <a href="./" data-lang="ko" hreflang="ko" lang="ko" aria-current="true"><span>한국어</span></a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ───────────────────────────── hero ───────────────────────────── -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow" data-i18n-html="hero.eyebrow">한국 사주 · 사주팔자 · <span class="notranslate" translate="no">四柱八字</span></p>
+        <h1 data-i18n-html="hero.h1">네 기둥에 적힌<br>당신의 삶.</h1>
+        <p class="lede" data-i18n="hero.lede">사주는 태어난 순간의 하늘을 시(時)·일(日)·월(月)·년(年) 네 기둥의 여덟 글자로 적고, 그 글자로 한 사람이 어떻게 생겼는지 읽습니다. 많은 사이트가 태어난 달을 어림으로 정합니다. 이 사이트는 태양의 실제 황경을 계산해, 절기가 바뀌는 바로 그 분(分)에 맞춰 사주를 세웁니다.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#cast" data-i18n="hero.cta">무료로 사주 보기</a>
+          <a class="btn btn-ghost" href="#full" data-i18n="hero.cta2">$19 리포트 보기</a>
+          <a class="btn btn-ghost" data-guide href="https://siumyeongri.gumroad.com/l/saju-2027-guide-kr" target="_blank" rel="noopener" data-i18n="guide.cta">2027 무료 가이드</a>
+        </div>
+        <ul class="hero-facts">
+          <li data-i18n-html="hero.f1"><b>24절기</b>를 분 단위로 계산, 1900~2100년</li>
+          <li data-i18n-html="hero.f2"><b>저장하지 않음</b> · 생년월일은 브라우저 안에서만 계산합니다</li>
+          <li data-i18n-html="hero.f3"><b>2분이면</b> 생년월일에서 네 기둥 풀이까지</li>
+        </ul>
+      </div>
+
+      <div class="hero-art notranslate" aria-hidden="true" translate="no">
+        <div class="ink-disc">
+          <span class="ink-char c1">子</span>
+          <span class="ink-char c2">午</span>
+          <span class="ink-char c3">卯</span>
+          <span class="ink-char c4">酉</span>
+          <span class="ink-center">四柱</span>
+        </div>
+        <p class="hero-caption" data-i18n-html="hero.caption">사주는 오행으로 그린 초상화입니다.<br>판결문이 아닙니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────────────────────── form ───────────────────────────── -->
+  <section id="cast" class="cast">
+    <div class="wrap">
+      <div class="form-card">
+        <div class="form-head">
+          <p class="eyebrow" data-i18n="form.eyebrow">첫 단계</p>
+          <h2 data-i18n="form.title">사주 보기</h2>
+          <p class="small" data-i18n="form.privacy">생년월일과 출생시간은 이 계산에만 씁니다. 어디로도 보내지 않습니다.</p>
+        </div>
+
+        <form id="chart-form" novalidate>
+          <div class="field">
+            <label for="birth-date" id="birth-date-label" data-i18n="form.date">생년월일</label>
+            <input type="date" id="birth-date" name="birth-date" min="1900-01-01" max="2100-12-31" required>
+            <div class="lunar-pick" id="lunar-pick" hidden>
+              <select id="lunar-y" aria-label="음력 연도" data-i18n-attr="aria-label:form.lunarY"></select>
+              <select id="lunar-m" aria-label="음력 월" data-i18n-attr="aria-label:form.lunarM"></select>
+              <select id="lunar-d" aria-label="음력 일" data-i18n-attr="aria-label:form.lunarD"></select>
+            </div>
+            <div class="date-modes">
+              <label class="check" for="date-lunar">
+                <input type="checkbox" id="date-lunar" name="date-lunar">
+                <span data-i18n="form.lunar">음력</span>
+              </label>
+              <label class="check" for="date-leap" id="date-leap-wrap" hidden>
+                <input type="checkbox" id="date-leap" name="date-leap" disabled>
+                <span data-i18n="form.leap">윤달</span>
+              </label>
+            </div>
+            <p class="hint" id="date-hint" data-i18n="form.dateHint">기본은 양력입니다. 출생 기록이 음력이면 '음력'을 고르세요.</p>
+            <p class="hint" id="lunar-hint" data-i18n="form.lunarHint" hidden>적힌 숫자를 그대로 음력 날짜로 읽어 사주를 세웁니다. 1990-06-15이면 음력 1990년 6월 15일이고, 양력 날짜를 음력으로 바꿔 넣지는 않습니다. 음력 입력은 1900~2050년을 지원합니다.</p>
+          </div>
+
+          <div class="field">
+            <label for="birth-time" data-i18n="form.time">출생시간</label>
+            <input type="time" id="birth-time" name="birth-time" value="12:00">
+            <label class="check" for="time-unknown">
+              <input type="checkbox" id="time-unknown" name="time-unknown">
+              <span data-i18n="form.unknown">출생시간을 몰라요</span>
+            </label>
+            <p class="hint" id="time-hint">시주는 태어난 시각이 있어야 세웁니다. 시각을 모르면 세 기둥만 읽고 네 번째는 비워 둡니다.</p>
+          </div>
+
+          <div class="field">
+            <span class="label" data-i18n="form.gender">성별</span>
+            <div class="segmented" role="radiogroup" aria-label="성별" data-i18n-attr="aria-label:form.gender">
+              <label><input type="radio" name="gender" value="female" checked><span data-i18n="form.female">여성</span></label>
+              <label><input type="radio" name="gender" value="male"><span data-i18n="form.male">남성</span></label>
+            </div>
+            <p class="hint" data-i18n="form.genderHint">대운의 방향(순행·역행)을 정합니다.</p>
+          </div>
+
+          <div class="field">
+            <label for="tz" data-i18n="form.tz">출생지 시간대</label>
+            <select id="tz" name="tz">
+              <option value="9" selected data-i18n="tz.9">서울 · 한국 (UTC+9)</option>
+              <option value="8" data-i18n="tz.8">타이베이 / 베이징 / 싱가포르 (UTC+8)</option>
+              <option value="10" data-i18n="tz.10">시드니 (UTC+10)</option>
+              <option value="7" data-i18n="tz.7">방콕 / 자카르타 (UTC+7)</option>
+              <option value="5.5" data-i18n="tz.5_5">인도 (UTC+5:30)</option>
+              <option value="4" data-i18n="tz.4">두바이 (UTC+4)</option>
+              <option value="1" data-i18n="tz.1">파리 / 베를린 (UTC+1)</option>
+              <option value="0" data-i18n="tz.0">런던 (UTC+0)</option>
+              <option value="-3" data-i18n="tz.m3">상파울루 (UTC−3)</option>
+              <option value="-5" data-i18n="tz.m5">뉴욕 (UTC−5)</option>
+              <option value="-6" data-i18n="tz.m6">시카고 (UTC−6)</option>
+              <option value="-7" data-i18n="tz.m7">덴버 (UTC−7)</option>
+              <option value="-8" data-i18n="tz.m8">로스앤젤레스 (UTC−8)</option>
+              <option value="-10" data-i18n="tz.m10">호놀룰루 (UTC−10)</option>
+            </select>
+            <p class="hint" data-i18n="form.tzHint">태어난 곳 시계에 찍힌 시각 그대로 넣으세요. 서머타임은 반영하지 않습니다. 사주는 그 지역 시계 시각으로 세웁니다.</p>
+          </div>
+
+          <button class="btn btn-primary btn-block" type="submit" data-i18n="form.submit">사주 보기</button>
+          <p class="form-error" id="form-error" role="alert" hidden></p>
+        </form>
+      </div>
+
+      <p class="form-aside">
+        <span data-i18n="form.sample">예시로 해 보기:</span> <button type="button" class="linkish" data-sample="1990-06-15" data-i18n="form.sampleDate">1990년 6월 15일 14:30</button>
+      </p>
+    </div>
+  </section>
+
+  <!-- ───────────────────────────── results ───────────────────────────── -->
+  <section id="results" class="results" hidden aria-live="polite">
+    <div class="wrap">
+
+      <header class="results-head">
+        <p class="eyebrow" id="result-eyebrow">당신의 사주</p>
+        <h2 id="result-title">사주</h2>
+        <p class="small date-basis notranslate" id="result-dates" translate="no"></p>
+        <p class="small" id="result-sub"></p>
+      </header>
+
+      <!-- four pillars: 전통 표기대로 왼쪽부터 시주·일주·월주·년주 -->
+      <p class="pillar-order" id="pillar-order" data-i18n="pillars.order">전통 표기 순서: 오른쪽부터 년·월·일·시 (왼쪽부터 시주·일주·월주·년주)</p>
+      <div class="pillars" id="pillars" role="group" aria-label="네 기둥, 왼쪽부터 시주·일주·월주·년주" data-i18n-attr="aria-label:pillars.aria"></div>
+
+      <!-- day master -->
+      <article class="daymaster" id="daymaster"></article>
+
+      <div class="two-col">
+        <!-- elements -->
+        <article class="panel" id="elements-panel">
+          <p class="eyebrow" data-i18n="el.eyebrow">오행</p>
+          <h3 data-i18n="el.title">오행의 균형</h3>
+          <div id="element-chart" class="element-chart"></div>
+          <p class="small element-note" id="element-note"></p>
+        </article>
+
+        <!-- season / structure teaser -->
+        <article class="panel" id="season-panel">
+          <p class="eyebrow" data-i18n="season.eyebrow">계절과 뿌리</p>
+          <h3 data-i18n="season.title">일간이 선 자리</h3>
+          <div id="season-body"></div>
+        </article>
+      </div>
+
+      <!-- 2027 -->
+      <article class="year-ahead" id="year-ahead">
+        <p class="eyebrow" data-i18n="year.eyebrow">먼저 보기</p>
+        <h3 data-i18n-html="year.title">2027 · 정미년(<span class="notranslate" translate="no">丁未</span>) · 붉은 양</h3>
+        <div id="year-ahead-body"></div>
+      </article>
+
+
+    </div>
+  </section>
+
+  <!-- ───────────────────────────── the $19 report (always visible) ───────────────────────────── -->
+  <section id="full" class="report-section">
+    <div class="wrap">
+          <article class="report-cta">
+            <div class="report-cta-inner">
+              <div class="report-intro">
+                <p class="eyebrow" data-i18n="report.eyebrow">$19 정밀 리포트</p>
+                <h3 data-i18n-html="report.title"><span class="price">$19</span> · 당신 사주만으로 쓴 열아홉 쪽</h3>
+                <p data-i18n="report.body">위의 무료 사주는 당신이 무엇으로 이루어졌는지 보여 줍니다. 리포트는 한국 정통 풀이 방식대로 그 사주를 읽습니다. 사주에 어떤 오행이 필요한지, 힘이 실제로 어디에 실렸는지, 2027년 열두 달이 그 사주와 어떻게 만나는지 짚습니다.</p>
+                <ul class="includes">
+                  <li data-i18n="report.i1">지장간까지 모두 적은 사주 원국</li>
+                  <li data-i18n-html="report.i2">용신(<span class="notranslate" translate="no">用神</span>) 풀이: 내 사주에 필요한 오행</li>
+                  <li data-i18n="report.i3">일과 돈, 그리고 내 야망의 모양</li>
+                  <li data-i18n="report.i4">사랑하는 방식과 배우자에게 바라는 것</li>
+                  <li data-i18n="report.i5">2027년 열두 달을 한 달씩</li>
+                  <li data-i18n="report.i6">태어나서 여든까지의 대운</li>
+                  <li data-i18n="report.i7">책 한 쪽처럼 짠 열아홉 쪽 인쇄용 PDF</li>
+                </ul>
+
+                <figure class="sample">
+                  <figcaption data-i18n-html="report.sampleCap">샘플 한 대목 · 용신 페이지, 샘플 리포트(<span class="notranslate" translate="no">辛亥</span> 일주)에서</figcaption>
+                  <blockquote data-i18n="report.quote">“당신의 용신은 도움입니다. 배움, 자격, 보호, 기관이나 뒤에 서 주는 사람. 가만히 있으라는 처방은 아닙니다. 배우고, 보호받고, 뒷받침받는 데 쓴 시간이 밀어붙이는 데 쓴 시간보다 이 삶에서 더 크게 돌아온다는 뜻입니다.”</blockquote>
+                </figure>
+              </div>
+
+              <div class="chapters">
+                <h4 data-i18n="report.inside">리포트 구성</h4>
+                <ol id="chapter-list"></ol>
+                <div class="buy">
+                  <p class="buy-note vat-note" data-i18n="report.vatNote">해외 결제 플랫폼(Gumroad)을 통해 결제되며 부가세 포함 약 28,000원대($19 + VAT)가 청구됩니다. 결제 완료 후 영수증 메일 답장으로 생년월일시를 보내주시면 맞춤 제작해 드립니다.</p>
+                  <a class="btn btn-primary btn-block" id="checkout" href="https://siumyeongri.gumroad.com/l/saju-master-report-kr" target="_blank" rel="noopener" data-i18n="report.buy">정밀 리포트 받기 · $19</a>
+                  <p class="buy-note" id="checkout-note" data-i18n="report.buyNote">Gumroad 보안 결제 · 맞춤 PDF 19쪽을 이메일로 보내 드립니다</p>
+                  <a class="sample-link" href="../sample_master_report_ko.pdf" target="_blank" rel="noopener" data-i18n="report.sampleLink">샘플 리포트 보기 · 열아홉 쪽 A4 PDF (한국어)</a>
+                  <a class="sample-link" data-guide href="https://siumyeongri.gumroad.com/l/saju-2027-guide-kr" target="_blank" rel="noopener" data-i18n="guide.report">리포트 전에 무료로 먼저 — 2027 정미년 가이드 5쪽</a>
+                </div>
+              </div>
+            </div>
+          </article>
+    </div>
+  </section>
+
+  <!-- ───────────────────────────── method ───────────────────────────── -->
+  <section id="method" class="method">
+    <div class="wrap">
+      <p class="eyebrow" data-i18n="method.eyebrow">계산 방식</p>
+      <h2 data-i18n="method.title">이 사주를 계산하는 방법</h2>
+      <p class="lede narrow" data-i18n="method.lede">사주는 달력이 정확해야 바로 섭니다. 네 기둥은 날짜만 넣으면 나오는 단순한 공식이 아닙니다. 년주와 월주는 천문학적인 순간에 바뀌고, 하루 어긋나게 세운 사주는 다른 사주입니다. 이 페이지가 하는 일을 그대로 적습니다.</p>
+      <ol class="method-list">
+        <li>
+          <h4 data-i18n="method.h1">행성 이론으로 구한 태양 황경</h4>
+          <p data-i18n="method.p1">태양의 겉보기 황경은 천문대가 쓰는 행성 급수 VSOP87D를 180항으로 줄여 계산하고, 장동과 광행차를 더합니다. 1900년부터 2100년까지 해마다 전체 급수와 대조했고, 가장 큰 오차는 0.09각초, 시간으로 약 2초입니다.</p>
+        </li>
+        <li>
+          <h4 data-i18n="method.h2">24절기는 표에서 찾지 않고 직접 풉니다</h4>
+          <p data-i18n-html="method.p2">각 절기(<span class="notranslate" translate="no">節氣</span>)는 태양이 정확히 그 각도에 닿는 순간을 풀어서 찾습니다. 역학시와 상용시 사이 변환에는 Espenak과 Meeus의 ΔT 다항식을 씁니다. 공개된 절기 시각과 몇 초 안으로 맞습니다.</p>
+        </li>
+        <li>
+          <h4 data-i18n-html="method.h3">년과 월은 입춘(<span class="notranslate" translate="no">立春</span>)에 바뀝니다</h4>
+          <p data-i18n-html="method.p3">년주는 입춘에 바뀝니다. 1월 1일에 바뀌지 않습니다. 월주는 입춘의 인(<span class="notranslate" translate="no">寅</span>)월에서 시작해 태양 황경 30°마다 한 달씩 넘어갑니다. 절기 1분 앞뒤에 태어났다면 그 1분이 태어난 달을 정합니다.</p>
+        </li>
+        <li>
+          <h4 data-i18n="method.h4">일주는 끊기지 않는 육십갑자로 셉니다</h4>
+          <p data-i18n-html="method.p4">일주는 율리우스일(Julian Day Number)부터 세는 육십갑자를 끊김 없이 따르고, 날짜는 현지 자정에 바뀝니다. 23시부터 자정 사이에 태어나면 그날의 일간을 그대로 두고 자(<span class="notranslate" translate="no">子</span>)시를 씁니다(조자시 방식).</p>
+        </li>
+        <li>
+          <h4 data-i18n="method.h5">시주는 태어난 시각으로만 세웁니다</h4>
+          <p data-i18n-html="method.p5">23시부터 두 시간씩 지지를 나누고, 시간(時干)은 일간에서 끌어내는 고전 규칙 오서둔(<span class="notranslate" translate="no">五鼠遁</span>)을 따릅니다. 출생시간이 없으면 시주를 지어내지 않습니다. 세 기둥으로 읽고, 그것도 제대로 된 풀이 방식입니다.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ───────────────────────────── author ───────────────────────────── -->
+  <section id="author" class="method author">
+    <div class="wrap">
+      <p class="eyebrow" data-i18n="about.eyebrow">읽는 사람</p>
+      <h2 data-i18n="about.title">이 사주를 읽는 사람</h2>
+      <p class="lede narrow" data-i18n-html="about.body">시우명리를 세운 사람은 한국 명리학 연구자입니다. 공주대학교에서 동양학 석사(2018)와 박사(2025) 학위를 받았고, 박사 논문은 고전 《자평진전(<span class="notranslate" translate="no">子平真詮</span>)》의 격국론(<span class="notranslate" translate="no">格局論</span>)을 다뤘습니다. 이곳에서는 그 연구를 쉬운 말로 옮깁니다. 운명을 못 박지 않고, 때를 읽습니다. 일반 독자가 읽을 3부작 《음양서》·《오행서》·《자평진전》을 준비하고 있습니다.</p>
+    </div>
+  </section>
+
+  <!-- ───────────────────────────── faq ───────────────────────────── -->
+  <section id="faq" class="faq">
+    <div class="wrap">
+      <p class="eyebrow" data-i18n="faq.eyebrow">자주 묻는 질문</p>
+      <h2 data-i18n="faq.title">사주를 보기 전에</h2>
+      <div class="faq-grid">
+        <details>
+          <summary data-i18n="faq.q1">사주를 한 문단으로 말하면?</summary>
+          <p data-i18n-html="faq.a1">사주(<span class="notranslate" translate="no">四柱</span>, '네 기둥')는 중국에서 바쯔(八字)라 부르는 체계를 한국에서 읽는 방식입니다. 태어난 년·월·일·시를 각각 천간 하나와 지지 하나로 적어 모두 여덟 글자가 되고, 풀이는 그 글자들의 오행(목·화·토·금·수)이 서로 돕고 누르는 관계를 봅니다. 한국에서는 수백 년 동안 성격과 때와 직업을 이야기하는 언어로 써 왔습니다. 사건을 예언하는 도구는 아닙니다.</p>
+        </details>
+        <details>
+          <summary data-i18n="faq.q2">출생시간을 모르면요?</summary>
+          <p data-i18n="faq.a2">시간 없이 사주를 보세요. 시주가 빠지면 그림의 4분의 1, 주로 사적이고 집안 쪽 이야기가 비지만, 년·월·일만으로도 제대로 읽힙니다. 한국 명리가들은 세 기둥 사주를 늘 읽어 왔습니다. 정밀 리포트에도 어느 부분을 비워 두었는지 그대로 적습니다.</p>
+        </details>
+        <details>
+          <summary data-i18n="faq.q3">시간대가 왜 그렇게 큰 차이를 만드나요?</summary>
+          <p data-i18n="faq.a3">월주는 절기의 어느 쪽에서 태어났는지로 정해지고, 시주는 그 지역 시계로 정해지기 때문입니다. 상파울루 출생증명서의 시각은 서울 시각이 아닙니다. 태어날 때 시계가 맞춰져 있던 시간대를 고르면 나머지는 이 페이지가 바꿔 계산합니다.</p>
+        </details>
+        <details>
+          <summary data-i18n="faq.q4">별자리 운세인가요? 미래를 알려 주나요?</summary>
+          <p data-i18n="faq.a4">아닙니다. 미래를 맞힌다고 말하는 곳이 있다면 의심해 보세요. 사주는 타고난 기질과 때를 말합니다. 어떤 계절이 당신 같은 사람에게 유리한지, 어디서 노력이 저항을 만나는지. 사건이나 건강, 다른 사람의 선택은 확실히 말하지 않으며, 의료·법률·재정 상담을 대신하지 않습니다.</p>
+        </details>
+        <details>
+          <summary data-i18n="faq.q5">입력한 생년월일은 어떻게 되나요?</summary>
+          <p data-i18n="faq.a5">이 브라우저 안에서 사주를 계산하는 데만 쓰고, 서버로 보내거나 저장하거나 계정에 묶지 않습니다. 페이지를 한 번 불러오면 무료 사주는 오프라인에서도 계산됩니다.</p>
+        </details>
+        <details>
+          <summary data-i18n="faq.q6">왜 $19이고, 실제로 무엇을 받나요?</summary>
+          <p data-i18n="faq.a6">당신 사주에 맞춰 쓴 열아홉 쪽 PDF입니다. 이름만 바꿔 넣은 틀은 쓰지 않습니다. 지장간까지 적은 여덟 글자 전체, 사주에 실제로 필요한 오행과 그 오행 곁에 서는 법, 일과 돈, 인연, 2027년 열두 달, 그리고 대운이 들어 있습니다. 결제 뒤 영수증 메일에 이름·생년월일·출생시각·성별 네 줄을 회신하면, 보통 같은 날 PDF를 이메일로 받습니다.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-grid">
+    <div>
+      <span class="brand-text notranslate" translate="no">SIU MYEONGRI <em>· 사주팔자</em></span>
+      <p class="small" data-i18n-html="foot.tag">네 기둥을 차분히 읽습니다.<br>사주팔자 · 시우명리학 · 서울 · 2026년부터</p>
+      <p class="small foot-guide"><a data-guide href="https://siumyeongri.gumroad.com/l/saju-2027-guide-kr" target="_blank" rel="noopener" data-i18n="guide.foot">2027 무료 가이드북 (5쪽 PDF)</a></p>
+    </div>
+    <div class="foot-note">
+      <p class="small" data-i18n="foot.disclaimer">사주는 전통 해석 체계입니다. 이 사이트는 사주를 돌아보고 즐기는 용도로 내놓으며, 의료·법률·재정·심리 상담이나 사건 예언으로 내놓지 않습니다. 당신의 삶을 가장 잘 아는 사람은 당신입니다.</p>
+      <p class="small" data-i18n-html="foot.copy">© 2026 <span class="notranslate" translate="no">Siu Myeongri · 사주팔자 (시우명리학)</span>. 모든 사주는 브라우저 안에서 계산합니다.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="../js/vsop-earth.js"></script>
+<script src="../js/saju-engine.js"></script>
+<script src="../js/lunar-kr.js"></script>
+<script src="../js/content.js"></script>
+<script src="../js/content_ko.js"></script>
+<script src="../js/i18n.js"></script>
+<script src="../js/app.js"></script>
+</body>
+</html>

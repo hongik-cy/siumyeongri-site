@@ -22,6 +22,12 @@
   };
   function links() { return LINKS[I.lang()] || LINKS.en; }
 
+  // 샘플 PDF 같은 사이트 안 파일은 사이트 맨 위(이 파일이 있는 js/의 한 단계 위)를 기준으로 잡는다.
+  // 그래야 / 와 /ko/ 어느 페이지에서도 같은 파일을 가리킨다.
+  var SITE_ROOT = document.currentScript && document.currentScript.src
+    ? new URL("../", document.currentScript.src).href : "";
+  function siteFile(p) { return SITE_ROOT ? new URL(p, SITE_ROOT).href : p; }
+
   var C_EN = window.SAJU_CONTENT;
   var C_KO = window.SAJU_CONTENT_KO;
   var S = window.Saju;
@@ -589,7 +595,7 @@
       btn.rel = "noopener";
     }
     if (sample) {
-      sample.href = L.sample;
+      sample.href = siteFile(L.sample);
       sample.target = "_blank";
       sample.rel = "noopener";
     }
@@ -610,6 +616,6 @@
     render();
   });
 
-  I.init();   // 저장된 언어(또는 ?lang=)로 고정 문구를 바꾸고 위 onChange가 화면을 맞춘다
+  I.init();   // 이 페이지 언어(/ = 영어, /ko/ = 한국어)로 고정 문구를 입히고 위 onChange가 화면을 맞춘다
   wireLinks(); // 사주를 세우기 전 첫 화면에서도 가이드·결제 링크를 언어에 맞춘다
 })();

@@ -3,6 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+/* 언어별 주소: / = 영어, /ko/ = 한국어. ?lang= 값이나 전에 고른 언어(js/i18n.js와 같은 키)가
+   이 페이지 언어와 다르면 화면을 그리기 전에 그 주소로 옮긴다. 검색엔진은 고른 언어가 없어 이 페이지를 그대로 읽는다. */
+(function () {
+  var page = document.documentElement.lang, key = "siumyeongri.lang";
+  var q = /[?&]lang=(en|ko)\b/.exec(location.search), want = q && q[1];
+  try { if (want) localStorage.setItem(key, want); else if (page === "en") want = localStorage.getItem(key); } catch (e) {}
+  if ((want === "en" || want === "ko") && want !== page) location.replace((want === "ko" ? "ko/" : "../") + location.search + location.hash);
+})();
+</script>
 <title>Free Saju Calculator — Your Korean Birth Chart | Siu Myeongri</title>
 <meta name="description" content="Calculate your Korean saju birth chart free in 2 minutes. See your Four Pillars, Day Master, and 10-year luck cycle. Not fate. Timing.">
 <meta property="og:title" content="Free Saju Calculator — Your Korean Birth Chart | Siu Myeongri">
@@ -10,6 +20,11 @@
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="ko_KR">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://siumyeongri.com/">
+<link rel="canonical" href="https://siumyeongri.com/">
+<link rel="alternate" hreflang="en" href="https://siumyeongri.com/">
+<link rel="alternate" hreflang="ko" href="https://siumyeongri.com/ko/">
+<link rel="alternate" hreflang="x-default" href="https://siumyeongri.com/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2317150F'/%3E%3Ctext x='32' y='44' font-size='34' font-family='serif' text-anchor='middle' fill='%23C8A97E'%3E%E5%9B%9B%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="css/style.css">
 </head>
@@ -32,8 +47,8 @@
         <a class="nav-guide" data-guide href="https://siumyeongri.gumroad.com/l/saju-2027-guide" target="_blank" rel="noopener" data-i18n="guide.nav">Free guide</a>
       </nav>
       <div class="lang-switch notranslate" translate="no" role="group" aria-label="Language / 언어">
-        <button type="button" data-lang="en" aria-pressed="true" lang="en"><span>EN</span></button>
-        <button type="button" data-lang="ko" aria-pressed="false" lang="ko"><span>한국어</span></button>
+        <a href="./" data-lang="en" hreflang="en" lang="en" aria-current="true"><span>EN</span></a>
+        <a href="ko/" data-lang="ko" hreflang="ko" lang="ko"><span>한국어</span></a>
       </div>
     </div>
   </div>

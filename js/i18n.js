@@ -1,6 +1,10 @@
 /* ============================================================================
    Siu Myeongri · 사주팔자 — EN | 한국어 전환
-   - 영문 고정 문구는 index.html에 그대로 두고, 처음 불러올 때 읽어 둔다.
+   - 언어마다 주소가 따로 있다: / = 영어(index.html), /ko/ = 한국어(ko/index.html).
+     ko/index.html은 build/make_ko_page.js가 index.html과 이 파일의 STATIC_KO·META·MSG로 만든다.
+     STATIC_KO를 고치면 그 스크립트를 다시 돌린다(검색엔진은 JS 없이 ko/index.html의 글자를 읽는다).
+   - 페이지 언어는 <html lang>으로 정한다. EN/한국어는 다른 언어 주소로 옮겨 가는 링크다.
+     ?lang= 직접 진입과 전에 고른 언어는 각 페이지 <head>의 짧은 스크립트가 먼저 맞는 주소로 보낸다.
    - 한국어는 이 파일의 사전에서 가져온다(docs/사이트-수정지시-20261216 3-3절 용어 사전).
    - 화면에서 만드는 문장(결과·오류)은 MSG.en / MSG.ko 두 벌을 둔다.
    ========================================================================== */
@@ -191,78 +195,83 @@
   };
 
   // ------------------------------------------------------------ 전환 장치
-  var KEY = "siumyeongri.lang";
+  var KEY = "siumyeongri.lang";   // <head>의 주소 맞춤 스크립트(index.html·ko/index.html)도 같은 키를 읽는다
+  var page = "en";                // 이 문서의 언어(<html lang>): / = en, /ko/ = ko
   var current = "en";
-  var enStatic = {}, enAttr = {}, enTitle = "", enDesc = "";
+  var pageStatic = {}, pageAttr = {}, pageTitle = "", pageDesc = "";
   var listeners = [];
 
-  function captureEnglish() {
+  // 문서에 적혀 있는 고정 문구를 읽어 둔다. 사전에 없는 키는 이 글자를 그대로 쓴다.
+  function capturePage() {
     Array.prototype.forEach.call(document.querySelectorAll("[data-i18n]"), function (el) {
-      enStatic[el.getAttribute("data-i18n")] = { html: false, v: el.textContent };
+      pageStatic[el.getAttribute("data-i18n")] = { html: false, v: el.textContent };
     });
     Array.prototype.forEach.call(document.querySelectorAll("[data-i18n-html]"), function (el) {
-      enStatic[el.getAttribute("data-i18n-html")] = { html: true, v: el.innerHTML };
+      pageStatic[el.getAttribute("data-i18n-html")] = { html: true, v: el.innerHTML };
     });
     Array.prototype.forEach.call(document.querySelectorAll("[data-i18n-attr]"), function (el) {
       el.getAttribute("data-i18n-attr").split(";").forEach(function (pair) {
         var p = pair.split(":");
-        enAttr[p[1]] = el.getAttribute(p[0]);
+        pageAttr[p[1]] = el.getAttribute(p[0]);
       });
     });
-    enTitle = document.title;
+    pageTitle = document.title;
     var md = document.querySelector('meta[name="description"]');
-    enDesc = md ? md.getAttribute("content") : "";
+    pageDesc = md ? md.getAttribute("content") : "";
   }
 
+  // 한 페이지는 자기 언어로만 그린다(/ = 영어, /ko/ = 한국어). /ko/에서는 정적 글자가 이미 한국어지만,
+  // ko/index.html을 다시 만들지 않은 채 사전만 바뀐 경우에도 화면이 최신 사전을 따르도록 한 번 더 입힌다.
   function apply(lang) {
     current = lang === "ko" ? "ko" : "en";
     var ko = current === "ko";
     document.documentElement.setAttribute("lang", current);
     Array.prototype.forEach.call(document.querySelectorAll("[data-i18n]"), function (el) {
       var k = el.getAttribute("data-i18n");
-      el.textContent = ko && STATIC_KO[k] !== undefined ? STATIC_KO[k] : enStatic[k].v;
+      el.textContent = ko && STATIC_KO[k] !== undefined ? STATIC_KO[k] : pageStatic[k].v;
     });
     Array.prototype.forEach.call(document.querySelectorAll("[data-i18n-html]"), function (el) {
       var k = el.getAttribute("data-i18n-html");
-      el.innerHTML = ko && STATIC_KO[k] !== undefined ? STATIC_KO[k] : enStatic[k].v;
+      el.innerHTML = ko && STATIC_KO[k] !== undefined ? STATIC_KO[k] : pageStatic[k].v;
     });
     Array.prototype.forEach.call(document.querySelectorAll("[data-i18n-attr]"), function (el) {
       el.getAttribute("data-i18n-attr").split(";").forEach(function (pair) {
         var p = pair.split(":");
-        el.setAttribute(p[0], ko && STATIC_KO[p[1]] !== undefined ? STATIC_KO[p[1]] : enAttr[p[1]]);
+        el.setAttribute(p[0], ko && STATIC_KO[p[1]] !== undefined ? STATIC_KO[p[1]] : pageAttr[p[1]]);
       });
     });
-    document.title = ko ? META.ko.title : enTitle;
+    document.title = ko ? META.ko.title : pageTitle;
     var md = document.querySelector('meta[name="description"]');
-    if (md) md.setAttribute("content", ko ? META.ko.description : enDesc);
+    if (md) md.setAttribute("content", ko ? META.ko.description : pageDesc);
     Array.prototype.forEach.call(document.querySelectorAll(".lang-switch [data-lang]"), function (b) {
-      b.setAttribute("aria-pressed", b.getAttribute("data-lang") === current ? "true" : "false");
+      if (b.getAttribute("data-lang") === current) b.setAttribute("aria-current", "true");
+      else b.removeAttribute("aria-current");
     });
     listeners.forEach(function (fn) { fn(current); });
   }
 
-  // 언어 선택을 주소에도 남긴다(새로 고침·링크 공유에서 유지). ?lang= 값이 있으면 갈아 끼운다.
-  function syncUrl(lang) {
-    try {
-      var url = new URL(location.href);
-      if (url.searchParams.get("lang")) url.searchParams.set("lang", lang);
-      history.replaceState(null, "", url.pathname + (url.searchParams.toString() ? "?" + url.searchParams.toString() : "") + url.hash);
-    } catch (e) { /* replaceState 불가 환경 */ }
+  function remember(lang) {
+    try { localStorage.setItem(KEY, lang); } catch (e) { /* 저장 불가 환경 */ }
   }
 
+  // 다른 언어 페이지의 주소. 링크의 href(/에서는 ko/, /ko/에서는 ../)를 기준으로 하고,
+  // 주소에 ?lang=이 있으면 새 언어로 갈아 끼우며 #위치는 그대로 가져간다(새로 고침·링크 공유에서 유지).
+  function urlFor(lang) {
+    var link = document.querySelector('.lang-switch [data-lang="' + lang + '"][href]');
+    var url = new URL(link ? link.getAttribute("href") : (lang === "ko" ? "ko/" : "../"), location.href);
+    var q = new URLSearchParams(location.search);
+    if (q.has("lang")) q.set("lang", lang);
+    url.search = q.toString();
+    url.hash = location.hash;
+    return url.href;
+  }
+
+  // 언어를 고른다: 선택을 저장하고, 이 페이지와 다른 언어면 그 언어의 주소로 옮겨 간다.
   function setLang(lang, save) {
-    apply(lang);
-    if (save !== false) {
-      try { localStorage.setItem(KEY, current); } catch (e) { /* 저장 불가 환경 */ }
-      syncUrl(current);
-    }
-  }
-
-  function initialLang() {
-    var q = /[?&]lang=(en|ko)\b/.exec(location.search);
-    if (q) { try { localStorage.setItem(KEY, q[1]); } catch (e) {} return q[1]; }
-    try { var s = localStorage.getItem(KEY); if (s === "ko" || s === "en") return s; } catch (e) {}
-    return "en";
+    lang = lang === "ko" ? "ko" : "en";
+    if (save !== false) remember(lang);
+    if (lang !== page) { location.href = urlFor(lang); return; }
+    if (lang !== current) apply(lang);
   }
 
   function t(key, vars) {
@@ -273,11 +282,18 @@
   }
 
   function init() {
-    captureEnglish();
+    page = document.documentElement.getAttribute("lang") === "ko" ? "ko" : "en";
+    capturePage();
     Array.prototype.forEach.call(document.querySelectorAll(".lang-switch [data-lang]"), function (b) {
-      b.addEventListener("click", function () { setLang(b.getAttribute("data-lang")); });
+      var lang = b.getAttribute("data-lang");
+      b.addEventListener("click", function (ev) {
+        if (ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.altKey) { remember(lang); return; }   // 새 탭·새 창은 브라우저에 맡긴다
+        ev.preventDefault();
+        setLang(lang);
+      });
+      b.addEventListener("auxclick", function (ev) { if (ev.button === 1) remember(lang); });  // 가운데 버튼으로 새 탭(오른쪽 버튼 메뉴는 제외)
     });
-    apply(initialLang());
+    apply(page);
   }
 
   global.SiuI18n = {
@@ -287,6 +303,10 @@
     onChange: function (fn) { listeners.push(fn); },
     t: t,
     hz: HZ,
-    NAMES: NAMES
+    NAMES: NAMES,
+    // build/make_ko_page.js가 ko/index.html을 만들 때 읽는다
+    STATIC_KO: STATIC_KO,
+    META: META,
+    MSG: MSG
   };
 })(window);

@@ -481,14 +481,15 @@ input[type="time"]:disabled { opacity: .45; }
 /* ── 언어 전환 · 음력 입력 · 양력/음력 병기 (2026-12-16) ───────── */
 .head-end { display: flex; align-items: center; gap: 1.4rem; }
 .lang-switch { display: inline-flex; align-items: center; font-family: var(--sans); font-size: .78rem; letter-spacing: .04em; white-space: nowrap; }
-.lang-switch button {
+/* EN·한국어는 언어별 주소(/, /ko/)로 가는 링크다(2026-12-17) */
+.lang-switch a {
   background: none; border: 0; padding: .35rem .15rem; margin: 0; cursor: pointer;
-  font: inherit; color: var(--ink-faint); border-bottom: 1px solid transparent;
+  font: inherit; color: var(--ink-faint); border-bottom: 1px solid transparent; text-decoration: none;
 }
-.lang-switch button + button::before { content: "|"; color: var(--line); margin: 0 .45rem; display: inline-block; }
-.lang-switch button[aria-pressed="true"] { color: var(--ink); font-weight: 600; }
-.lang-switch button[aria-pressed="true"] span { border-bottom: 2px solid var(--gold); padding-bottom: 1px; }
-.lang-switch button:focus-visible { outline: 2px solid var(--gold-soft); outline-offset: 2px; }
+.lang-switch a + a::before { content: "|"; color: var(--line); margin: 0 .45rem; display: inline-block; }
+.lang-switch a[aria-current="true"] { color: var(--ink); font-weight: 600; }
+.lang-switch a[aria-current="true"] span { border-bottom: 2px solid var(--gold); padding-bottom: 1px; }
+.lang-switch a:focus-visible { outline: 2px solid var(--gold-soft); outline-offset: 2px; }
 @media (max-width: 480px) {
   .head-inner { gap: .5rem; }
   .brand { gap: .45rem; }
@@ -496,7 +497,7 @@ input[type="time"]:disabled { opacity: .45; }
   .brand-text { font-size: .78rem; letter-spacing: .06em; }
   .brand-text em { font-size: .82rem; }
   .lang-switch { font-size: .74rem; }
-  .lang-switch button + button::before { margin: 0 .3rem; }
+  .lang-switch a + a::before { margin: 0 .3rem; }
 }
 @media (max-width: 340px) { .brand-text em { display: none; } }
 
