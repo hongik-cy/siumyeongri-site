@@ -99,6 +99,8 @@
     "report.buyNote": "Gumroad 보안 결제 · 맞춤 PDF 19쪽을 이메일로 보내 드립니다",
     "report.vatNote": "해외 결제 플랫폼(Gumroad)을 통해 결제되며 부가세 포함 약 28,000원대($19 + VAT)가 청구됩니다. 결제 완료 후 영수증 메일 답장으로 생년월일시를 보내주시면 맞춤 제작해 드립니다.",
     "report.sampleLink": "샘플 리포트 보기 · 열아홉 쪽 A4 PDF (한국어)",
+    "report.pausedLabel": "리포트 준비 중",
+    "report.pausedNote": "리포트를 새로 다듬고 있어 잠시 주문을 받지 않습니다. 다시 열면 이 자리에 주문 버튼을 둡니다.",
     "guide.report": "리포트 전에 무료로 먼저 — 2027 정미년 가이드 5쪽",
 
     "method.eyebrow": "계산 방식",

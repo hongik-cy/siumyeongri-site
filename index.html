@@ -257,11 +257,15 @@
               <div class="chapters">
                 <h4 data-i18n="report.inside">What is inside</h4>
                 <ol id="chapter-list"></ol>
-                <div class="buy">
+                <!-- 리포트 주문 잠시 멈춤(2026-12-18): is-paused가 있으면 결제 버튼·결제 안내·샘플 PDF 링크를 가리고 '준비 중' 안내를 보인다.
+                     다시 열 때는 아래 div에서 is-paused만 지우고 node build/make_ko_page.js로 /ko/를 다시 만든다. -->
+                <div class="buy is-paused">
+                  <p class="btn btn-block btn-paused paused-label" data-i18n="report.pausedLabel">Report being updated</p>
+                  <p class="buy-note paused-note" data-i18n="report.pausedNote">We are updating the report, so orders are paused for now. The order button comes back here when orders reopen.</p>
                   <p class="buy-note vat-note" data-i18n="report.vatNote">Payments are handled by Gumroad, an overseas payment platform: a card is charged about $19 plus VAT (roughly ₩28,000 when paid from Korea). After paying, reply to the receipt with your birth date, time and gender, and the report is written to order.</p>
                   <a class="btn btn-primary btn-block" id="checkout" href="https://siumyeongri.gumroad.com/l/saju-master-report" target="_blank" rel="noopener" data-i18n="report.buy">Unlock the Full Report — $19</a>
                   <p class="buy-note" id="checkout-note" data-i18n="report.buyNote">Secure checkout by Gumroad · custom 19-page PDF delivered by email</p>
-                  <a class="sample-link" href="sample_master_report.pdf" target="_blank" rel="noopener" data-i18n="report.sampleLink">Read a sample report — 19 pages, A4 PDF</a>
+                  <a class="sample-link sample-pdf" href="sample_master_report.pdf" target="_blank" rel="noopener" data-i18n="report.sampleLink">Read a sample report — 19 pages, A4 PDF</a>
                   <a class="sample-link" data-guide href="https://siumyeongri.gumroad.com/l/saju-2027-guide" target="_blank" rel="noopener" data-i18n="guide.report">Not ready for the report? The 2027 guide is free — 5 pages</a>
                 </div>
               </div>
