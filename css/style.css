@@ -412,6 +412,8 @@ input[type="date"]:focus, input[type="time"]:focus, select:focus {
 .buy.is-paused .paused-note { display: block; margin: 0 0 .2rem; line-height: 1.55; }
 .buy.is-paused .vat-note, .buy.is-paused #checkout, .buy.is-paused #checkout-note, .buy.is-paused .sample-pdf { display: none; }
 .btn-paused { margin: 0 0 .7rem; background: var(--paper-3); color: var(--ink-faint); border-color: var(--line); cursor: default; }
+/* 맨 위 $19 버튼(.hero-paused): 리포트 준비 중 동안 가림, 영·한 공통 (2026-12-18) */
+.hero-paused { display: none !important; }
 @media (max-width: 860px) {
   .report-cta-inner { grid-template-columns: 1fr; }
   .chapters { border-left: 0; padding-left: 0; border-top: 1px solid var(--line-soft); padding-top: 1.4rem; }
