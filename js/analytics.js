@@ -1,0 +1,94 @@
+/* 측정 뼈대 (GA4 · Meta Pixel) — ID를 채우기 전에는 아무것도 로드·전송하지 않는다(no-op).
+   개인정보 원칙: 생년월일·시간·성별·이름·메일·원국 글자(일간 포함)는 어떤 경우에도 보내지 않는다.
+   - 이벤트 이름과 파라미터 키는 아래 허용 목록에 있는 것만 나가고, 값은 짧은 영문 소문자 토큰만 통과한다.
+   - UTM(utm_source·medium·campaign·content·term)은 이 탭의 sessionStorage에만 두고 이벤트에 붙인다.
+   ID를 켜려면: GA4_ID = "G-XXXXXXXXXX", META_PIXEL_ID = "숫자" 를 채우고 개인정보 처리방침에 측정 도구 고지를 먼저 넣는다.
+   사용: SiuAnalytics.track("iljin_share_card", { format: "9x16" }) */
+(function (global) {
+  "use strict";
+
+  var GA4_ID = "";        // 예: "G-ABCDE12345" — 비어 있으면 로드하지 않는다
+  var META_PIXEL_ID = ""; // 예: "1234567890123456" — 비어 있으면 로드하지 않는다
+
+  var EVENTS = {
+    view_iljin: "ViewContent", iljin_select_stem: "CustomizeProduct", iljin_share_card: "Share",
+    iljin_copy_link: "Share", view_mulsang: "ViewContent", generate_lead: "Lead"
+  };
+  var PARAM_KEYS = { method: 1, format: 1, placement: 1, utm_source: 1, utm_medium: 1, utm_campaign: 1, utm_content: 1, utm_term: 1 };
+  var UTM_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"];
+  var SS_KEY = "siu_utm";
+  var TOKEN = /^[a-z0-9_.\-]{1,40}$/;
+
+  function clean(v) {
+    var s = String(v == null ? "" : v).toLowerCase();
+    // 날짜·연도·긴 숫자처럼 생년월일이 섞일 수 있는 값은 토큰 모양이어도 막는다.
+    if (/\d{3,}|\d{2}[-_.]\d{2}/.test(s)) return null;
+    return TOKEN.test(s) ? s : null;
+  }
+
+  function captureUtm() {
+    var got = {}, any = false;
+    try {
+      var q = new URLSearchParams(global.location.search);
+      UTM_KEYS.forEach(function (k) { var v = clean(q.get(k)); if (v) { got[k] = v; any = true; } });
+      if (any) global.sessionStorage.setItem(SS_KEY, JSON.stringify(got));
+      else { var s = global.sessionStorage.getItem(SS_KEY); if (s) got = JSON.parse(s) || {}; }
+    } catch (e) { /* 저장소 차단 환경은 UTM 없이 진행 */ }
+    return got;
+  }
+
+  var utm = captureUtm();
+  var enabled = !!(GA4_ID || META_PIXEL_ID) && !(global.navigator && global.navigator.doNotTrack === "1");
+  var loaded = false;
+
+  function load() {
+    if (loaded || !enabled) return;
+    loaded = true;
+    var d = global.document;
+    if (GA4_ID) {
+      var s = d.createElement("script");
+      s.async = true; s.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(GA4_ID);
+      d.head.appendChild(s);
+      global.dataLayer = global.dataLayer || [];
+      global.gtag = function () { global.dataLayer.push(arguments); };
+      global.gtag("js", new Date());
+      global.gtag("config", GA4_ID);
+    }
+    if (META_PIXEL_ID && !global.fbq) {
+      var n = global.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); };
+      n.push = n; n.loaded = true; n.version = "2.0"; n.queue = [];
+      var t = d.createElement("script");
+      t.async = true; t.src = "https://connect.facebook.net/en_US/fbevents.js";
+      d.head.appendChild(t);
+      global.fbq("init", META_PIXEL_ID);
+      global.fbq("track", "PageView");
+    }
+  }
+
+  // 허용 목록을 통과한 파라미터만 남긴다(테스트에서도 쓰도록 노출).
+  function sanitize(params) {
+    var out = {}, k, v;
+    params = params || {};
+    for (k in params) {
+      if (!Object.prototype.hasOwnProperty.call(params, k) || !PARAM_KEYS[k]) continue;
+      v = clean(params[k]);
+      if (v) out[k] = v;
+    }
+    for (k in utm) if (!out[k]) out[k] = utm[k];
+    return out;
+  }
+
+  function track(name, params) {
+    if (!EVENTS[name]) return false;
+    var p = sanitize(params);
+    if (!enabled) return false;
+    load();
+    try {
+      if (GA4_ID && global.gtag) global.gtag("event", name, p);
+      if (META_PIXEL_ID && global.fbq) global.fbq(name === "generate_lead" ? "track" : "trackCustom", name === "generate_lead" ? "Lead" : name, p);
+    } catch (e) { /* 측정 실패가 화면을 막지 않는다 */ }
+    return true;
+  }
+
+  global.SiuAnalytics = { track: track, sanitize: sanitize, utm: function () { return utm; }, enabled: function () { return enabled; }, EVENTS: EVENTS };
+})(typeof window !== "undefined" ? window : globalThis);

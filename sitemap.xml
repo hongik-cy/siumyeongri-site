@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 영어(/)와 한국어(/ko/) 두 주소, 그리고 계절 단비 체험판(/mulsang/ · /ko/mulsang/). 서로 가리키는 hreflang은 각 페이지 <head>에 있다. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://siumyeongri.com/</loc>
+  </url>
+  <url>
+    <loc>https://siumyeongri.com/ko/</loc>
+  </url>
+  <url>
+    <loc>https://siumyeongri.com/mulsang/</loc>
+  </url>
+  <url>
+    <loc>https://siumyeongri.com/ko/mulsang/</loc>
+  </url>
+  <url>
+    <loc>https://siumyeongri.com/ko/iljin/</loc>
+  </url>
+</urlset>

@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+/* 언어별 주소: / = 영어, /ko/ = 한국어. ?lang= 값이나 전에 고른 언어(js/i18n.js와 같은 키)가
+   이 페이지 언어와 다르면 화면을 그리기 전에 그 주소로 옮긴다. 검색엔진은 고른 언어가 없어 이 페이지를 그대로 읽는다. */
+(function () {
+  var page = document.documentElement.lang, key = "siumyeongri.lang";
+  var q = /[?&]lang=(en|ko)\b/.exec(location.search), want = q && q[1];
+  try { if (want) localStorage.setItem(key, want); else if (page === "en") want = localStorage.getItem(key); } catch (e) {}
+  if ((want === "en" || want === "ko") && want !== page) location.replace((want === "ko" ? "ko/" : "../") + location.search + location.hash);
+})();
+</script>
+<title>Free Saju Calculator — Your Korean Birth Chart | Siu Myeongri</title>
+<meta name="description" content="Calculate your Korean saju birth chart free in 2 minutes. See your Four Pillars, Day Master, and 10-year luck cycle. Not fate. Timing.">
+<meta property="og:title" content="Free Saju Calculator — Your Korean Birth Chart | Siu Myeongri">
+<meta property="og:description" content="Calculate your Korean saju birth chart free in 2 minutes. See your Four Pillars, Day Master, and 10-year luck cycle. Not fate. Timing.">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://siumyeongri.com/">
+<meta property="og:image" content="https://siumyeongri.com/mulsang/og-mulsang-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Siu Myeongri — Korean Four Pillars saju calculator">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Free Saju Calculator — Your Korean Birth Chart | Siu Myeongri">
+<meta name="twitter:description" content="Calculate your Korean saju birth chart free in 2 minutes. See your Four Pillars, Day Master, and 10-year luck cycle. Not fate. Timing.">
+<meta name="twitter:image" content="https://siumyeongri.com/mulsang/og-mulsang-en.png">
+<link rel="canonical" href="https://siumyeongri.com/">
+<link rel="alternate" hreflang="en" href="https://siumyeongri.com/">
+<link rel="alternate" hreflang="ko" href="https://siumyeongri.com/ko/">
+<link rel="alternate" hreflang="x-default" href="https://siumyeongri.com/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2317150F'/%3E%3Ctext x='32' y='44' font-size='34' font-family='serif' text-anchor='middle' fill='%23C8A97E'%3E%E5%9B%9B%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<a class="skip" href="#cast" data-i18n="skip">Skip to the chart</a>
+
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="#top" aria-label="Siu Myeongri · 사주팔자 home" data-i18n-attr="aria-label:brand.aria">
+      <span class="seal notranslate" aria-hidden="true" translate="no">四柱</span>
+      <span class="brand-text notranslate" translate="no">SIU MYEONGRI <em>· 사주팔자</em></span>
+    </a>
+    <div class="head-end">
+      <nav class="site-nav" aria-label="Sections" data-i18n-attr="aria-label:nav.aria">
+        <a href="#cast" data-i18n="nav.free">Free chart</a>
+        <a href="#full" data-i18n="nav.full">Full report</a>
+        <a href="#method" data-i18n="nav.method">Method</a>
+        <a href="#faq" data-i18n="nav.faq">Questions</a>
+        <a class="nav-guide" data-guide href="https://siumyeongri.gumroad.com/l/saju-2027-guide" target="_blank" rel="noopener" data-i18n="guide.nav">Free guide</a>
+      </nav>
+      <div class="lang-switch notranslate" translate="no" role="group" aria-label="Language / 언어">
+        <a href="./" data-lang="en" hreflang="en" lang="en" aria-current="true"><span>EN</span></a>
+        <a href="ko/" data-lang="ko" hreflang="ko" lang="ko"><span>한국어</span></a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ───────────────────────────── hero ───────────────────────────── -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow" data-i18n-html="hero.eyebrow">Korean Four Pillars · 사주팔자 · <span class="notranslate" translate="no">四柱八字</span></p>
+        <h1 data-i18n-html="hero.h1">Your life,<br>written in four pillars.</h1>
+        <p class="lede" data-i18n="hero.lede">
+          This free saju calculator casts your Korean birth chart in four pillars.
+          Year, month, day, hour: eight characters that show how you are built. Most sites guess the month.
+          This one solves for the Sun's true longitude, so your chart changes at the exact
+          minute a solar term turns.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#cast" data-i18n="hero.cta">Cast my chart — free</a>
+          <a class="btn btn-ghost hero-paused" href="#full" data-i18n="hero.cta2">See the $19 report</a>
+          <a class="btn btn-ghost" data-guide href="https://siumyeongri.gumroad.com/l/saju-2027-guide" target="_blank" rel="noopener" data-i18n="guide.cta">Free 2027 guide</a>
+        </div>
+        <ul class="hero-facts">
+          <li data-i18n-html="hero.f1"><b>24 solar terms</b> solved to the minute, 1900–2100</li>
+          <li data-i18n-html="hero.f2"><b>Nothing stored</b> — your birth data is calculated in your browser</li>
+          <li data-i18n-html="hero.f3"><b>Two minutes</b> from birth date to a full four-pillar reading</li>
+        </ul>
+      </div>
+
+      <div class="hero-art notranslate" aria-hidden="true" translate="no">
+        <div class="ink-disc">
+          <span class="ink-char c1">子</span>
+          <span class="ink-char c2">午</span>
+          <span class="ink-char c3">卯</span>
+          <span class="ink-char c4">酉</span>
+          <span class="ink-center">四柱</span>
+        </div>
+        <p class="hero-caption" data-i18n-html="hero.caption">A chart is a portrait drawn in elements —<br>not a verdict.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────────────────────── form ───────────────────────────── -->
+  <section id="cast" class="cast">
+    <div class="wrap">
+      <div class="form-card">
+        <div class="form-head">
+          <p class="eyebrow" data-i18n="form.eyebrow">Step one</p>
+          <h2 data-i18n="form.title">Cast your chart</h2>
+          <p class="small" data-i18n="form.privacy">Your birth date and time are used for this calculation only. Nothing is sent anywhere.</p>
+        </div>
+
+        <form id="chart-form" novalidate>
+          <div class="field">
+            <label for="birth-date-text" id="birth-date-label" data-i18n="form.date">Birth date</label>
+            <div class="date-fast" id="date-fast">
+              <input type="text" id="birth-date-text" class="fast-input date-text" inputmode="numeric" autocomplete="off" spellcheck="false" placeholder="e.g. 19700512" aria-describedby="date-fast-hint" data-i18n-attr="placeholder:form.datePh">
+              <div class="date-pick" id="solar-pick">
+                <select id="birth-y" aria-label="Birth year" data-i18n-attr="aria-label:form.year"></select>
+                <select id="birth-m" aria-label="Birth month" data-i18n-attr="aria-label:form.month"></select>
+                <select id="birth-d" aria-label="Birth day" data-i18n-attr="aria-label:form.day"></select>
+              </div>
+            </div>
+            <input type="hidden" id="birth-date" name="birth-date">
+            <p class="hint" id="date-fast-hint" data-i18n="form.fastHint">Type 8 digits (e.g. 19700512) and it becomes 1970-05-12 — or pick year · month · day below.</p>
+            <p class="field-error" id="date-error" role="alert" hidden></p>
+            <div class="lunar-pick" id="lunar-pick" hidden>
+              <select id="lunar-y" aria-label="Lunar year" data-i18n-attr="aria-label:form.lunarY"></select>
+              <select id="lunar-m" aria-label="Lunar month" data-i18n-attr="aria-label:form.lunarM"></select>
+              <select id="lunar-d" aria-label="Lunar day" data-i18n-attr="aria-label:form.lunarD"></select>
+            </div>
+            <div class="date-modes">
+              <label class="check" for="date-lunar">
+                <input type="checkbox" id="date-lunar" name="date-lunar">
+                <span data-i18n="form.lunar">Lunar (음력)</span>
+              </label>
+              <label class="check" for="date-leap" id="date-leap-wrap" hidden>
+                <input type="checkbox" id="date-leap" name="date-leap" disabled>
+                <span data-i18n="form.leap">Leap month (윤달)</span>
+              </label>
+            </div>
+            <p class="hint" id="date-hint" data-i18n="form.dateHint">Solar (Gregorian) by default. Tick Lunar (음력) if your birth record uses the Korean lunar calendar.</p>
+            <p class="hint" id="lunar-hint" data-i18n="form.lunarHint" hidden>The numbers you typed are read as lunar and converted for the chart; they are not carried over from the solar date. Lunar input covers 1900–2050.</p>
+          </div>
+
+          <div class="field">
+            <label for="birth-time-text" data-i18n="form.time">Birth time</label>
+            <div class="time-fast" id="time-fast">
+              <input type="text" id="birth-time-text" class="fast-input time-text" inputmode="numeric" autocomplete="off" spellcheck="false" placeholder="e.g. 1430" data-i18n-attr="placeholder:form.timePh">
+              <div class="time-pick" id="time-pick">
+                <select id="birth-h" aria-label="Hour" data-i18n-attr="aria-label:form.hour"></select>
+                <select id="birth-min" aria-label="Minute" data-i18n-attr="aria-label:form.minute"></select>
+              </div>
+            </div>
+            <input type="hidden" id="birth-time" name="birth-time">
+            <p class="field-error" id="time-error" role="alert" hidden></p>
+            <label class="check" for="time-unknown">
+              <input type="checkbox" id="time-unknown" name="time-unknown">
+              <span data-i18n="form.unknown">I don't know my birth time</span>
+            </label>
+            <p class="hint" id="time-hint">The hour pillar needs the clock time. Without it we read three pillars and hold the fourth open.</p>
+          </div>
+
+          <div class="field" id="gender-field">
+            <span class="label" data-i18n="form.gender">Gender</span>
+            <div class="segmented" role="radiogroup" aria-label="Gender" data-i18n-attr="aria-label:form.gender">
+              <label><input type="radio" name="gender" value="female"><span data-i18n="form.female">Female</span></label>
+              <label><input type="radio" name="gender" value="male"><span data-i18n="form.male">Male</span></label>
+            </div>
+            <p class="field-error" id="gender-error" role="alert" hidden></p>
+            <p class="hint" data-i18n="form.genderHint">Sets the direction of your ten-year luck cycles (daewoon).</p>
+          </div>
+
+          <div class="field">
+            <label for="tz" data-i18n="form.tz">Time zone of your birth time</label>
+            <select id="tz" name="tz">
+              <option value="9" selected data-i18n="tz.9">Seoul · Korea (UTC+9)</option>
+              <option value="8" data-i18n="tz.8">Taipei / Beijing / Singapore (UTC+8)</option>
+              <option value="10" data-i18n="tz.10">Sydney (UTC+10)</option>
+              <option value="7" data-i18n="tz.7">Bangkok / Jakarta (UTC+7)</option>
+              <option value="5.5" data-i18n="tz.5_5">India (UTC+5:30)</option>
+              <option value="4" data-i18n="tz.4">Dubai (UTC+4)</option>
+              <option value="1" data-i18n="tz.1">Paris / Berlin (UTC+1)</option>
+              <option value="0" data-i18n="tz.0">London (UTC+0)</option>
+              <option value="-3" data-i18n="tz.m3">São Paulo (UTC−3)</option>
+              <option value="-5" data-i18n="tz.m5">New York (UTC−5)</option>
+              <option value="-6" data-i18n="tz.m6">Chicago (UTC−6)</option>
+              <option value="-7" data-i18n="tz.m7">Denver (UTC−7)</option>
+              <option value="-8" data-i18n="tz.m8">Los Angeles (UTC−8)</option>
+              <option value="-10" data-i18n="tz.m10">Honolulu (UTC−10)</option>
+            </select>
+            <p class="hint" data-i18n="form.tzHint">Enter your time as the clock showed it. For Korean births (UTC+9), summer time, the old Korean clock, Seoul longitude (−32 min) and the equation of time are corrected for you, and the chart is cast on true solar time.</p>
+            <p class="hint tz-hist" id="tz-hist-note" data-i18n="form.tzHist">Note: For Korean births the clock reading is converted to Seoul true solar time (usually about 29 minutes earlier than the clock), so the hour pillar can differ from a chart cast on the clock. The UTC+8:30 clock of 1954–1961 and summer time are turned back automatically. Births outside Korea are cast on the clock time as entered.</p>
+          </div>
+
+          <div class="dst-box" id="dst-box" hidden>
+            <label class="check" for="dst-already">
+              <input type="checkbox" id="dst-already" name="dst-already">
+              <span data-i18n="form.dstAlready">I already took the daylight-saving hour off</span>
+            </label>
+            <p class="hint" data-i18n="form.dstHint">Korea kept daylight saving time in the summers of 1948–1951, 1955–1960 and 1987–1988, so births in those months are corrected automatically. Tick this only if you already entered standard time.</p>
+          </div>
+
+          <button class="btn btn-primary btn-block" type="submit" data-i18n="form.submit">Reveal my chart</button>
+          <p class="form-error" id="form-error" role="alert" hidden></p>
+        </form>
+      </div>
+
+      <p class="form-aside">
+        <span data-i18n="form.sample">Try it with a sample:</span> <button type="button" class="linkish" data-sample="1990-06-15" data-i18n="form.sampleDate">15 June 1990, 14:30</button>
+      </p>
+    </div>
+  </section>
+
+  <!-- ───────────────────────────── results ───────────────────────────── -->
+  <section id="results" class="results" hidden aria-live="polite">
+    <div class="wrap">
+
+      <header class="results-head">
+        <p class="eyebrow" id="result-eyebrow">Your chart</p>
+        <h2 id="result-title">The chart</h2>
+        <p class="small date-basis notranslate" id="result-dates" translate="no"></p>
+        <p class="small" id="result-sub"></p>
+        <p class="small" id="dst-note" hidden></p>
+      </header>
+
+      <!-- four pillars: 전통 표기대로 왼쪽부터 시주·일주·월주·년주 -->
+      <p class="pillar-order" id="pillar-order" data-i18n="pillars.order">Traditional order: read right to left, Year · Month · Day · Hour</p>
+      <div class="pillars" id="pillars" role="group" aria-label="Four pillars, from the left: Hour, Day, Month, Year" data-i18n-attr="aria-label:pillars.aria"></div>
+
+      <!-- day master -->
+      <article class="daymaster" id="daymaster"></article>
+
+      <div class="two-col">
+        <!-- elements -->
+        <article class="panel" id="elements-panel">
+          <p class="eyebrow" data-i18n="el.eyebrow">Five elements</p>
+          <h3 data-i18n="el.title">The balance of your chart</h3>
+          <div id="element-chart" class="element-chart"></div>
+          <p class="small element-note" id="element-note"></p>
+        </article>
+
+        <!-- season / structure teaser -->
+        <article class="panel" id="season-panel">
+          <p class="eyebrow" data-i18n="season.eyebrow">Season &amp; rooting</p>
+          <h3 data-i18n="season.title">Where your day master stands</h3>
+          <div id="season-body"></div>
+        </article>
+      </div>
+
+      <!-- 2027 -->
+      <article class="year-ahead" id="year-ahead">
+        <p class="eyebrow" data-i18n="year.eyebrow">A first look</p>
+        <h3 data-i18n-html="year.title">2027 · <span class="notranslate" translate="no">丁未</span> — the Fire Goat</h3>
+        <div id="year-ahead-body"></div>
+      </article>
+
+      <!-- 무료 2027 가이드로 이어지는 자리 (계산 결과 아래, 2026-12-20) -->
+      <aside class="results-guide" aria-labelledby="results-guide-title">
+        <div class="results-guide-copy">
+          <p class="eyebrow" data-i18n="rguide.eyebrow">Free · 2027 guide</p>
+          <h3 id="results-guide-title" data-i18n="rguide.title">The year ahead, in five pages</h3>
+          <p data-i18n-html="rguide.body">The free 2027 guide reads <span class="notranslate" translate="no">丁未</span>, the Fire Goat: what the year asks of a chart, how a year is read from the year pillar, a first look at one shensha (<span class="notranslate" translate="no">華蓋</span>, the canopy), and a worksheet to fill in before the year turns.</p>
+          <p class="results-guide-note" data-i18n="rguide.note">Gumroad sends the PDF to your email at $0. Nothing you typed above is sent.</p>
+        </div>
+        <a class="btn results-guide-btn" data-guide href="https://siumyeongri.gumroad.com/l/saju-2027-guide" target="_blank" rel="noopener" data-i18n="rguide.btn">Get the free 2027 guide</a>
+      </aside>
+
+      <!-- 가이드를 메일로 받기 (2026-12-24): app.js의 GUIDE_SIGNUP_URL이 비어 있으면 hidden 그대로 둔다(라이브에서 보이지 않음) -->
+      <section class="guide-signup" id="guide-signup" aria-labelledby="guide-signup-title" hidden>
+        <div class="guide-signup-copy">
+          <h3 id="guide-signup-title" data-i18n="signup.title">Or get the guide in your inbox</h3>
+          <p class="guide-signup-lede" data-i18n="signup.lede">One email address, nothing else. Click the confirmation link in the message we send, and the 2027 guide follows. Your chart is never sent with it.</p>
+        </div>
+        <form class="guide-signup-form" id="guide-signup-form">
+          <label class="guide-signup-label" for="guide-signup-email" data-i18n="signup.label">Email address</label>
+          <input type="email" id="guide-signup-email" name="email" required autocomplete="email" inputmode="email" spellcheck="false" autocapitalize="off" placeholder="you@example.com" data-i18n-attr="placeholder:signup.placeholder">
+          <label class="guide-signup-consent" for="guide-signup-consent">
+            <input type="checkbox" id="guide-signup-consent" required>
+            <span data-i18n="signup.consent">Send me the free 2027 guide and occasional notes from Siu Myeongri (about two a month). Your email address is kept by our mail service provider, only for these messages. Every message has an unsubscribe link. Your chart is never sent with it.</span>
+          </label>
+          <button type="submit" class="btn btn-ghost" id="guide-signup-submit" data-i18n="signup.submit">Send me the guide</button>
+          <p class="guide-signup-msg" id="guide-signup-msg" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+
+
+    </div>
+  </section>
+
+  <!-- ───────────────────────────── the $19 report (always visible) ───────────────────────────── -->
+  <section id="full" class="report-section">
+    <div class="wrap">
+          <article class="report-cta">
+            <div class="report-cta-inner">
+              <div class="report-intro">
+                <p class="eyebrow" data-i18n="report.eyebrow">The full master report</p>
+                <h3 data-i18n-html="report.title"><span class="price">$19</span> · nineteen pages, written from your chart alone</h3>
+                <p data-i18n="report.body">
+                  The free chart above shows what you are made of. The report reads it the way a
+                  classical Korean reading does: which element your chart needs, where your strength
+                  actually sits, and how 2027's twelve months meet it.
+                </p>
+                <ul class="includes">
+                  <li data-i18n="report.i1">Your complete chart, with hidden stems in every branch</li>
+                  <li data-i18n-html="report.i2">The useful element (yongsin, <span class="notranslate" translate="no">用神</span>) reading: which element your chart needs</li>
+                  <li data-i18n="report.i3">Work, money, and the shape of your ambition</li>
+                  <li data-i18n="report.i4">How you love, and what you need from a partner</li>
+                  <li data-i18n="report.i5">All twelve months of 2027, one by one</li>
+                  <li data-i18n="report.i6">Your ten-year luck cycles from birth to your eighties</li>
+                  <li data-i18n="report.i7">A nineteen-page printable PDF, laid out like a book page</li>
+                </ul>
+
+                <figure class="sample">
+                  <figcaption data-i18n-html="report.sampleCap">Sample passage · the useful-element page, from the sample report (<span class="notranslate" translate="no">辛亥</span> day master)</figcaption>
+                  <blockquote data-i18n="report.quote">“Your useful element is support: learning, credentials, shelter, an institution or a
+                  person standing behind you. This is not a passive prescription. It means that time spent being
+                  taught, protected or backed pays better in this life than time spent pushing.”</blockquote>
+                </figure>
+              </div>
+
+              <div class="chapters">
+                <h4 data-i18n="report.inside">What is inside</h4>
+                <ol id="chapter-list"></ol>
+                <!-- 리포트 주문 잠시 멈춤(2026-12-22): 19쪽 전수 교정 기간(12/22~25)에는 /ko/와 같이 결제 버튼과 샘플 19쪽을 잠근다(is-locked·disabled).
+                     재오픈(12월 26일) 때는 #checkout을 <a ... href="https://siumyeongri.gumroad.com/l/saju-master-report">로 되돌리고
+                     report.vatNote·buy·buyNote·sampleLink 문구를 복원한 뒤 node build/make_ko_page.js로 /ko/를 다시 만든다. -->
+                <div class="buy is-locked">
+                  <p class="buy-note vat-note" data-i18n="report.vatNote">The 19-page report is being revised line by line right now. We will reopen a more polished version on December 26.</p>
+                  <button type="button" class="btn btn-primary btn-block is-locked" id="checkout" disabled aria-disabled="true" data-i18n="report.buy">Under revision — reopening Dec 26</button>
+                  <p class="buy-note" id="checkout-note" data-i18n="report.buyNote">Orders reopen on December 26 after the revision. Until then, the free calculator and the 2027 guide stay available.</p>
+                  <span class="sample-link sample-pdf is-locked" aria-disabled="true" data-i18n="report.sampleLink">Sample 19 pages under revision (reopens Dec 26)</span>
+                  <a class="sample-link" data-guide href="https://siumyeongri.gumroad.com/l/saju-2027-guide" target="_blank" rel="noopener" data-i18n="guide.report">Not ready for the report? The 2027 guide is free — 5 pages</a>
+                </div>
+              </div>
+            </div>
+          </article>
+    </div>
+  </section>
+
+  <!-- ───────────────────────────── method ───────────────────────────── -->
+  <section id="method" class="method">
+    <div class="wrap">
+      <p class="eyebrow" data-i18n="method.eyebrow">Method</p>
+      <h2 data-i18n="method.title">How this chart is calculated</h2>
+      <p class="lede narrow" data-i18n="method.lede">
+        Saju is only as good as its calendar. The four pillars are not a simple date formula —
+        the year and month change at astronomical instants, and a chart cast a day off is a
+        different chart. Here is exactly what this page does.
+      </p>
+      <ol class="method-list">
+        <li>
+          <h4 data-i18n="method.h1">Solar longitude from planetary theory</h4>
+          <p data-i18n="method.p1">The Sun's apparent longitude is computed from a 180-term truncation of VSOP87D — the
+          same planetary series used by observatories — with nutation and aberration. Checked
+          against the full series for every year from 1900 to 2100: the largest error is
+          0.09 arcseconds, about two seconds of time.</p>
+        </li>
+        <li>
+          <h4 data-i18n="method.h2">The twenty-four solar terms, solved — not tabulated</h4>
+          <p data-i18n-html="method.p2">Each <span class="notranslate" translate="no">節氣</span> is found by solving for the instant the Sun reaches its exact degree, using
+          the ΔT polynomials of Espenak &amp; Meeus to convert between dynamical and civil time.
+          Published times match to within a few seconds.</p>
+        </li>
+        <li>
+          <h4 data-i18n-html="method.h3">Year and month turn at <span class="notranslate" translate="no">立春</span></h4>
+          <p data-i18n-html="method.p3">The year pillar changes at the start of spring, not on 1 January. The month pillar
+          advances 30° of solar longitude at a time, from <span class="notranslate" translate="no">寅</span> at <span class="notranslate" translate="no">立春</span>. If you were born within a
+          minute of a term, that minute decides your month.</p>
+        </li>
+        <li>
+          <h4 data-i18n="method.h4">The day is a continuous sixty-day count</h4>
+          <p data-i18n-html="method.p4">Day pillars run on the unbroken sexagenary cycle, counted from the Julian Day Number,
+          and the day turns at midnight of the corrected (true solar) time. Births in the 23:00–midnight hour keep that
+          day's pillar and take the <span class="notranslate" translate="no">子</span> hour, with the hour stem drawn from the
+          next day's stem (the Myeongribogam convention).</p>
+        </li>
+        <li>
+          <h4 data-i18n="method.h5">The hour is yours</h4>
+          <p data-i18n-html="method.p5">Two-hour branches from 23:00, with the hour stem derived from the day stem — the
+          classical <span class="notranslate" translate="no">五鼠遁</span> rule. No birth time, no invented hour pillar: the chart is read as
+          three pillars, which is a legitimate reading in its own right.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ───────────────────────────── author ───────────────────────────── -->
+  <section id="author" class="method author">
+    <div class="wrap">
+      <p class="eyebrow" data-i18n="about.eyebrow">Who reads the chart</p>
+      <h2 data-i18n="about.title">The person behind the reading</h2>
+      <p class="lede narrow" data-i18n-html="about.body">
+        The founder of Siu Myeongri is a researcher of Korean Four Pillars astrology (Myeongri), with a
+        master's (2019) and a Ph.D. (2025) in Oriental Studies from Kongju National University. The doctoral
+        research focused on the pattern theory (gyeokguk, <span class="notranslate" translate="no">格局</span>) of the
+        classical text Japyeongjinjeon (<span class="notranslate" translate="no">子平眞詮</span>, Ziping Zhenquan).
+        The work here translates that scholarship into plain language: not fate, but timing. A trilogy for
+        general readers — The Book of Yin and Yang, The Book of Five Elements, and Japyeongjinjeon — is in
+        preparation.
+      </p>
+
+      <!-- 권위 이력 (2026-12-20): 지문(텍스트) 카드 3열 + 학위증명서 비공개 처리본 썸네일(2026-12-21, 영문 페이지는 영문 학위증명서) -->
+      <div class="credentials" role="list" aria-label="Degrees and credentials" data-i18n-attr="aria-label:cred.aria">
+        <article class="credential" role="listitem">
+          <p class="credential-year">2025</p>
+          <h3 class="credential-title" data-i18n="cred.phdTitle">Ph.D. in Oriental Studies</h3>
+          <p class="credential-meta" data-i18n="cred.phdMeta">Kongju National University · Conferred 14 February 2025</p>
+          <p class="credential-detail" data-i18n-html="cred.phdThesis">Dissertation: Monthly Command Useful Element (<span class="notranslate" translate="no">月令用神</span>) in <span class="notranslate" translate="no">『子平眞詮』</span></p>
+          <div class="credential-cert">
+            <button type="button" class="cert-thumb" data-cert="phd" data-cert-title="certPhdTitle" data-cert-note="certNote" aria-haspopup="dialog" aria-controls="cert-modal">
+              <img src="assets/credentials/degree-phd-2025-en-redacted.jpg" alt="Redacted English Ph.D. Certificate of Graduation, Kongju National University (2025)" width="720" height="795" loading="lazy" decoding="async" data-i18n-attr="alt:cred.phdCertAlt">
+              <span class="cert-thumb-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><span data-i18n="cred.viewCert">View certificate</span></span>
+            </button>
+          </div>
+        </article>
+
+        <article class="credential" role="listitem">
+          <p class="credential-year">2019</p>
+          <h3 class="credential-title" data-i18n="cred.mastersTitle">M.A. in Oriental Studies</h3>
+          <p class="credential-meta" data-i18n="cred.mastersMeta">Kongju National University · Conferred 25 February 2019</p>
+          <p class="credential-detail" data-i18n-html="cred.mastersThesis">Thesis: Conditions of Useful Element (<span class="notranslate" translate="no">用神</span>) in <span class="notranslate" translate="no">『子平眞詮』</span></p>
+          <div class="credential-cert">
+            <button type="button" class="cert-thumb" data-cert="ma" data-cert-title="certMaTitle" data-cert-note="certNote" aria-haspopup="dialog" aria-controls="cert-modal">
+              <img src="assets/credentials/degree-ma-2019-en-redacted.jpg" alt="Redacted English M.A. Certificate of Graduation, Kongju National University (2019)" width="720" height="824" loading="lazy" decoding="async" data-i18n-attr="alt:cred.mastersCertAlt">
+              <span class="cert-thumb-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><span data-i18n="cred.viewCert">View certificate</span></span>
+            </button>
+          </div>
+        </article>
+
+        <article class="credential" role="listitem">
+          <p class="credential-year">2014</p>
+          <h3 class="credential-title" data-i18n-html="cred.namingTitle">Certified Naming Specialist (<span class="notranslate" translate="no">作名師</span>)</h3>
+          <p class="credential-meta" data-i18n="cred.namingMeta">Korea Naming Association · Issued 22 June 2014</p>
+          <div class="credential-cert">
+            <button type="button" class="cert-thumb" data-cert="naming" data-cert-title="certNamingTitle" data-cert-note="certNamingNote" aria-haspopup="dialog" aria-controls="cert-modal">
+              <img src="assets/credentials/cert-naming-2014-redacted.jpg" alt="Redacted Naming Specialist certificate (private qualification), Korea Naming Association (2014)" width="720" height="1092" loading="lazy" decoding="async" data-i18n-attr="alt:cred.namingCertAlt">
+              <span class="cert-thumb-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><span data-i18n="cred.namingViewCert">View certificate</span></span>
+            </button>
+          </div>
+        </article>
+      </div>
+      <p class="credentials-foot" data-i18n="cred.foot">Official English degree certificates displayed above (personal info redacted).</p>
+
+      <!-- 학위증명서 확대 모달 (2026-12-21): 비공개 처리본만 게시. 썸네일 클릭 → 크게 보기 · ESC·배경 클릭·닫기 버튼으로 닫힘 -->
+      <dialog class="cert-modal" id="cert-modal" aria-labelledby="cert-modal-title">
+        <div class="cert-modal-panel">
+          <div class="cert-modal-head">
+            <p class="cert-modal-title" id="cert-modal-title">English Ph.D. Certificate of Graduation · Kongju National University (2025)</p>
+            <button type="button" class="cert-modal-close" id="cert-modal-close" aria-label="Close certificate view" data-i18n-attr="aria-label:cred.certClose"><span aria-hidden="true">×</span></button>
+          </div>
+          <figure class="cert-modal-figure">
+            <img class="cert-modal-img" id="cert-modal-img" src="assets/credentials/degree-phd-2025-en-redacted.jpg" alt="Redacted English Ph.D. Certificate of Graduation, Kongju National University (2025)" width="720" height="795" decoding="async" data-i18n-attr="alt:cred.phdCertAlt">
+            <figcaption class="cert-modal-note" id="cert-modal-note" data-i18n="cred.certNote">Personal info (birth date, issue no., verification no.) redacted · For display only</figcaption>
+          </figure>
+        </div>
+      </dialog>
+    </div>
+  </section>
+
+  <!-- ───────────────────────────── faq ───────────────────────────── -->
+  <section id="faq" class="faq">
+    <div class="wrap">
+      <p class="eyebrow" data-i18n="faq.eyebrow">Questions</p>
+      <h2 data-i18n="faq.title">Before you cast your chart</h2>
+      <div class="faq-grid">
+        <details>
+          <summary data-i18n="faq.q1">What is saju, in one paragraph?</summary>
+          <p data-i18n-html="faq.a1">Saju (<span class="notranslate" translate="no">四柱</span>, "four pillars") is the Korean reading of the Chinese four-pillars system,
+          bazi. The year, month, day and hour of birth are each written as a stem and a branch —
+          eight characters in all — and the reading is the study of how those characters' elements
+          (wood, fire, earth, metal, water) support and restrain each other. It has been used in
+          Korea for centuries as a language for character, timing, and vocation; it is not a
+          prediction of events.</p>
+        </details>
+        <details>
+          <summary data-i18n="faq.q2">What if I don't know my birth time?</summary>
+          <p data-i18n="faq.a2">Cast the chart without it. You lose the hour pillar — and with it a quarter of the
+          picture, mostly the private, domestic side — but the year, month and day still give a
+          real reading. Korean practitioners read three-pillar charts all the time. Your full
+          report will say plainly which parts are held open.</p>
+        </details>
+        <details>
+          <summary data-i18n="faq.q3">Why does the time zone matter so much?</summary>
+          <p data-i18n="faq.a3">Because the month pillar is decided by which side of a solar term you were born on,
+          and the hour pillar by your local clock. A birth certificate time from São Paulo is not
+          Seoul time. Pick the zone the clock was in when you were born; the app converts the rest.</p>
+        </details>
+        <details>
+          <summary data-i18n="faq.qdst">Does daylight saving time change my chart?</summary>
+          <p data-i18n="faq.adst">Yes, for Korean births. The app turns your clock reading back through the Korean clock of that time (UTC+8:30 in 1908–1911 and 1954–1961; summer time in 1948–1951, 1955–1960 and 1987–1988) to UTC, then finds true solar time from Seoul’s longitude (126.98°E) and the equation of time, and casts the day and hour pillars from it. Solar terms are real instants, so they do not use longitude. Enter the clock time as it was; there is no need to add or subtract 30 minutes. If you already took summer time off yourself, tick the box. Births outside Korea are calculated on the clock time as entered, with no longitude or equation-of-time step.</p>
+        </details>
+        <details>
+          <summary data-i18n="faq.q4">Is this a horoscope? Will it tell me my future?</summary>
+          <p data-i18n="faq.a4">No, and be suspicious of anyone who says theirs will. Saju describes disposition and
+          timing — which seasons favour a person of your build, where effort meets resistance. It
+          says nothing certain about events, health, or other people's choices, and it should never
+          stand in for medical, legal or financial advice.</p>
+        </details>
+        <details>
+          <summary data-i18n="faq.q5">What happens to the birth date I type in?</summary>
+          <p data-i18n="faq.a5">It is used to calculate your chart in this browser and is not sent to a server, stored,
+          or attached to any account. The free chart works offline once the page has loaded.</p>
+        </details>
+        <details>
+          <summary data-i18n="faq.q6">Why $19, and what do I actually get?</summary>
+          <p data-i18n="faq.a6">A nineteen-page PDF written for your chart rather than a template with a name dropped
+          into it: the full eight characters with hidden stems, the element your chart actually
+          needs and how to stand next to it, work and money, relationships, all twelve months of
+          2027, and your ten-year cycles. The report is being revised line by line right now, so orders are paused and reopen on December 26; once open, reply to your receipt with your name, birth date, birth time and gender, and the PDF is sent by email within 24 hours of payment.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-grid">
+    <div>
+      <span class="brand-text notranslate" translate="no">SIU MYEONGRI <em>· 사주팔자</em></span>
+      <p class="small" data-i18n-html="foot.tag">Four pillars, read carefully.<br>Siu Myeongri · Seoul · since 2026</p>
+      <p class="small foot-guide"><a data-guide href="https://siumyeongri.gumroad.com/l/saju-2027-guide" target="_blank" rel="noopener" data-i18n="guide.foot">Free 2027 guide (5-page PDF)</a></p>
+    </div>
+    <div class="foot-note">
+      <p class="small" data-i18n="foot.disclaimer">
+        Saju is a traditional system of interpretation. This site offers it for reflection and
+        enjoyment, not as medical, legal, financial, or psychological advice, and not as a
+        prediction of events. You are the authority on your own life.
+      </p>
+      <p class="small" data-i18n-html="foot.copy">© 2026 <span class="notranslate" translate="no">Siu Myeongri · 사주팔자 (시우명리학)</span>. All charts calculated in your browser.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="js/vsop-earth.js"></script>
+<script src="js/saju-engine.js"></script>
+<script src="js/lunar-kr.js"></script>
+<script src="js/content.js"></script>
+<script src="js/content_ko.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

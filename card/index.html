@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <!-- 배포본 — https://siumyeongri.com/card/ -->
+  <link rel="canonical" href="https://siumyeongri.com/card/" />
+  <title data-en="Young Choi · Siu Myeongri | Digital Business Card">최영 · 시우명리(時雨命理) | 디지털 명함</title>
+  <meta name="description" content="시우명리(時雨命理) 최영 · 동양학 박사(국립공주대학교) · 시우(時雨)의 디지털 명함. 무료 사주 보기, 인스타그램, 유튜브, 틱톡, 연락처 저장, QR 코드." />
+  <meta name="theme-color" content="#B83227" />
+  <meta name="color-scheme" content="light" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://siumyeongri.com/card/" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="og:site_name" content="Siu Myeongri · 時雨命理" />
+  <meta property="og:title" content="최영 · 시우명리(時雨命理) | 디지털 명함" />
+  <meta property="og:description" content="운명을 못 박지 않고, 때를 읽습니다. 동양학 박사 최영(시우 · 時雨)의 디지털 명함." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Noto+Sans+KR:wght@400;500;700;800&family=Noto+Serif+KR:wght@400;600;700;900&display=swap" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23B83227'/%3E%3Ctext x='32' y='43' font-size='28' font-family='serif' font-weight='700' text-anchor='middle' fill='%23FFFFFF'%3E%E6%99%82%E9%9B%A8%3C/text%3E%3C/svg%3E" />
+
+  <style>
+    :root {
+      --page: #F7EFEC;
+      --card: #FFFDFB;
+      --paper: #FBF4F2;
+      --rose: #F4E1DC;
+      --rose-2: #FBEDEA;
+      --line: #EED7D2;
+      --line-2: #E3C4BD;
+      --ink: #241A18;
+      --ink-2: #3B2B28;
+      --muted: #6E5652;
+      --muted-2: #8E736D;
+      --red: #B83227;
+      --red-2: #A32620;
+      --red-3: #8E2020;
+      --red-bright: #C93D30;
+      --red-soft: #FBEDEA;
+      --serif: "Noto Serif KR", "Noto Serif CJK KR", "Nanum Myeongjo", "Apple SD Gothic Neo", serif;
+      --latin: "Cormorant Garamond", "Noto Serif KR", Georgia, serif;
+      --sans: Pretendard, "Noto Sans KR", "Noto Sans CJK KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, -apple-system, sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      font-size: 15px;
+      line-height: 1.55;
+      color: var(--ink);
+      -webkit-tap-highlight-color: rgba(184, 50, 39, .12);
+      background:
+        radial-gradient(900px 620px at 50% -12%, rgba(184, 50, 39, .09), transparent 62%),
+        radial-gradient(760px 520px at 92% 104%, rgba(184, 50, 39, .06), transparent 62%),
+        var(--page);
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+      -webkit-font-smoothing: antialiased;
+    }
+    body.modal-open { overflow: hidden; }
+    img, svg { display: block; }
+    a { color: inherit; }
+    button { font: inherit; color: inherit; }
+    h1, h2, h3, p, ul, figure { margin: 0; }
+    ul { padding: 0; list-style: none; }
+    :focus-visible { outline: 3px solid rgba(184, 50, 39, .45); outline-offset: 2px; border-radius: 6px; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    .skip-link { position: absolute; left: 12px; top: -60px; z-index: 1200; background: var(--red); color: #fff; font-weight: 800; font-size: 13px; padding: 10px 14px; border-radius: 10px; text-decoration: none; }
+    .skip-link:focus { top: 12px; }
+    .ico { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .ico-fill { fill: currentColor; stroke: none; }
+
+    /* ===== 무대 · 명함 카드 ===== */
+    .stage { min-height: 100vh; display: flex; justify-content: center; align-items: flex-start; padding: 40px 16px 56px; }
+    .card {
+      position: relative;
+      width: 100%;
+      max-width: 430px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(142, 32, 32, .14), 0 2px 10px rgba(36, 26, 24, .05);
+    }
+    .card::before {
+      content: "";
+      position: absolute; left: 0; right: 0; top: 0; height: 4px; z-index: 5;
+      background: linear-gradient(90deg, #8E2020 0%, #B83227 46%, #D9584A 100%);
+    }
+
+    /* ===== 상단 히어로 (명함 앞면) ===== */
+    .hero {
+      position: relative;
+      isolation: isolate;
+      padding: 18px 22px 26px;
+      background: linear-gradient(180deg, #FFFFFF 0%, #FFFAF8 52%, #FBF2EF 100%);
+      border-bottom: 1px solid var(--line);
+      overflow: hidden;
+    }
+    /* 한지 질감 (아주 옅은 종이 입자) */
+    .hero .grain {
+      position: absolute; inset: 0; z-index: 0; pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.55 0 0 0 0 0.30 0 0 0 0 0.26 0 0 0 0.60 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");
+      opacity: .22;
+      mix-blend-mode: multiply;
+    }
+    .hero::after {
+      content: "";
+      position: absolute; inset: 0; pointer-events: none; z-index: 0;
+      background: radial-gradient(340px 220px at 90% -8%, rgba(184, 50, 39, .11), transparent 72%);
+    }
+    .topbar { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; min-width: 0; text-decoration: none; color: var(--ink); }
+    .brand-seal {
+      flex: none; width: 36px; height: 36px; display: inline-flex; align-items: center; justify-content: center;
+      background: linear-gradient(150deg, #C93D30 0%, #B83227 48%, #9A241F 100%);
+      color: #fff; font-family: var(--serif); font-weight: 900; font-size: 12.5px; letter-spacing: -.02em; line-height: 1;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(142, 32, 32, .28), inset 0 0 0 1.5px rgba(255, 255, 255, .30);
+    }
+    .brand-text { font-size: 12.5px; font-weight: 800; letter-spacing: .13em; line-height: 1.15; color: var(--ink); white-space: nowrap; }
+    .brand-text small { display: block; margin-top: 3px; font-size: 9px; font-weight: 700; letter-spacing: .16em; color: var(--muted-2); }
+    .lang {
+      flex: none; display: inline-flex; align-items: center; gap: 1px; padding: 3px;
+      border: 1px solid var(--line-2); border-radius: 999px; background: #fff;
+      box-shadow: 0 2px 6px rgba(142, 32, 32, .07);
+    }
+    .lang-btn {
+      -webkit-appearance: none; appearance: none; border: 0; background: transparent; color: var(--muted-2);
+      font-size: 12px; font-weight: 800; letter-spacing: .05em; line-height: 1; cursor: pointer;
+      padding: 8px 9px; min-height: 32px; min-width: 36px; border-radius: 999px; transition: background .2s, color .2s;
+    }
+    .lang-btn.is-active { background: linear-gradient(135deg, #C93D30, #A32620); color: #fff; box-shadow: 0 2px 8px rgba(163, 38, 32, .35); }
+    .lang-sep { font-size: 11px; color: var(--line-2); user-select: none; }
+
+    .identity { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; text-align: center; padding-top: 22px; }
+    .seal {
+      position: relative; width: 86px; height: 86px; border-radius: 16px;
+      display: inline-flex; align-items: center; justify-content: center; gap: 2px;
+      background: linear-gradient(150deg, #CE4133 0%, #B83227 46%, #99231E 100%);
+      color: #fff; font-family: var(--serif); font-weight: 900; font-size: 33px; line-height: 1; letter-spacing: 0;
+      box-shadow: 0 12px 26px rgba(142, 32, 32, .30), 0 2px 5px rgba(142, 32, 32, .18);
+    }
+    .seal::before {
+      content: ""; position: absolute; inset: 5px; border-radius: 11px;
+      border: 1.5px solid rgba(255, 255, 255, .52); pointer-events: none;
+    }
+    .seal span { transform: translateY(-1px); }
+
+    .name {
+      margin-top: 15px;
+      font-family: var(--serif); font-size: 40px; font-weight: 900; letter-spacing: .14em; line-height: 1.12;
+      color: var(--ink);
+    }
+    .name span { padding-left: .14em; }
+    .aho { margin-top: 5px; font-size: 13.5px; font-weight: 600; letter-spacing: .09em; color: var(--muted); }
+    .title-badge {
+      display: inline-flex; align-items: center; justify-content: center; margin-top: 13px;
+      padding: 7px 17px 6px; border-radius: 999px;
+      background: linear-gradient(135deg, #C1362B 0%, #B83227 46%, #9C251F 100%);
+      color: #fff; font-family: var(--serif); font-size: 13.5px; font-weight: 700; letter-spacing: .12em; line-height: 1.3;
+      box-shadow: 0 6px 16px rgba(163, 38, 32, .26), inset 0 1px 0 rgba(255, 255, 255, .20);
+    }
+    .creds {
+      margin-top: 17px; padding: 11px 16px 10px; width: 100%;
+      border-radius: 15px;
+      background: linear-gradient(180deg, #FDF4F1 0%, #FAE9E5 100%);
+      border: 1px solid #F2D8D2;
+    }
+    .cred-line { font-size: 12.5px; font-weight: 700; line-height: 1.62; color: #4A332F; letter-spacing: .005em; }
+    .cred-line + .cred-line { margin-top: 2px; }
+    .tagline {
+      position: relative; margin-top: 15px; padding-top: 12px;
+      font-family: var(--serif); font-size: 13.5px; font-weight: 600; letter-spacing: .05em; color: var(--red-3);
+    }
+    .tagline::before {
+      content: ""; position: absolute; left: 50%; top: 0; width: 26px; height: 2px; transform: translateX(-50%);
+      background: linear-gradient(90deg, #B83227, #D9584A); border-radius: 2px;
+    }
+
+    /* ===== 영문 타이포 ===== */
+    html[lang="en"] .name { font-family: var(--latin); font-size: 52px; font-weight: 600; letter-spacing: .005em; line-height: 1.0; }
+    html[lang="en"] .name span { padding-left: 0; }
+    html[lang="en"] .aho { letter-spacing: .04em; }
+    html[lang="en"] .title-badge { font-family: var(--sans); font-size: 12.5px; letter-spacing: .045em; padding: 7px 16px 6px; }
+    html[lang="en"] .cred-line { font-size: 11.5px; letter-spacing: -.005em; }
+    html[lang="en"] .tagline { font-family: var(--latin); font-size: 17px; font-weight: 600; letter-spacing: .02em; }
+
+    /* ===== 원터치 액션 ===== */
+    .quick { padding: 16px 15px 0; }
+    .btn-main {
+      display: flex; align-items: center; gap: 12px; width: 100%;
+      min-height: 64px; padding: 11px 14px; border-radius: 18px; text-decoration: none;
+      background: linear-gradient(135deg, #C93D30 0%, #B83227 46%, #9B241E 100%);
+      color: #fff; box-shadow: 0 12px 26px rgba(163, 38, 32, .30), inset 0 1px 0 rgba(255, 255, 255, .18);
+      transition: transform .08s ease, box-shadow .2s ease, filter .2s ease;
+    }
+    .btn-main:hover { filter: brightness(1.04); }
+    .btn-main:active { transform: scale(.985); }
+    .bm-ico { flex: none; width: 38px; height: 38px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: rgba(255, 255, 255, .18); color: #fff; }
+    .bm-ico .ico { width: 20px; height: 20px; }
+    .bm-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; text-align: left; }
+    .bm-txt b { font-size: 16.5px; font-weight: 800; letter-spacing: .04em; line-height: 1.3; color: #fff; }
+    .bm-txt small { font-size: 11px; font-weight: 600; letter-spacing: .03em; color: rgba(255, 255, 255, .84); line-height: 1.3; }
+    .bm-go { flex: none; width: 18px; height: 18px; color: rgba(255, 255, 255, .9); }
+
+    .quick-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+    .btn-sub {
+      display: flex; align-items: center; justify-content: center; gap: 7px;
+      min-height: 52px; padding: 6px 8px; border-radius: 15px; cursor: pointer;
+      background: #fff; border: 1.5px solid var(--line-2); color: var(--ink-2);
+      font-size: 13.5px; font-weight: 800; letter-spacing: .01em; line-height: 1.25;
+      transition: border-color .2s, background .2s, color .2s, transform .08s ease;
+    }
+    .btn-sub:active { transform: scale(.98); }
+    .btn-sub .ico { width: 18px; height: 18px; flex: none; color: var(--red); }
+    .btn-sub small { font-size: 11px; font-weight: 700; color: var(--muted); }
+    .btn-sub.is-rose {
+      background: linear-gradient(180deg, #FDF2EF 0%, #F9E5E0 100%);
+      border-color: #E9C6BF; color: var(--red-3);
+    }
+    .btn-sub.is-rose small { color: var(--red-3); opacity: .8; }
+    .btn-sub:hover { border-color: #DDA9A1; background: var(--red-soft); color: var(--red-3); }
+
+    .quick-mini { display: flex; align-items: center; justify-content: center; gap: 2px; margin-top: 8px; }
+    .quick-mini button {
+      display: inline-flex; align-items: center; gap: 5px; min-height: 36px; padding: 6px 10px;
+      border: 0; border-radius: 999px; background: transparent; cursor: pointer;
+      font-size: 12.5px; font-weight: 700; color: var(--muted); transition: color .2s, background .2s;
+    }
+    .quick-mini button:hover { color: var(--red-2); background: var(--rose-2); }
+    .quick-mini .ico { width: 14px; height: 14px; color: var(--red); }
+    .mini-sep { font-size: 12px; color: var(--line-2); user-select: none; }
+
+    /* ===== 패널 공통 ===== */
+    .panel {
+      margin: 14px 14px 0; padding: 18px 16px 16px;
+      background: linear-gradient(180deg, #FFFFFF 0%, #FFFAF9 100%);
+      border: 1px solid var(--line); border-radius: 20px;
+    }
+    .eyebrow { font-size: 10.5px; font-weight: 800; letter-spacing: .18em; color: var(--red); text-transform: uppercase; }
+    .sec-title { margin-top: 3px; font-family: var(--serif); font-size: 19px; font-weight: 800; letter-spacing: -.005em; line-height: 1.32; color: var(--ink); }
+
+    /* ===== 학위 · 자격 ===== */
+    .cred-list { margin-top: 11px; display: flex; flex-direction: column; }
+    .cred-list li { display: flex; align-items: flex-start; gap: 11px; padding: 11px 0; border-top: 1px solid #F3E2DE; }
+    .cred-list li:first-child { border-top: 0; padding-top: 4px; }
+    .cred-list li:last-child { padding-bottom: 2px; }
+    .c-ico {
+      flex: none; width: 36px; height: 36px; border-radius: 11px; display: flex; align-items: center; justify-content: center;
+      background: linear-gradient(160deg, #FBEBE7 0%, #FDF5F3 100%); color: var(--red); border: 1px solid #F4DCD6;
+    }
+    .c-ico .ico { width: 19px; height: 19px; }
+    .c-txt { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+    .c-txt b { font-size: 14px; font-weight: 800; line-height: 1.4; color: var(--ink); letter-spacing: .01em; }
+    .c-txt span { font-size: 12px; line-height: 1.58; color: var(--muted); }
+
+    /* ===== 채널 · 링크 ===== */
+    .link-list { margin-top: 11px; display: flex; flex-direction: column; gap: 6px; }
+    .link-list a {
+      display: flex; align-items: center; gap: 11px; padding: 9px 11px; border-radius: 14px; text-decoration: none;
+      background: #fff; border: 1px solid #F2DDD8; transition: border-color .2s, background .2s;
+    }
+    .link-list a:hover { border-color: #E2B5AD; background: #FFF7F5; }
+    .l-ico {
+      flex: none; width: 36px; height: 36px; border-radius: 11px; display: flex; align-items: center; justify-content: center;
+      background: var(--red-soft); color: var(--red);
+    }
+    .l-ico .ico { width: 18px; height: 18px; }
+    .l-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+    .l-txt b { font-size: 13.5px; font-weight: 800; line-height: 1.32; color: var(--ink); }
+    .l-txt span { font-size: 11px; color: var(--muted-2); line-height: 1.35; overflow-wrap: anywhere; }
+    .l-go { flex: none; width: 16px; height: 16px; color: #C9A9A3; }
+
+    /* ===== 푸터 ===== */
+    .foot {
+      margin-top: 16px; padding: 18px 20px 26px; text-align: center;
+      border-top: 1px solid var(--line); background: linear-gradient(180deg, #FFFFFF 0%, #FDF5F3 100%);
+    }
+    .foot-brand { font-family: var(--serif); font-size: 12.5px; font-weight: 800; letter-spacing: .14em; color: var(--red-3); }
+    .foot-meta { margin-top: 5px; font-size: 10.5px; line-height: 1.65; color: var(--muted-2); }
+    .foot-copy { margin-top: 3px; font-size: 10.5px; color: var(--muted-2); }
+
+    /* ===== QR 모달 ===== */
+    .modal { position: fixed; inset: 0; z-index: 1000; display: flex; align-items: flex-end; justify-content: center; }
+    .modal[hidden] { display: none; }
+    .modal-backdrop { position: absolute; inset: 0; background: rgba(36, 26, 24, .52); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+    .modal-sheet {
+      position: relative; width: 100%; max-width: 430px; max-height: 94vh; overflow: auto; text-align: center;
+      padding: 22px 20px calc(20px + env(safe-area-inset-bottom, 0px));
+      background: #FFFDFB; border: 1px solid var(--line); border-bottom: 0; border-radius: 24px 24px 0 0;
+      box-shadow: 0 -18px 50px rgba(36, 26, 24, .24); animation: sheetUp .24s ease-out;
+    }
+    @keyframes sheetUp { from { transform: translateY(26px); opacity: .4; } to { transform: none; opacity: 1; } }
+    .modal-close {
+      position: absolute; top: 12px; right: 12px; width: 40px; height: 40px; border-radius: 50%;
+      border: 1px solid var(--line-2); background: var(--paper); color: var(--ink-2);
+      display: flex; align-items: center; justify-content: center; cursor: pointer;
+    }
+    .modal-close .ico { width: 18px; height: 18px; }
+    .modal-title { margin-top: 2px; font-family: var(--serif); font-size: 21px; font-weight: 800; color: var(--ink); }
+    .modal-desc { margin: 6px auto 14px; max-width: 310px; font-size: 12.5px; line-height: 1.55; color: var(--muted); }
+    .qr-frame {
+      display: inline-block; padding: 10px; background: #fff; border: 2px solid var(--red); border-radius: 18px;
+      box-shadow: 0 14px 34px rgba(142, 32, 32, .18);
+    }
+    .qr-frame svg { width: min(64vw, 248px); height: auto; aspect-ratio: 1 / 1; }
+    .qr-url { margin: 10px 0 14px; font-size: 13px; font-weight: 800; letter-spacing: .03em; color: var(--red-2); }
+    .modal-actions { display: flex; flex-direction: column; gap: 8px; }
+    .m-btn {
+      display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 14px; border-radius: 13px;
+      border: 1px solid var(--line-2); background: #fff; color: var(--ink); font-size: 14px; font-weight: 800; text-decoration: none; cursor: pointer;
+      transition: border-color .2s, background .2s;
+    }
+    .m-btn:hover { border-color: #D9A49C; background: var(--red-soft); }
+    .m-btn .ico { width: 18px; height: 18px; color: var(--red); }
+    .m-btn-primary { background: linear-gradient(135deg, #C93D30 0%, #A32620 100%); border-color: transparent; color: #fff; }
+    .m-btn-primary .ico { color: #fff; }
+    .m-btn-primary:hover { background: linear-gradient(135deg, #D04335 0%, #AC2822 100%); }
+
+    /* ===== 토스트 ===== */
+    .toast {
+      position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); z-index: 1100;
+      max-width: calc(100vw - 40px); padding: 11px 18px; border-radius: 999px;
+      background: var(--ink); color: #fff; font-size: 13px; font-weight: 700; text-align: center;
+      opacity: 0; pointer-events: none; transform: translate(-50%, 14px);
+      transition: opacity .2s ease, transform .2s ease; box-shadow: 0 10px 28px rgba(36, 26, 24, .3);
+    }
+    .toast.is-show { opacity: 1; transform: translate(-50%, 0); }
+
+    /* ===== 데스크톱 모달 ===== */
+    @media (min-width: 520px) {
+      .modal { align-items: center; padding: 20px; }
+      .modal-sheet { border-radius: 24px; border-bottom: 1px solid var(--line); padding-bottom: 22px; }
+    }
+    /* ===== 모바일: 여백 없이 꽉 차게 ===== */
+    @media (max-width: 480px) {
+      body { background: #FFFDFB; }
+      .stage { padding: 0; }
+      .card { border-radius: 0; border-left: 0; border-right: 0; border-top: 0; box-shadow: none; min-height: 100vh; }
+    }
+    @media (max-width: 374px) {
+      .hero { padding-left: 16px; padding-right: 16px; }
+      .quick { padding-left: 12px; padding-right: 12px; }
+      .panel { margin-left: 10px; margin-right: 10px; padding: 16px 13px; }
+      .brand-text { font-size: 11.5px; letter-spacing: .08em; }
+      .lang-btn { min-width: 34px; padding: 8px 7px; }
+      .name { font-size: 36px; }
+      html[lang="en"] .name { font-size: 46px; }
+      .cred-line { font-size: 11.5px; }
+      .btn-sub { font-size: 12.5px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body>
+<svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></symbol>
+  <symbol id="i-ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5.2"/><circle cx="12" cy="12" r="4"/><path d="M17.4 6.6h.01"/></symbol>
+  <symbol id="i-yt" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="m10 9 5 3-5 3z"/></symbol>
+  <symbol id="i-tiktok" viewBox="0 0 24 24"><path d="M14.9 3h2.6c.2 2 1.4 3.3 3.5 3.5v2.6c-1.3.1-2.4-.2-3.6-1v5.7a5.6 5.6 0 1 1-5.6-5.6c.3 0 .7 0 1 .1v2.8a2.8 2.8 0 1 0 2 2.7V3z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3 7.5 9 5.8 9-5.8"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4.5 20h15"/></symbol>
+  <symbol id="i-qr" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h3v1M20 18v3h-3"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 15V3M8 7l4-4 4 4M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-cap" viewBox="0 0 24 24"><path d="M2.5 9.5 12 4.5l9.5 5L12 14.5z"/><path d="M6.5 11.6v4.6c0 1.5 2.5 2.9 5.5 2.9s5.5-1.4 5.5-2.9v-4.6"/><path d="M21.5 9.5v5"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6.5C10.3 5 8 4.5 4.5 4.5v13c3.5 0 5.8.5 7.5 2 1.7-1.5 4-2 7.5-2v-13c-3.5 0-5.8.5-7.5 2z"/><path d="M12 6.5v13"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20l4.2-1L19 8.2a2 2 0 0 0 0-2.8l-.4-.4a2 2 0 0 0-2.8 0L5 15.8 4 20z"/><path d="M13.8 7l3.2 3.2"/></symbol>
+</svg>
+
+<a class="skip-link" href="#card-main" data-en="Skip to content">본문 바로가기</a>
+
+<div class="stage">
+<main class="card" id="card-main">
+
+  <!-- ===== 히어로: 낙관 · 성명 · 권위 · 명함 앞면 ===== -->
+  <header class="hero">
+    <div class="grain" aria-hidden="true"></div>
+    <div class="topbar">
+      <a class="brand" href="https://siumyeongri.com/" target="_blank" rel="noopener" aria-label="시우명리 홈페이지" data-en-aria-label="Siu Myeongri website">
+        <span class="brand-seal" aria-hidden="true">時雨</span>
+        <span class="brand-text">SIU MYEONGRI<small data-en="時雨命理 · Korean Saju">時雨命理 · 사주명리</small></span>
+      </a>
+      <div class="lang" role="group" aria-label="언어 선택" data-en-aria-label="Language">
+        <button type="button" class="lang-btn is-active" data-setlang="ko" aria-pressed="true" lang="ko">KO</button>
+        <span class="lang-sep" aria-hidden="true">|</span>
+        <button type="button" class="lang-btn" data-setlang="en" aria-pressed="false" lang="en">EN</button>
+      </div>
+    </div>
+
+    <div class="identity">
+      <div class="seal" role="img" aria-label="時雨 낙관" data-en-aria-label="時雨 seal"><span>時</span><span>雨</span></div>
+      <h1 class="name"><span data-en="Young Choi">최영</span></h1>
+      <p class="aho"><span data-en="Siu · 時雨 (pen name)">아호 시우 · 時雨</span></p>
+      <p class="title-badge"><span data-en="Ph.D. in Oriental Studies">동양학 박사</span></p>
+      <div class="creds">
+        <p class="cred-line"><span data-en="Ph.D. (2025) &amp; M.A. (2019), Kongju National University">국립공주대학교 동양학 박사 (2025) · 석사 (2019)</span></p>
+        <p class="cred-line"><span data-en="Doctoral research in 『子平眞詮』 · Certified Naming Specialist (2014)">《자평진전》 월령용신 연구 · 작명사 (2014)</span></p>
+      </div>
+      <p class="tagline"><span data-en="Not fate. Timing.">운명을 못 박지 않고, 때를 읽습니다.</span></p>
+    </div>
+  </header>
+
+  <!-- ===== 원터치 액션 ===== -->
+  <section class="quick" aria-labelledby="quick-h">
+    <h2 class="sr-only" id="quick-h" data-en="Quick actions">바로가기</h2>
+    <a class="btn-main" id="freeChartLink" href="https://siumyeongri.com/ko/" data-en-href="https://siumyeongri.com/" target="_blank" rel="noopener">
+      <span class="bm-ico"><svg class="ico" aria-hidden="true"><use href="#i-globe"/></svg></span>
+      <span class="bm-txt">
+        <b data-en="Free Saju Chart">무료 사주 보기</b>
+        <small data-en="siumyeongri.com">siumyeongri.com/ko</small>
+      </span>
+      <svg class="ico bm-go" aria-hidden="true"><use href="#i-arrow"/></svg>
+    </a>
+    <div class="quick-row">
+      <button type="button" class="btn-sub is-rose" id="saveVcfBtn">
+        <svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>
+        <span><span data-en="Save Contact">연락처 저장</span> <small>(.vcf)</small></span>
+      </button>
+      <button type="button" class="btn-sub" id="qrBtn" aria-haspopup="dialog" aria-controls="qrModal">
+        <svg class="ico" aria-hidden="true"><use href="#i-qr"/></svg>
+        <span data-en="Show QR">QR 코드 보기</span>
+      </button>
+    </div>
+    <div class="quick-mini">
+      <button type="button" id="copyLinkBtn">
+        <svg class="ico" aria-hidden="true"><use href="#i-copy"/></svg><span data-en="Copy link">링크 복사</span>
+      </button>
+      <span class="mini-sep" aria-hidden="true">·</span>
+      <button type="button" id="shareBtn">
+        <svg class="ico" aria-hidden="true"><use href="#i-share"/></svg><span data-en="Share">공유하기</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ===== 학위 · 자격 ===== -->
+  <section class="panel" aria-labelledby="cred-h">
+    <p class="eyebrow" data-en="Credentials">CREDENTIALS</p>
+    <h2 class="sec-title" id="cred-h" data-en="Degrees &amp; Credentials">학위 · 자격</h2>
+    <ul class="cred-list">
+      <li>
+        <span class="c-ico"><svg class="ico" aria-hidden="true"><use href="#i-cap"/></svg></span>
+        <div class="c-txt">
+          <b data-en="Ph.D. in Oriental Studies · Kongju National University">국립공주대학교 동양학 박사</b>
+          <span data-en="Conferred 14 Feb 2025 · Dissertation on month-command yongsin (月令用神) in 『子平眞詮』">2025. 2. 14 수여 · 박사논문 『子平眞詮』의 月令用神에 關한 硏究</span>
+        </div>
+      </li>
+      <li>
+        <span class="c-ico"><svg class="ico" aria-hidden="true"><use href="#i-book"/></svg></span>
+        <div class="c-txt">
+          <b data-en="M.A. in Oriental Studies · Kongju National University">국립공주대학교 동양학 석사</b>
+          <span data-en="Conferred 25 Feb 2019 · Thesis on the conditions of yongsin (用神) in 『子平眞詮』">2019. 2. 25 수여 · 석사논문 『子平眞詮』 用神의 成立條件에 關한 硏究</span>
+        </div>
+      </li>
+      <li>
+        <span class="c-ico"><svg class="ico" aria-hidden="true"><use href="#i-pen"/></svg></span>
+        <div class="c-txt">
+          <b data-en="Certified Naming Specialist (作名師)">작명사 (作名師)</b>
+          <span data-en="22 Jun 2014 · Korea Naming Association">2014. 6. 22 · 사단법인 한국작명가협회</span>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <!-- ===== 채널 · 링크 ===== -->
+  <section class="panel" aria-labelledby="links-h">
+    <p class="eyebrow" data-en="Channels">CHANNELS</p>
+    <h2 class="sec-title" id="links-h" data-en="Links">채널 · 링크</h2>
+    <ul class="link-list">
+      <li>
+        <a href="https://siumyeongri.com/ko/" data-en-href="https://siumyeongri.com/" target="_blank" rel="noopener">
+          <span class="l-ico"><svg class="ico" aria-hidden="true"><use href="#i-globe"/></svg></span>
+          <span class="l-txt"><b data-en="Free Saju Chart">무료 사주 보기</b><span data-en="siumyeongri.com">siumyeongri.com/ko</span></span>
+          <svg class="ico l-go" aria-hidden="true"><use href="#i-arrow"/></svg>
+        </a>
+      </li>
+      <li>
+        <a href="https://www.instagram.com/siu_myeongri/" target="_blank" rel="noopener">
+          <span class="l-ico"><svg class="ico" aria-hidden="true"><use href="#i-ig"/></svg></span>
+          <span class="l-txt"><b data-en="Instagram (Korea)">인스타그램 (한국)</b><span>@siu_myeongri</span></span>
+          <svg class="ico l-go" aria-hidden="true"><use href="#i-arrow"/></svg>
+        </a>
+      </li>
+      <li>
+        <a href="https://www.youtube.com/@siumyeongri" target="_blank" rel="noopener">
+          <span class="l-ico"><svg class="ico" aria-hidden="true"><use href="#i-yt"/></svg></span>
+          <span class="l-txt"><b data-en="YouTube">유튜브</b><span>@siumyeongri</span></span>
+          <svg class="ico l-go" aria-hidden="true"><use href="#i-arrow"/></svg>
+        </a>
+      </li>
+      <li>
+        <a href="https://www.tiktok.com/@siumyeongri" target="_blank" rel="noopener">
+          <span class="l-ico"><svg class="ico ico-fill" aria-hidden="true"><use href="#i-tiktok"/></svg></span>
+          <span class="l-txt"><b data-en="TikTok">틱톡</b><span>@siumyeongri</span></span>
+          <svg class="ico l-go" aria-hidden="true"><use href="#i-arrow"/></svg>
+        </a>
+      </li>
+      <li>
+        <a href="mailto:butterfly0202@hanmail.net">
+          <span class="l-ico"><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg></span>
+          <span class="l-txt"><b data-en="Email">이메일</b><span>butterfly0202@hanmail.net</span></span>
+          <svg class="ico l-go" aria-hidden="true"><use href="#i-arrow"/></svg>
+        </a>
+      </li>
+    </ul>
+  </section>
+
+  <footer class="foot">
+    <p class="foot-brand">SIU MYEONGRI · 時雨命理</p>
+    <p class="foot-meta" data-en="Korean Saju · Four Pillars of Destiny">사주명리 · 四柱八字</p>
+    <p class="foot-copy">© 2026 Siu Myeongri · siumyeongri.com</p>
+  </footer>
+</main>
+</div>
+
+<!-- ===== QR 모달 ===== -->
+<div class="modal" id="qrModal" hidden>
+  <div class="modal-backdrop" data-close-modal></div>
+  <div class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="qrTitle" aria-describedby="qrDesc">
+    <button type="button" class="modal-close" id="qrClose" aria-label="닫기" data-en-aria-label="Close">
+      <svg class="ico" aria-hidden="true"><use href="#i-close"/></svg>
+    </button>
+    <p class="eyebrow">QR CODE</p>
+    <h2 class="modal-title" id="qrTitle" data-en="Scan to open">스캔해서 열기</h2>
+    <p class="modal-desc" id="qrDesc" data-en="Point your phone camera at the code to open the Siu Myeongri digital business card.">휴대폰 카메라로 스캔하면 시우명리 디지털 명함이 바로 열립니다.</p>
+    <div class="qr-frame">
+      <svg class="qr-svg" viewBox="-2 -2 33 33" shape-rendering="crispEdges" role="img" aria-label="시우명리 QR 코드 — siumyeongri.com/card/" data-en-aria-label="Siu Myeongri QR code — siumyeongri.com/card/">
+        <rect x="-2" y="-2" width="33" height="33" fill="#FFFFFF"/>
+        <path d="M0,0h7v1h-7zM9,0h2v1h-2zM12,0h1v1h-1zM15,0h6v1h-6zM22,0h7v1h-7zM0,1h1v1h-1zM6,1h1v1h-1zM20,1h1v1h-1zM22,1h1v1h-1zM28,1h1v1h-1zM0,2h1v1h-1zM2,2h3v1h-3zM6,2h1v1h-1zM8,2h1v1h-1zM10,2h1v1h-1zM14,2h1v1h-1zM16,2h1v1h-1zM19,2h2v1h-2zM22,2h1v1h-1zM24,2h3v1h-3zM28,2h1v1h-1zM0,3h1v1h-1zM2,3h3v1h-3zM6,3h1v1h-1zM8,3h2v1h-2zM11,3h1v1h-1zM16,3h4v1h-4zM22,3h1v1h-1zM24,3h3v1h-3zM28,3h1v1h-1zM0,4h1v1h-1zM2,4h3v1h-3zM6,4h1v1h-1zM8,4h2v1h-2zM13,4h3v1h-3zM17,4h4v1h-4zM22,4h1v1h-1zM24,4h3v1h-3zM28,4h1v1h-1zM0,5h1v1h-1zM6,5h1v1h-1zM8,5h1v1h-1zM10,5h8v1h-8zM20,5h1v1h-1zM22,5h1v1h-1zM28,5h1v1h-1zM0,6h7v1h-7zM8,6h1v1h-1zM10,6h1v1h-1zM12,6h1v1h-1zM14,6h1v1h-1zM16,6h1v1h-1zM18,6h1v1h-1zM20,6h1v1h-1zM22,6h7v1h-7zM8,7h1v1h-1zM10,7h1v1h-1zM12,7h2v1h-2zM15,7h1v1h-1zM19,7h1v1h-1zM0,8h1v1h-1zM2,8h5v1h-5zM9,8h4v1h-4zM14,8h2v1h-2zM17,8h1v1h-1zM22,8h5v1h-5zM3,9h2v1h-2zM7,9h1v1h-1zM15,9h2v1h-2zM18,9h3v1h-3zM22,9h3v1h-3zM28,9h1v1h-1zM2,10h1v1h-1zM4,10h1v1h-1zM6,10h1v1h-1zM10,10h1v1h-1zM17,10h2v1h-2zM21,10h4v1h-4zM1,11h2v1h-2zM5,11h1v1h-1zM9,11h4v1h-4zM14,11h1v1h-1zM16,11h1v1h-1zM19,11h2v1h-2zM23,11h1v1h-1zM25,11h1v1h-1zM27,11h1v1h-1zM2,12h2v1h-2zM6,12h7v1h-7zM16,12h2v1h-2zM19,12h1v1h-1zM25,12h2v1h-2zM1,13h1v1h-1zM5,13h1v1h-1zM7,13h1v1h-1zM12,13h4v1h-4zM18,13h2v1h-2zM21,13h4v1h-4zM28,13h1v1h-1zM0,14h2v1h-2zM4,14h3v1h-3zM8,14h3v1h-3zM12,14h5v1h-5zM18,14h1v1h-1zM20,14h1v1h-1zM23,14h4v1h-4zM1,15h1v1h-1zM5,15h1v1h-1zM10,15h1v1h-1zM13,15h1v1h-1zM15,15h1v1h-1zM23,15h2v1h-2zM27,15h1v1h-1zM1,16h1v1h-1zM3,16h4v1h-4zM10,16h3v1h-3zM14,16h2v1h-2zM17,16h1v1h-1zM19,16h1v1h-1zM23,16h1v1h-1zM25,16h2v1h-2zM0,17h2v1h-2zM3,17h1v1h-1zM9,17h2v1h-2zM12,17h1v1h-1zM15,17h2v1h-2zM19,17h6v1h-6zM26,17h1v1h-1zM28,17h1v1h-1zM0,18h1v1h-1zM2,18h1v1h-1zM4,18h3v1h-3zM8,18h2v1h-2zM12,18h1v1h-1zM17,18h2v1h-2zM22,18h3v1h-3zM26,18h1v1h-1zM0,19h1v1h-1zM2,19h1v1h-1zM5,19h1v1h-1zM7,19h1v1h-1zM9,19h2v1h-2zM12,19h1v1h-1zM14,19h1v1h-1zM16,19h1v1h-1zM18,19h2v1h-2zM22,19h1v1h-1zM27,19h1v1h-1zM0,20h1v1h-1zM2,20h11v1h-11zM16,20h2v1h-2zM20,20h5v1h-5zM26,20h3v1h-3zM8,21h1v1h-1zM11,21h5v1h-5zM18,21h3v1h-3zM24,21h5v1h-5zM0,22h7v1h-7zM9,22h2v1h-2zM13,22h4v1h-4zM19,22h2v1h-2zM22,22h1v1h-1zM24,22h3v1h-3zM0,23h1v1h-1zM6,23h1v1h-1zM8,23h1v1h-1zM11,23h3v1h-3zM15,23h1v1h-1zM18,23h3v1h-3zM24,23h1v1h-1zM0,24h1v1h-1zM2,24h3v1h-3zM6,24h1v1h-1zM8,24h2v1h-2zM11,24h1v1h-1zM14,24h2v1h-2zM17,24h2v1h-2zM20,24h5v1h-5zM26,24h1v1h-1zM28,24h1v1h-1zM0,25h1v1h-1zM2,25h3v1h-3zM6,25h1v1h-1zM8,25h1v1h-1zM12,25h2v1h-2zM15,25h6v1h-6zM25,25h2v1h-2zM0,26h1v1h-1zM2,26h3v1h-3zM6,26h1v1h-1zM8,26h1v1h-1zM11,26h3v1h-3zM17,26h1v1h-1zM19,26h1v1h-1zM21,26h7v1h-7zM0,27h1v1h-1zM6,27h1v1h-1zM11,27h1v1h-1zM16,27h1v1h-1zM20,27h1v1h-1zM22,27h2v1h-2zM25,27h1v1h-1zM27,27h1v1h-1zM0,28h7v1h-7zM8,28h2v1h-2zM11,28h3v1h-3zM18,28h2v1h-2zM21,28h2v1h-2zM24,28h3v1h-3z" fill="#241A18"/>
+      </svg>
+    </div>
+    <p class="qr-url">siumyeongri.com/card/</p>
+    <div class="modal-actions">
+      <a class="m-btn m-btn-primary" href="qr-card.png" download="siumyeongri-card-qr.png">
+        <svg class="ico" aria-hidden="true"><use href="#i-download"/></svg><span data-en="Save PNG">PNG 저장</span>
+      </a>
+      <button type="button" class="m-btn" id="copyLinkBtnModal">
+        <svg class="ico" aria-hidden="true"><use href="#i-copy"/></svg><span data-en="Copy link">링크 복사</span>
+      </button>
+      <button type="button" class="m-btn" id="shareBtnModal">
+        <svg class="ico" aria-hidden="true"><use href="#i-share"/></svg><span data-en="Share">공유하기</span>
+      </button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+  var CARD_URL = 'https://siumyeongri.com/card/';
+  var root = document.documentElement;
+  var langBtns = Array.prototype.slice.call(document.querySelectorAll('[data-setlang]'));
+  var i18nEls = Array.prototype.slice.call(document.querySelectorAll('[data-en]')).filter(function (el) { return el.tagName !== 'META' && el.tagName !== 'LINK'; });
+  var hrefEls = Array.prototype.slice.call(document.querySelectorAll('[data-en-href]'));
+  var ariaEls = Array.prototype.slice.call(document.querySelectorAll('[data-en-aria-label]'));
+
+  i18nEls.forEach(function (el) { el.setAttribute('data-ko', el.textContent); });
+  hrefEls.forEach(function (el) { el.setAttribute('data-ko-href', el.getAttribute('href') || ''); });
+  ariaEls.forEach(function (el) { el.setAttribute('data-ko-aria-label', el.getAttribute('aria-label') || ''); });
+
+  var TITLE = {
+    ko: '최영 · 시우명리(時雨命理) | 디지털 명함',
+    en: 'Young Choi · Siu Myeongri | Digital Business Card'
+  };
+  var DESC = {
+    ko: '시우명리(時雨命理) 최영 · 동양학 박사(국립공주대학교) · 시우(時雨)의 디지털 명함. 무료 사주 보기, 인스타그램, 유튜브, 틱톡, 연락처 저장, QR 코드.',
+    en: 'Digital business card of Young Choi (Siu · 時雨), Ph.D. in Oriental Studies — Siu Myeongri. Free saju chart, Instagram, YouTube, TikTok, save contact and QR code.'
+  };
+  var MSG = {
+    ko: {
+      copied: '링크를 복사했습니다.',
+      copyFail: '복사하지 못했습니다. 주소창의 주소를 길게 눌러 복사해 주세요.',
+      saved: '연락처 파일(.vcf)을 내려받았습니다.',
+      shareTitle: '최영 · 시우명리(時雨命理) | 디지털 명함',
+      shareText: '동양학 박사 최영(시우 · 時雨)의 디지털 명함입니다.'
+    },
+    en: {
+      copied: 'Link copied.',
+      copyFail: 'Could not copy. Please long-press the address bar to copy the link.',
+      saved: 'Contact file (.vcf) downloaded.',
+      shareTitle: 'Young Choi · Siu Myeongri | Digital Business Card',
+      shareText: 'Digital business card of Young Choi (Siu · 時雨), Siu Myeongri.'
+    }
+  };
+  var lang = 'ko';
+
+  function cardUrlFor(l) {
+    // 항상 명함 페이지 주소를 공유한다 (로컬 시안에서도 동일)
+    return CARD_URL + (l === 'ko' ? '?lang=ko' : '?lang=en');
+  }
+
+  function setLang(next, persist) {
+    lang = next === 'en' ? 'en' : 'ko';
+    root.setAttribute('lang', lang);
+    i18nEls.forEach(function (el) {
+      var v = el.getAttribute('data-' + lang);
+      el.textContent = (v !== null && v !== '') ? v : el.getAttribute('data-ko');
+    });
+    hrefEls.forEach(function (el) {
+      el.setAttribute('href', lang === 'en' ? el.getAttribute('data-en-href') : el.getAttribute('data-ko-href'));
+    });
+    ariaEls.forEach(function (el) {
+      el.setAttribute('aria-label', lang === 'en' ? el.getAttribute('data-en-aria-label') : el.getAttribute('data-ko-aria-label'));
+    });
+    langBtns.forEach(function (b) {
+      var on = b.getAttribute('data-setlang') === lang;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    document.title = TITLE[lang];
+    var md = document.querySelector('meta[name="description"]');
+    if (md) md.setAttribute('content', DESC[lang]);
+    if (persist) {
+      try { localStorage.setItem('siumyeongriCardLang', lang); } catch (e) {}
+      try {
+        var u = new URL(window.location.href);
+        u.searchParams.set('lang', lang);
+        window.history.replaceState(null, '', u.toString());
+      } catch (e) {}
+    }
+  }
+
+  langBtns.forEach(function (b) {
+    b.addEventListener('click', function () { setLang(b.getAttribute('data-setlang'), true); });
+  });
+
+  var params = new URLSearchParams(window.location.search);
+  var initial = params.get('lang');
+  if (initial !== 'ko' && initial !== 'en') {
+    try { initial = localStorage.getItem('siumyeongriCardLang'); } catch (e) { initial = null; }
+  }
+  if (initial !== 'ko' && initial !== 'en') {
+    initial = (navigator.language || 'ko').toLowerCase().indexOf('ko') === 0 ? 'ko' : 'en';
+  }
+  setLang(initial, false);
+
+  /* ----- 연락처 저장 (.vcf) ----- */
+  function buildVcf() {
+    var lines = [
+      'BEGIN:VCARD',
+      'VERSION:3.0',
+      'N:최;영;;;',
+      'FN:최영 (Siu Myeongri)',
+      'NICKNAME:시우 (Siu · 時雨)',
+      'ORG:Siu Myeongri',
+      'TITLE:Ph.D. in Oriental Studies',
+      'URL:https://siumyeongri.com',
+      'EMAIL;TYPE=INTERNET:butterfly0202@hanmail.net',
+      'NOTE:시우명리 · 時雨命理 — 무료 사주 보기 https://siumyeongri.com',
+      'END:VCARD'
+    ];
+    return lines.join('\r\n') + '\r\n';
+  }
+  function doSaveVcf() {
+    try {
+      var blob = new Blob([buildVcf()], { type: 'text/vcard;charset=utf-8' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'siumyeongri-contact.vcf';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      window.setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
+      toast(MSG[lang].saved);
+    } catch (e) {
+      window.location.href = 'siumyeongri-contact.vcf';
+    }
+  }
+  document.getElementById('saveVcfBtn').addEventListener('click', doSaveVcf);
+
+  /* ----- QR 모달 ----- */
+  var modal = document.getElementById('qrModal');
+  var qrBtn = document.getElementById('qrBtn');
+  var qrClose = document.getElementById('qrClose');
+  var lastFocus = null;
+
+  function openModal() {
+    lastFocus = document.activeElement;
+    modal.hidden = false;
+    document.body.classList.add('modal-open');
+    window.setTimeout(function () { qrClose.focus(); }, 30);
+  }
+  function closeModal() {
+    modal.hidden = true;
+    document.body.classList.remove('modal-open');
+    if (lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus();
+  }
+  qrBtn.addEventListener('click', openModal);
+  qrClose.addEventListener('click', closeModal);
+  modal.addEventListener('click', function (e) {
+    if (e.target && e.target.closest && e.target.closest('[data-close-modal]')) closeModal();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (modal.hidden) return;
+    if (e.key === 'Escape') { closeModal(); return; }
+    if (e.key === 'Tab') {
+      var f = modal.querySelectorAll('button, a[href]');
+      if (!f.length) return;
+      var first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  });
+
+  /* ----- 링크 복사 · 공유 ----- */
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('is-show');
+    window.clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(function () { toastEl.classList.remove('is-show'); }, 2400);
+  }
+  function legacyCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    ta.setSelectionRange(0, ta.value.length);
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(text).then(function () { return true; }).catch(function () { return legacyCopy(text); });
+    }
+    return Promise.resolve(legacyCopy(text));
+  }
+  function doCopy() {
+    copyText(cardUrlFor(lang)).then(function (ok) { toast(ok ? MSG[lang].copied : MSG[lang].copyFail); });
+  }
+  function doShare() {
+    if (navigator.share) {
+      navigator.share({ title: MSG[lang].shareTitle, text: MSG[lang].shareText, url: cardUrlFor(lang) }).catch(function (err) {
+        if (err && err.name === 'AbortError') return;
+        doCopy();
+      });
+    } else {
+      doCopy();
+    }
+  }
+  document.getElementById('copyLinkBtn').addEventListener('click', doCopy);
+  document.getElementById('copyLinkBtnModal').addEventListener('click', doCopy);
+  document.getElementById('shareBtn').addEventListener('click', doShare);
+  document.getElementById('shareBtnModal').addEventListener('click', doShare);
+})();
+</script>
+</body>
+</html>

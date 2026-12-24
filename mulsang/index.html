@@ -1,0 +1,2233 @@
+<!DOCTYPE html>
+<html lang="en" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#F8F5EE">
+<meta name="description" content="Your birthday has a Season Spirit. Meet your Danbi among 120 seasonal spirits, save a 1:1, 9:16 or 4:5 card, and check your season chemistry with a friend.">
+<title>Siu Myeongri — Season of Your Saju (2027)</title>
+<!-- standalone page (/mulsang/) — share preview and canonical address -->
+<meta property="og:title" content="Siu Myeongri — Season of Your Saju (2027)">
+<meta property="og:description" content="Your birthday has a Season Spirit. Meet your Danbi among 120 seasonal spirits, save a 1:1, 9:16 or 4:5 card, and check your season chemistry with a friend.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://siumyeongri.com/mulsang/">
+<meta property="og:site_name" content="Siu Myeongri · Saju Palja">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta property="og:image" content="https://siumyeongri.com/mulsang/og-mulsang-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Siu Myeongri — Season of Your Saju (2027) — seasonal Danbi characters">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Siu Myeongri — Season of Your Saju (2027)">
+<meta name="twitter:description" content="Your birthday has a Season Spirit. Meet your Danbi among 120 seasonal spirits, save a 1:1, 9:16 or 4:5 card, and check your season chemistry with a friend.">
+<meta name="twitter:image" content="https://siumyeongri.com/mulsang/og-mulsang-en.png">
+<link rel="canonical" href="https://siumyeongri.com/mulsang/">
+<link rel="alternate" hreflang="en" href="https://siumyeongri.com/mulsang/">
+<link rel="alternate" hreflang="ko" href="https://siumyeongri.com/ko/mulsang/">
+<link rel="alternate" hreflang="x-default" href="https://siumyeongri.com/mulsang/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2317150F'/%3E%3Ctext x='32' y='44' font-size='34' font-family='serif' text-anchor='middle' fill='%23C8A97E'%3E%E5%9B%9B%3C/text%3E%3C/svg%3E">
+<style>
+/* ============================================================================
+   THE LOOK OF THIS PAGE
+   One sheet from a Joseon-style seasonal almanac: rice paper, ink writing,
+   gilt rule lines, and a red seal in the corner.
+   Ground: warm hanji paper #F8F5EE (80%) / ink #1F1E1C (15%) /
+   inju red #A82E24 (5%) / fine gilt border #B08D57.
+   Titles in a brush-serif (Hahmlet), body in Pretendard.
+   The page keeps its paper light in dark mode too (paper does not take light).
+   ========================================================================== */
+
+:root{
+  --hanji:#F8F5EE;
+  --hanji-deep:#F0EADC;
+  --paper:#FCFAF5;
+  --ink:#1F1E1C;
+  --ink-2:#403C36;
+  --ink-3:#6B6459;
+  --red:#A82E24;
+  --red-deep:#8A241C;
+  --gold:#B08D57;
+  --gold-soft:rgba(176,141,87,.42);
+  --gold-faint:rgba(176,141,87,.22);
+  --serif:'Hahmlet','Noto Serif CJK KR','Nanum Myeongjo','Batang','AppleMyungjo',serif;
+  --sans:'Pretendard','Apple SD Gothic Neo','Noto Sans CJK KR','Malgun Gothic',sans-serif;
+  --radius:5px;
+}
+*,*::before,*::after{box-sizing:border-box;}
+html{-webkit-text-size-adjust:100%; color-scheme:light; scroll-behavior:smooth;}
+html,body{margin:0; padding:0;}
+body{
+  background-color:var(--hanji);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:16.5px;
+  line-height:1.66;
+  letter-spacing:-.012em;
+  min-height:100vh;
+  background-image:
+    radial-gradient(rgba(120,96,60,.055) .7px, transparent .8px),
+    repeating-linear-gradient(0deg, rgba(120,96,60,.022) 0 1px, transparent 1px 4px),
+    radial-gradient(1100px 620px at 50% -8%, rgba(255,255,255,.62), rgba(255,255,255,0) 62%);
+  background-size:6px 6px, 100% 4px, 100% 100%;
+  -webkit-tap-highlight-color:transparent;
+}
+button{font:inherit; color:inherit; cursor:pointer;}
+input{font:inherit; color:inherit;}
+[hidden]{display:none !important;}
+
+.sheet{
+  max-width:720px;
+  margin:0 auto;
+  padding:16px 18px calc(96px + env(safe-area-inset-bottom));
+  position:relative;
+}
+/* double gilt frame of a woodblock edition */
+.frame-line{
+  position:fixed; inset:7px; pointer-events:none; z-index:0;
+  border:1px solid var(--gold-soft);
+  border-radius:2px;
+}
+.frame-line::after{
+  content:""; position:absolute; inset:4px;
+  border:1px solid var(--gold-faint);
+  border-radius:1px;
+}
+.sheet > *{position:relative; z-index:1;}
+
+/* ---------- seal (時雨) ---------- */
+.seal{display:inline-block; line-height:0; filter:drop-shadow(0 1px 1px rgba(60,20,10,.18));}
+.seal svg{display:block;}
+
+/* ---------- common type ---------- */
+.serif{font-family:var(--serif);}
+.small-note{font-size:13.5px; line-height:1.6; color:var(--ink-3); margin:10px 0 0;}
+.rule{height:1px; border:0; margin:34px 0; background:linear-gradient(90deg, rgba(176,141,87,0), var(--gold-soft) 18%, var(--gold-soft) 82%, rgba(176,141,87,0));}
+.rule::after{content:""; display:block;}
+
+/* ---------- stages ---------- */
+.stage{animation:stageIn .42s cubic-bezier(.22,.8,.3,1) both;}
+@keyframes stageIn{from{opacity:0; transform:translateY(10px);} to{opacity:1; transform:none;}}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto;}
+  .stage{animation:none;}
+}
+
+/* ============================= STAGE 1 : HOME ============================= */
+.masthead{display:flex; justify-content:center; padding:6px 0 0;}
+.hook{
+  font-family:var(--serif);
+  font-weight:700;
+  font-size:clamp(26px, 7.4vw, 42px);
+  line-height:1.48;
+  letter-spacing:-.015em;
+  text-align:center;
+  margin:12px 0 10px;
+  word-break:keep-all;
+}
+.hook .hl{
+  color:var(--red);
+  padding:0 1px 5px;
+  background:linear-gradient(transparent 85%, rgba(168,46,36,.15) 85%, rgba(168,46,36,.15) 94%, transparent 94%);
+}
+.sub{
+  text-align:center; color:var(--ink-2);
+  font-size:15.5px; margin:0 auto 10px; max-width:30em; word-break:keep-all;
+}
+.entry-badge{
+  display:flex; align-items:center; justify-content:center; gap:8px;
+  width:max-content; margin:0 auto 14px; padding:4px 14px;
+  font-size:13.5px; font-weight:700; letter-spacing:.05em; color:var(--red-deep);
+  background:rgba(168,46,36,.055);
+  border:1px solid rgba(168,46,36,.24);
+  border-radius:999px;
+}
+.entry-badge::before{content:""; width:6px; height:6px; border-radius:50%; background:var(--red); flex:0 0 auto;}
+.input-card{
+  background:var(--paper);
+  border:1px solid var(--gold-soft);
+  border-radius:var(--radius);
+  box-shadow:0 1px 0 rgba(176,141,87,.24), 0 14px 30px -22px rgba(50,36,16,.45);
+  padding:15px 16px 15px;
+  max-width:470px;
+  margin:0 auto;
+}
+.field{margin-bottom:13px;}
+.field > label, .field > .label{
+  display:block; font-size:14px; font-weight:700; letter-spacing:.01em;
+  color:var(--ink-2); margin-bottom:7px;
+}
+.field .hint{font-size:12.8px; color:var(--ink-3); margin:7px 0 0; line-height:1.55;}
+
+#birth{
+  width:100%; height:52px;
+  padding:0 14px;
+  font-size:20px; font-weight:600; letter-spacing:.03em;
+  font-variant-numeric:tabular-nums;
+  background:#FFFDF8;
+  border:1px solid var(--gold-soft);
+  border-radius:var(--radius);
+  outline:none;
+  transition:border-color .15s, box-shadow .15s;
+}
+#birth::placeholder{color:#A69C8A; font-weight:400; font-size:17px; letter-spacing:.01em;}
+#birth:focus, #time:focus{border-color:var(--red); box-shadow:0 0 0 3px rgba(168,46,36,.13);}
+
+.seg{display:inline-flex; border:1px solid var(--gold-soft); border-radius:var(--radius); overflow:hidden; background:#FFFDF8;}
+.seg-btn{
+  min-height:46px; min-width:88px; padding:0 20px; border:0; background:transparent;
+  font-size:15.5px; font-weight:600; color:var(--ink-2);
+  transition:background .15s, color .15s;
+}
+.seg-btn + .seg-btn{border-left:1px solid var(--gold-soft);}
+.seg-btn.is-on{background:var(--ink); color:var(--hanji);}
+.seg-btn:active{opacity:.85;}
+
+.leap-wrap{
+  display:inline-flex; align-items:center; gap:10px; margin-top:10px; min-height:44px;
+  padding:6px 14px 6px 12px; font-size:15px; font-weight:700; color:var(--red-deep);
+  background:rgba(168,46,36,.07); border:1px solid rgba(168,46,36,.32); border-radius:var(--radius);
+  cursor:pointer; width:max-content; max-width:100%;
+  animation:stageIn .22s ease both;
+}
+.leap-sub{font-size:12.5px; font-weight:600; color:var(--ink-3); letter-spacing:0;}
+.leap-wrap input{position:absolute; opacity:0; width:1px; height:1px;}
+.leap-box{
+  width:22px; height:22px; border:1px solid var(--gold); border-radius:3px; background:#FFFDF8;
+  display:inline-flex; align-items:center; justify-content:center; flex:0 0 auto;
+}
+.leap-wrap input:checked + .leap-box{background:var(--red); border-color:var(--red);}
+.leap-wrap input:checked + .leap-box::after{content:""; width:11px; height:6px; border-left:2.2px solid #fff; border-bottom:2.2px solid #fff; transform:rotate(-45deg) translate(1px,-1px);}
+.leap-wrap input:focus-visible + .leap-box{outline:2px solid var(--red); outline-offset:2px;}
+
+.time-row{display:flex; gap:10px; align-items:stretch;}
+#time{
+  flex:1 1 auto; min-width:0; height:52px; padding:0 12px;
+  font-size:19px; font-weight:600; font-variant-numeric:tabular-nums;
+  background:#FFFDF8; border:1px solid var(--gold-soft); border-radius:var(--radius); outline:none;
+}
+#time:disabled{opacity:.38; background:var(--hanji-deep);}
+.unknown-btn{
+  flex:0 0 auto; min-width:112px; min-height:52px; padding:2px 10px;
+  border:1px solid var(--gold-soft); border-radius:var(--radius); background:#FFFDF8;
+  font-size:14.5px; font-weight:700; line-height:1.3; color:var(--ink-2);
+  transition:background .15s, color .15s, border-color .15s;
+}
+.unknown-btn.is-on{background:var(--ink); color:var(--hanji); border-color:var(--ink);}
+.unknown-btn:active{opacity:.85;}
+
+.privacy-note{
+  font-size:13px; color:var(--ink-3); margin:0 0 11px; padding:7px 10px;
+  border-top:1px solid var(--gold-faint); border-bottom:1px solid var(--gold-faint);
+  word-break:keep-all;
+}
+.form-error{
+  margin:0 0 12px; padding:10px 12px; border-left:3px solid var(--red);
+  background:rgba(168,46,36,.07); color:var(--red-deep); font-size:14px; font-weight:600; line-height:1.55;
+  word-break:keep-all;
+}
+.btn-primary{
+  display:flex; align-items:center; justify-content:center; width:100%;
+  min-height:56px; padding:0 20px;
+  border:0; border-radius:var(--radius);
+  background:var(--red); color:#FFFDF8;
+  font-size:18px; font-weight:700; letter-spacing:.02em;
+  box-shadow:0 1px 0 rgba(255,255,255,.18) inset, 0 10px 18px -12px rgba(120,30,20,.7);
+  transition:transform .08s, background .15s;
+}
+.btn-primary:active{transform:translateY(1px); background:var(--red-deep);}
+.btn-ghost{
+  display:flex; align-items:center; justify-content:center; width:100%;
+  min-height:52px; padding:0 16px;
+  border:1px solid var(--gold); border-radius:var(--radius); background:transparent;
+  font-size:15.5px; font-weight:600; color:var(--ink-2);
+}
+.btn-ghost:active{background:rgba(176,141,87,.12);}
+.link-btn{
+  border:0; background:transparent; padding:10px 6px; min-height:44px;
+  font-size:14px; font-weight:600; color:var(--ink-3); text-decoration:underline;
+  text-decoration-color:var(--gold-soft); text-underline-offset:3px;
+}
+.foot-mark{text-align:center; margin-top:22px; font-size:12.5px; color:var(--ink-3); letter-spacing:.06em; font-family:var(--serif);}
+
+/* ============================= STAGE 2 : RESULT ============================= */
+.result-top{display:flex; align-items:center; justify-content:space-between; padding:8px 0 4px;}
+.result-top .seal{margin-left:2px;}
+
+.scenery-card{
+  background:var(--paper);
+  border:1px solid var(--gold-soft);
+  border-radius:var(--radius);
+  box-shadow:0 1px 0 rgba(176,141,87,.24), 0 18px 36px -26px rgba(50,36,16,.5);
+  overflow:hidden;
+}
+.scenery-art{position:relative; line-height:0; padding:14px; background:linear-gradient(180deg, #F4EFE3, #EFE8D8);}
+.scenery-art .art-photo{
+  display:block; width:100%; height:auto; aspect-ratio:1/1; object-fit:cover;
+  border-radius:14px; border:1px solid var(--gold-soft);
+  box-shadow:0 1px 0 rgba(255,255,255,.55) inset, 0 16px 28px -22px rgba(50,36,16,.6);
+}
+.scenery-art svg{display:block; width:100%; height:auto; border-radius:12px;}
+.scenery-info{padding:17px 18px 19px;}
+.scenery-kicker{margin:0; font-size:13px; font-weight:700; color:var(--ink-3); letter-spacing:.04em;}
+.scenery-name{
+  font-family:var(--serif); font-weight:700;
+  font-size:clamp(29px, 8.4vw, 44px); line-height:1.24; letter-spacing:-.02em;
+  margin:3px 0 6px; color:var(--ink); word-break:keep-all;
+}
+.scenery-name::after{
+  content:""; display:block; width:44px; height:3px; margin-top:9px; background:var(--red); border-radius:2px;
+}
+.scenery-meta{margin:9px 0 0; font-size:14px; font-weight:700; color:var(--red-deep); letter-spacing:.01em;}
+.scenery-image{margin:8px 0 0; font-size:16px; color:var(--ink-2); line-height:1.62; word-break:keep-all;}
+.birth-line{margin:11px 0 0; font-size:12.8px; color:var(--ink-3); line-height:1.55; word-break:keep-all;}
+.birth-line b{font-weight:600; color:var(--ink-2);}
+.hour-unknown-note{
+  margin-top:10px; padding:9px 12px; border-left:3px solid var(--gold); border-radius:3px;
+  background:rgba(176,141,87,.10); color:var(--ink-2); font-size:13.5px; line-height:1.6;
+}
+
+.block{margin-top:30px;}
+.block-title{
+  font-family:var(--serif); font-weight:700; font-size:21px; letter-spacing:-.01em; margin:0 0 13px;
+  display:flex; align-items:center; gap:10px;
+}
+.block-title::before{content:""; width:7px; height:7px; background:var(--red); transform:rotate(45deg); flex:0 0 auto;}
+
+/* three lines of temperament */
+.traits{margin:0; padding:0;}
+.trait{
+  display:grid; grid-template-columns:1fr; gap:3px;
+  padding:13px 2px 13px 0; border-top:1px solid var(--gold-faint);
+}
+.trait:first-child{border-top:1.5px solid var(--gold-soft);}
+.trait dt{
+  font-size:13px; font-weight:700; color:var(--ink-3); letter-spacing:.02em;
+  display:flex; flex-wrap:wrap; align-items:baseline; gap:8px;
+}
+.trait dt .trait-sub{
+  font-family:var(--serif); font-size:14.5px; font-weight:700; color:var(--red-deep); letter-spacing:0;
+}
+.trait dd{margin:0; font-size:16px; color:var(--ink); line-height:1.68; word-break:keep-all;}
+
+.element-bar{display:flex; flex-wrap:wrap; gap:6px; margin-top:12px;}
+.el-chip{
+  display:inline-flex; align-items:center; gap:6px;
+  font-size:12.5px; font-weight:700; color:var(--ink-2);
+  border:1px solid var(--gold-faint); border-radius:999px; padding:3px 10px 3px 8px;
+  background:var(--paper);
+}
+.el-dot{width:8px; height:8px; border-radius:50%; display:inline-block;}
+.el-chip.is-zero{opacity:.55;}
+.el-title{font-size:12.5px; color:var(--ink-3); margin:12px 0 0;}
+
+/* 2027 */
+.year-block{
+  border-top:1.5px solid var(--gold-soft);
+  border-bottom:1px solid var(--gold-faint);
+  padding:20px 0 6px;
+  margin-top:34px;
+}
+.year-head{display:flex; align-items:center; gap:14px; margin-bottom:14px;}
+.year-glyph{
+  flex:0 0 auto; width:56px; height:60px; border:1.5px solid var(--red); border-radius:3px;
+  display:grid; grid-template-rows:1fr 1fr; place-items:center;
+  font-family:var(--serif); font-weight:700; color:var(--red);
+  font-size:21px; line-height:1.05; padding:4px 0;
+  background:rgba(168,46,36,.04);
+}
+.year-glyph span{display:block;}
+.year-label{margin:0; font-size:13px; font-weight:700; color:var(--ink-3); letter-spacing:.03em;}
+.year-keyword{
+  font-family:var(--serif); font-weight:700; font-size:clamp(24px, 6.6vw, 32px);
+  margin:2px 0 0; line-height:1.3; color:var(--ink); word-break:keep-all;
+}
+.year-lines{margin:0 0 6px; padding:0 0 0 1.35em; font-size:16px; line-height:1.7; color:var(--ink);}
+.year-lines li{margin-bottom:7px; padding-left:2px; word-break:keep-all;}
+.year-lines li::marker{color:var(--red); font-family:var(--serif);}
+
+.month-cols{display:grid; grid-template-columns:1fr; gap:16px; margin-top:16px;}
+.month-col{background:var(--paper); border:1px solid var(--gold-faint); border-radius:var(--radius); padding:13px 14px 8px;}
+.month-h{
+  font-family:var(--serif); font-weight:700; font-size:17px; margin:0 0 4px; letter-spacing:-.01em;
+  display:flex; align-items:baseline; gap:7px;
+}
+.month-h small{font-family:var(--sans); font-size:12.5px; font-weight:700; color:var(--ink-3);}
+.month-list{list-style:none; margin:0; padding:0;}
+.month-item{display:flex; gap:10px; align-items:flex-start; padding:8px 0; border-top:1px solid var(--gold-faint);}
+.month-item:first-child{border-top:0;}
+.month-num{
+  flex:0 0 auto; min-width:44px; text-align:center;
+  font-family:var(--serif); font-weight:700; font-size:16px; color:var(--red-deep);
+  border:1px solid var(--gold-soft); border-radius:3px; padding:2px 4px; line-height:1.4; margin-top:1px;
+}
+.month-body{min-width:0; display:flex; flex-direction:column; gap:1px;}
+.month-gj{font-family:var(--serif); font-size:14.5px; font-weight:700; color:var(--ink); letter-spacing:.01em;}
+.month-gj em{font-style:normal; font-family:var(--sans); font-weight:600; font-size:12.8px; color:var(--red-deep); margin-left:6px;}
+.month-why{font-size:13.6px; color:var(--ink-2); line-height:1.55; word-break:keep-all;}
+
+/* hour pillar turning point */
+.hour-block{
+  margin-top:28px; background:var(--paper);
+  border:1px solid var(--gold-soft); border-left:3px solid var(--red);
+  border-radius:var(--radius); padding:14px 16px 14px;
+}
+.hour-block .block-title{font-size:18px; margin-bottom:8px;}
+.hour-main{margin:0; font-size:15.5px; font-weight:700; color:var(--ink); line-height:1.62; word-break:keep-all;}
+.hour-details{margin:8px 0 0; padding:0 0 0 1.1em; font-size:14px; color:var(--ink-2); line-height:1.65;}
+.hour-details li{margin-bottom:3px; word-break:keep-all;}
+
+/* Hidden Imagery (v1.2) — one line of seasonal balance from a whole-chart scan */
+.hidden-point{
+  margin-top:22px; background:var(--paper);
+  border:1px solid var(--gold-soft); border-left:3px solid var(--red);
+  border-radius:var(--radius); padding:15px 16px 15px;
+  box-shadow:0 1px 0 rgba(176,141,87,.2), 0 14px 26px -24px rgba(50,36,16,.5);
+}
+.hp-kicker{margin:0 0 3px; font-size:13px; font-weight:800; letter-spacing:.05em; color:var(--red);}
+.hp-name{
+  font-family:var(--serif); font-weight:700;
+  font-size:clamp(23px, 6.4vw, 31px); line-height:1.3; letter-spacing:-.015em;
+  margin:2px 0 7px; color:var(--ink); word-break:keep-all;
+}
+.hp-name::after{content:""; display:block; width:34px; height:2.5px; margin-top:8px; background:var(--red); border-radius:2px;}
+.hp-desc{margin:9px 0 0; font-size:15.5px; line-height:1.66; color:var(--ink); word-break:keep-all;}
+.hp-helpers-label{margin:12px 0 6px; font-size:12.5px; font-weight:700; color:var(--ink-3); letter-spacing:.02em;}
+.hp-helpers{display:flex; flex-wrap:wrap; gap:6px;}
+.hp-chip{
+  display:inline-flex; align-items:baseline; gap:6px;
+  font-size:12.8px; line-height:1.4; color:var(--ink-2);
+  border:1px solid var(--gold-soft); border-radius:999px; padding:4px 10px 4px 9px;
+  background:linear-gradient(180deg, rgba(176,141,87,.08), rgba(176,141,87,.02));
+}
+.hp-chip b{font-weight:800; color:var(--ink);}
+.hp-chip small{font-size:12px; font-weight:600; color:var(--ink-3);}
+.hp-hour-note{margin-top:10px;}
+
+/* full balance of the chart (v1.2) — temperature spread of eight characters (six when the hour is unknown) */
+.balance-block{margin-top:28px;}
+.balance-block .block-title{font-size:19px; margin-bottom:10px;}
+.balance-chips{display:flex; flex-wrap:wrap; gap:6px;}
+.balance-bar{
+  display:flex; height:10px; margin:11px 0 0; border-radius:999px; overflow:hidden;
+  border:1px solid var(--gold-soft); background:var(--hanji-deep);
+}
+.bb-seg{display:block; height:100%;}
+.bb-warm{background:#C4553A;}
+.bb-mid{background:#B08D57;}
+.bb-cool{background:#345B78;}
+.balance-line{margin:11px 0 0; font-size:15.5px; line-height:1.66; color:var(--ink); word-break:keep-all;}
+.balance-line b{color:var(--red-deep); font-weight:800;}
+.balance-legend{margin:9px 0 0;}
+
+/* soft color temperature over the landscape (warm / cool / even) — 6~13% */
+.scenery-art::after, .share-art::after{content:""; position:absolute; pointer-events:none; z-index:2;}
+.scenery-art::after{inset:14px; border-radius:14px;}
+.share-art::after{inset:0; border-radius:12px;}
+.scenery-art.temp-warm::after, .share-art.temp-warm::after{
+  background:
+    radial-gradient(120% 95% at 50% 16%, rgba(255,204,120,.13), rgba(255,196,110,0) 58%),
+    linear-gradient(180deg, rgba(255,224,168,.05), rgba(255,168,80,.11));
+  box-shadow:inset 0 0 46px rgba(255,176,84,.16);
+}
+.scenery-art.temp-cool::after, .share-art.temp-cool::after{
+  background:
+    radial-gradient(120% 95% at 50% 18%, rgba(146,184,224,.10), rgba(126,160,206,0) 60%),
+    linear-gradient(180deg, rgba(36,64,100,.05), rgba(20,44,78,.13));
+  box-shadow:inset 0 0 46px rgba(30,58,96,.18);
+}
+.scenery-art.temp-even::after, .share-art.temp-even::after{
+  background:radial-gradient(120% 95% at 50% 18%, rgba(255,255,255,.11), rgba(240,230,210,0) 60%);
+  box-shadow:inset 0 0 40px rgba(176,141,87,.10);
+}
+
+/* next chapter */
+.deficit{
+  margin-top:30px; padding:20px 18px;
+  border-top:1.5px solid var(--gold-soft); border-bottom:1.5px solid var(--gold-soft);
+  background:linear-gradient(180deg, rgba(176,141,87,.07), rgba(176,141,87,.035));
+  text-align:center;
+}
+.deficit p{margin:0; font-family:var(--serif); font-size:17.5px; line-height:1.7; color:var(--ink); word-break:keep-all;}
+.deficit strong{color:var(--red-deep); font-weight:700;}
+
+.trust{margin-top:22px; text-align:center;}
+.trust-line{margin:0; font-size:13.5px; color:var(--ink-2); line-height:1.62; word-break:keep-all;}
+.trust-link{margin:6px 0 0; font-size:13px; color:var(--ink-3); line-height:1.6; word-break:keep-all;}
+
+/* share and save */
+.share-section{margin-top:34px; padding-bottom:12px;}
+.share-card{
+  position:relative;
+  background:
+    radial-gradient(600px 300px at 80% -10%, rgba(176,141,87,.10), transparent 65%),
+    var(--paper);
+  border:1.5px solid var(--ink);
+  border-radius:4px;
+  padding:10px;
+  box-shadow:0 18px 34px -26px rgba(50,36,16,.55);
+}
+.share-card-inner{border:1px solid var(--gold-soft); border-radius:2px; padding:8px 8px 14px;}
+.share-art{position:relative; line-height:0; border-radius:12px; overflow:hidden; margin-bottom:14px; border:1px solid var(--gold-soft); background:#EFE8D8; box-shadow:0 12px 22px -20px rgba(50,36,16,.55);}
+.share-art .art-photo{display:block; width:100%; height:auto; aspect-ratio:1/1; object-fit:cover;}
+.share-art svg{display:block; width:100%; height:auto;}
+.share-kicker{margin:0; font-size:12.5px; font-weight:700; letter-spacing:.08em; color:var(--ink-3); text-align:center;}
+.share-name{
+  font-family:var(--serif); font-weight:700; font-size:clamp(30px, 8.8vw, 46px);
+  text-align:center; margin:4px 0 2px; line-height:1.25; color:var(--ink); word-break:keep-all;
+}
+.share-sub{
+  text-align:center; margin:2px 0 5px; font-size:15.5px; font-weight:700;
+  color:var(--ink); letter-spacing:.01em; line-height:1.45; word-break:keep-all;
+}
+.share-year{text-align:center; margin:0; font-size:15px; font-weight:700; color:var(--red-deep); letter-spacing:.01em;}
+.share-year span{font-family:var(--serif);}
+.share-foot{
+  display:flex; align-items:center; justify-content:space-between; gap:10px;
+  margin-top:16px; padding-top:12px; border-top:1px solid var(--gold-soft);
+}
+.share-q{margin:0; font-family:var(--serif); font-size:16px; line-height:1.45; font-weight:700; color:var(--ink); word-break:keep-all;}
+
+/* call to action block (inju red accent) */
+.profile-box{
+  margin:14px 0 0; padding:14px 16px 15px;
+  background:rgba(168,46,36,.065);
+  border:1px solid rgba(168,46,36,.30);
+  border-left:4px solid var(--red);
+  border-radius:var(--radius);
+}
+.pb-label{
+  margin:0 0 4px; font-size:12.5px; font-weight:800; letter-spacing:.08em; color:var(--red);
+  display:flex; align-items:center; gap:6px;
+}
+.pb-label::before{content:""; width:6px; height:6px; border-radius:50%; background:var(--red); flex:0 0 auto;}
+.pb-text{margin:0; font-size:15px; font-weight:600; line-height:1.6; color:var(--ink); word-break:keep-all;}
+.pb-text b{color:var(--red-deep); font-weight:800;}
+.share-sign{display:flex; align-items:center; gap:7px; flex:0 0 auto;}
+.share-sign span{font-family:var(--serif); font-size:12.5px; font-weight:700; letter-spacing:.04em; color:var(--ink-2);}
+
+.summary-line{
+  margin:14px 0 0; padding:12px 14px; font-size:14.5px; line-height:1.6; color:var(--ink);
+  background:var(--paper); border:1px dashed var(--gold-soft); border-radius:var(--radius);
+  word-break:keep-all; -webkit-user-select:text; user-select:text;
+}
+.share-actions{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:12px;}
+.share-actions .btn-primary, .share-actions .btn-ghost{font-size:16px; padding:0 8px; white-space:nowrap;}
+.btn-again{margin-top:10px;}
+.share-url-btn{max-width:470px; margin:18px auto 0;}
+.share-line{max-width:470px; margin:10px auto 0; word-break:break-all; text-align:center;}
+.saved-note{display:flex; align-items:center; gap:6px;}
+.saved-note::before{content:""; width:7px; height:7px; border-radius:50%; background:var(--red); flex:0 0 auto;}
+
+/* toast */
+#toast{
+  position:fixed; left:50%; bottom:calc(20px + env(safe-area-inset-bottom));
+  transform:translate(-50%, 14px); opacity:0; pointer-events:none;
+  background:var(--ink); color:var(--hanji);
+  padding:11px 18px; border-radius:999px; font-size:14px; font-weight:600;
+  box-shadow:0 10px 24px -10px rgba(0,0,0,.55);
+  transition:opacity .22s, transform .22s; z-index:50; max-width:calc(100vw - 36px); text-align:center;
+}
+#toast.show{opacity:1; transform:translate(-50%, 0);}
+
+/* ---------- result overlay (big picture · save · share) ---------- */
+body.overlay-open{overflow:hidden;}
+.img-overlay{
+  position:fixed; inset:0; z-index:80; background:rgba(20,18,16,.98);
+  display:flex; flex-direction:column; color:#F8F5EE;
+  padding:0 0 env(safe-area-inset-bottom);
+}
+.overlay-bar{display:flex; align-items:center; justify-content:space-between; padding:10px 14px; flex:0 0 auto;}
+.overlay-title{font-size:13.5px; font-weight:700; letter-spacing:.02em; color:rgba(248,245,238,.85);}
+.overlay-close{
+  border:1px solid rgba(248,245,238,.5); background:transparent; color:#F8F5EE;
+  border-radius:999px; min-height:40px; padding:0 16px; font-size:14px; font-weight:700;
+}
+.overlay-scroll{flex:1 1 auto; min-height:0; overflow:auto; display:flex; align-items:center; justify-content:center; padding:6px 14px;}
+.overlay-scroll img{max-width:100%; max-height:100%; width:auto; height:auto; display:block; border-radius:8px; -webkit-user-select:auto; user-select:auto; -webkit-touch-callout:default;}
+.overlay-actions{display:flex; gap:10px; padding:10px 14px 0; flex:0 0 auto;}
+.overlay-save{flex:1 1 auto; display:flex; align-items:center; justify-content:center; min-height:50px; padding:0 16px; border-radius:999px; background:#F3EEE4; color:#2B2A28; font-size:16px; font-weight:800; text-decoration:none;}
+.overlay-save:active{background:#E6DFD0;}
+.overlay-share{flex:0 0 auto; min-height:50px; padding:0 18px; border-radius:999px; border:1.5px solid rgba(248,245,238,.55); background:transparent; color:#F8F5EE; font-size:15px; font-weight:700;}
+.overlay-hint{margin:0; padding:10px 18px calc(14px + env(safe-area-inset-bottom)); text-align:center; font-size:13.5px; font-weight:600; color:rgba(248,245,238,.9); flex:0 0 auto; word-break:keep-all;}
+.overlay-external{display:flex; align-items:center; justify-content:center; min-height:48px; margin:0 14px calc(14px + env(safe-area-inset-bottom)); padding:0 16px; border-radius:999px; border:1.5px solid rgba(248,245,238,.55); background:transparent; color:#F8F5EE; font-size:15px; font-weight:700; text-decoration:none; flex:0 0 auto;}
+.overlay-external:active{background:rgba(248,245,238,.12);}
+.overlay-external[hidden]{display:none;}
+.img-overlay.has-external .overlay-hint{padding-bottom:10px;}
+
+/* ============================= wide (data-wide) ============================= */
+@media (min-width:760px){
+  .sheet{max-width:720px; padding:30px 34px calc(112px + env(safe-area-inset-bottom));}
+  .scenery-card{max-width:640px; margin:0 auto;}
+  .scenery-name{font-size:40px;}
+  .scenery-info{padding:20px 24px 24px;}
+  .month-cols{grid-template-columns:1fr 1fr; gap:18px;}
+  .share-actions{grid-template-columns:1fr 1fr;}
+  .share-card{max-width:520px; margin:0 auto;}
+  .trait{grid-template-columns:170px 1fr; gap:16px; align-items:baseline;}
+}
+@media (max-width:400px){
+  .sheet{padding-left:15px; padding-right:15px;}
+  .unknown-btn{min-width:96px; font-size:13.5px;}
+}
+
+/* ---------- English edition additions ---------- */
+.btn-sample{margin-top:10px;}
+a.btn-primary, a.btn-ghost{text-decoration:none;}
+.luck-block .block-title{font-size:19px; margin-bottom:8px;}
+.luck-line{margin:0; font-family:var(--serif); font-size:20px; font-weight:700; color:var(--ink); letter-spacing:-.01em; word-break:keep-all;}
+.luck-line b{color:var(--red-deep);}
+.luck-note{margin-top:6px;}
+.cta-block{margin-top:32px; padding:18px 16px 16px; border-top:1.5px solid var(--gold-soft); border-bottom:1.5px solid var(--gold-soft); background:linear-gradient(180deg, rgba(176,141,87,.07), rgba(176,141,87,.035));}
+.cta-block .block-title{margin-bottom:12px;}
+.cta-primary{font-size:17px; letter-spacing:.01em; margin-bottom:10px;}
+.cta-secondary{background:var(--paper); font-weight:700; color:var(--red-deep);}
+.cta-note{text-align:center; margin-top:11px;}
+.share-actions .btn-primary, .share-actions .btn-ghost{white-space:normal; line-height:1.25; padding:6px 8px;}
+@media (max-width:430px){ .share-actions{grid-template-columns:1fr;} }
+
+/* ============================= DANBI (SEASON SPIRIT) ============================= */
+.jump-btn{
+  display:flex; align-items:center; justify-content:center; gap:6px; width:max-content;
+  margin:2px auto 14px; min-height:46px; padding:0 24px; border-radius:999px;
+  border:1.5px solid var(--red); background:var(--red); color:#FFFDF8;
+  font-size:15.5px; font-weight:700; letter-spacing:.01em;
+  box-shadow:0 10px 18px -12px rgba(120,30,20,.6);
+}
+.jump-btn:active{transform:translateY(1px); background:var(--red-deep);}
+
+.danbi-block{margin-top:4px;}
+.danbi-frame{
+  max-width:470px; margin:0 auto; border-radius:10px; overflow:hidden;
+  border:1px solid var(--gold-soft); background:#2C3A63;
+  box-shadow:0 1px 0 rgba(176,141,87,.24), 0 18px 36px -24px rgba(50,36,16,.6);
+}
+.danbi-preview{display:block; width:100%; height:auto; aspect-ratio:4/5;}
+.danbi-cycle{margin:12px 0 0; text-align:center; font-size:15px; font-weight:700; letter-spacing:.01em; color:var(--red-deep);}
+.danbi-cycle b{font-weight:800;}
+.danbi-extra{margin:6px 0 0; text-align:center; font-size:13.5px; color:var(--ink-3); line-height:1.55; word-break:keep-all;}
+
+.save-block{margin-top:26px;}
+.save-actions{display:grid; grid-template-columns:1fr; gap:9px;}
+.save-actions .btn-primary, .save-actions .btn-ghost{width:100%;}
+.save-block .saved-note{margin-top:11px;}
+
+.relay-block{
+  margin-top:30px; padding:16px 16px 14px; background:var(--paper);
+  border:1px solid var(--gold-soft); border-radius:var(--radius);
+  box-shadow:0 1px 0 rgba(176,141,87,.2), 0 14px 26px -24px rgba(50,36,16,.45);
+}
+.relay-block .block-title{margin-bottom:8px;}
+.relay-lead{margin:0 0 12px; font-size:14.5px; color:var(--ink-2); line-height:1.6; word-break:keep-all;}
+.relay-label{display:block; font-size:13px; font-weight:700; color:var(--ink-3); margin-bottom:6px;}
+.relay-row{display:flex; gap:9px; align-items:stretch;}
+.relay-input{
+  flex:0 0 112px; width:112px; height:52px; text-align:center;
+  font-family:'JetBrains Mono','SF Mono',Menlo,Consolas,monospace;
+  font-size:22px; font-weight:600; letter-spacing:.08em;
+  background:#FFFDF8; border:1px solid var(--gold-soft); border-radius:var(--radius); outline:none;
+}
+.relay-input::placeholder{color:#A69C8A; font-weight:400; font-size:18px; letter-spacing:.04em;}
+.relay-input:focus{border-color:var(--red); box-shadow:0 0 0 3px rgba(168,46,36,.13);}
+.relay-btn{flex:1 1 auto; min-height:52px;}
+.relay-error{margin:10px 0 0;}
+.relay-result{margin-top:14px;}
+.match-frame{
+  max-width:420px; margin:0 auto; border-radius:8px; overflow:hidden;
+  border:1px solid var(--gold-soft); background:#1c2233;
+  box-shadow:0 12px 24px -20px rgba(50,36,16,.6);
+}
+.match-preview{display:block; width:100%; height:auto; aspect-ratio:4/5;}
+.relay-pair{margin:12px 0 0; text-align:center; font-size:13.5px; font-weight:700; color:var(--ink-3); letter-spacing:.02em;}
+.relay-line{margin:8px 0 0; text-align:center; font-family:var(--serif); font-weight:700; font-size:clamp(18px,5vw,22px); line-height:1.5; color:var(--ink); word-break:keep-all; -webkit-user-select:text; user-select:text;}
+.relay-actions{display:grid; grid-template-columns:1fr 1fr; gap:9px; margin-top:12px;}
+.relay-actions .btn-primary, .relay-actions .btn-ghost{font-size:15.5px; white-space:normal; line-height:1.25; padding:6px 8px;}
+.ask-btn{display:block; margin:8px auto 0; text-align:center;}
+.ask-text{
+  margin:8px 0 0; padding:10px 12px; font-size:14px; line-height:1.55; color:var(--ink);
+  background:#FFFDF8; border:1px dashed var(--gold-soft); border-radius:var(--radius);
+  -webkit-user-select:text; user-select:text; word-break:break-word;
+}
+
+/* tidied reading blocks below the card */
+.acc{margin-top:14px; border-top:1.5px solid var(--gold-soft);}
+.acc > summary{
+  list-style:none; cursor:pointer; position:relative; display:flex; flex-wrap:wrap; align-items:baseline; gap:0 8px;
+  min-height:52px; padding:10px 34px 10px 2px;
+  font-family:var(--serif); font-weight:700; font-size:19.5px; letter-spacing:-.01em; color:var(--ink);
+  word-break:keep-all;
+}
+.acc > summary::-webkit-details-marker{display:none;}
+.acc > summary::after{
+  content:"+"; position:absolute; right:2px; top:50%; transform:translateY(-50%);
+  font-family:var(--sans); font-weight:600; font-size:22px; color:var(--red); line-height:1;
+}
+.acc[open] > summary::after{content:"−";}
+.acc > summary .sum-title{white-space:nowrap;}
+.acc > summary .sum-note{font-family:var(--sans); font-size:13px; font-weight:700; color:var(--red-deep); letter-spacing:.01em;}
+.acc-body{padding:2px 0 14px;}
+.acc-body .balance-block, .acc-body .year-block, .acc-body .hour-block, .acc-body .traits{margin-top:0;}
+.acc-body .year-block{border-top:0; padding-top:2px;}
+.acc-body .hour-block{border-top:0; border-left:3px solid var(--red);}
+.acc-body .hp-kicker{display:none;}
+.acc-body .scenery-card{margin-top:4px;}
+
+@media (min-width:600px){
+  .save-actions{grid-template-columns:1fr 1fr 1fr;}
+}
+
+/* 물상론 카드 (mulsang.js) */
+.mulsang-card{margin:26px 0 8px; padding:20px 18px 14px; background:var(--paper); border:1px solid var(--gold-soft); border-radius:14px;}
+.mulsang-card[hidden]{display:none;}
+.ms-kicker{margin:0 0 4px; font-size:13px; font-weight:700; letter-spacing:.05em; color:var(--red-deep);}
+.ms-title{margin:0 0 6px; font-size:21px; line-height:1.4; color:var(--ink); word-break:keep-all;}
+.ms-sec{margin-top:16px; padding-top:12px; border-top:1px solid var(--gold-soft);}
+.ms-h{margin:0 0 8px; font-size:15px; color:var(--red-deep);}
+.ms-list{list-style:none; margin:0; padding:0;}
+.ms-list li{display:flex; gap:10px; margin:0 0 7px; line-height:1.6; font-size:15px; color:var(--ink);}
+.ms-k{flex:0 0 auto; min-width:4.6em; font-weight:700; color:var(--ink-3); font-size:13.5px; padding-top:1px;}
+.ms-v{word-break:keep-all;}
+.ms-hidden{margin:10px 0 0; padding:9px 12px; background:rgba(176,141,87,.12); border-radius:8px; font-size:14.5px; line-height:1.6; color:var(--ink);}
+.ms-chips{display:flex; flex-wrap:wrap; gap:8px;}
+.ms-chip{padding:5px 12px; border-radius:999px; border:1px solid var(--gold-soft); font-size:14.5px; color:var(--ink);}
+.ms-chip b{font-weight:800;}
+.ms-chip.is-zero{opacity:.55;}
+.ms-warm{border-color:#C4553A;} .ms-mid{border-color:#B08D57;} .ms-cool{border-color:#345B78;}
+.ms-note{margin:8px 0 0; font-size:13px; color:var(--ink-3);}
+.ms-swatches{display:flex; gap:6px; margin-top:8px;}
+.ms-sw{width:26px; height:10px; border-radius:5px; border:1px solid rgba(0,0,0,.12);}
+.ms-advice{margin:0 0 6px; font-size:15.5px; line-height:1.65; color:var(--ink); word-break:keep-all;}
+
+/* 3D Mulsang card — cinematic image hero */
+.mulsang-card{padding:18px 16px 16px;}
+.ms3-figure{max-width:470px; margin:2px auto 0; position:relative; line-height:0; border-radius:16px; overflow:hidden; background:#E9E3D6; border:1px solid var(--gold-soft); box-shadow:0 1px 0 rgba(255,255,255,.55) inset, 0 26px 44px -28px rgba(50,36,16,.7);}
+.ms3-img{display:block; width:100%; height:auto; aspect-ratio:1 / 1; object-fit:cover;}
+.ms3-meta{max-width:470px; margin:14px auto 0; text-align:center;}
+.ms3-stem{margin:0 0 2px; font-size:12.5px; font-weight:800; letter-spacing:.12em; color:var(--red-deep);}
+.ms3-title{margin:0 0 8px; font-family:var(--serif); font-size:22px; line-height:1.42; color:var(--ink); word-break:keep-all;}
+.ms3-hook{margin:0 0 2px; font-size:15.5px; font-weight:700; line-height:1.6; color:var(--ink); word-break:keep-all;}
+.ms3-chips{justify-content:center; margin-top:12px;}
+.ms3-note{margin:7px 0 0; font-size:12.5px; color:var(--ink-3);}
+.ms3-actions{max-width:470px; margin:16px auto 0; display:flex; flex-direction:column; gap:10px;}
+.ms3-save{min-height:56px;}
+.ms3-share{min-height:50px; font-size:15px;}
+.ms3-cta{max-width:470px; margin:16px auto 0; padding:16px 16px 15px; background:var(--paper); border:1px solid var(--gold-soft); border-left:4px solid var(--red); border-radius:var(--radius); box-shadow:0 1px 0 rgba(176,141,87,.2), 0 14px 26px -24px rgba(50,36,16,.5); text-align:center;}
+.ms3-cta-text{margin:0 0 12px; font-size:15.5px; font-weight:700; line-height:1.6; color:var(--ink); word-break:keep-all;}
+.ms3-cta-btn{display:flex; align-items:center; justify-content:center; width:100%; min-height:54px; padding:10px 16px; border-radius:var(--radius); background:var(--red); color:#FFFDF8; font-size:17px; font-weight:800; letter-spacing:.01em; line-height:1.35; text-decoration:none; text-align:center; word-break:keep-all; box-shadow:0 1px 0 rgba(255,255,255,.18) inset, 0 10px 18px -12px rgba(120,30,20,.7);}
+.ms3-cta-btn:active{transform:translateY(1px); background:var(--red-deep);}
+.ms3-details{max-width:470px; margin:18px auto 0; border-top:1px solid var(--gold-soft); padding-top:6px;}
+.ms3-sum{display:flex; align-items:center; gap:8px; min-height:46px; cursor:pointer; font-size:14px; font-weight:700; color:var(--ink-3); list-style:none; word-break:keep-all;}
+.ms3-sum::-webkit-details-marker{display:none;}
+.ms3-sum::before{content:"+"; font-weight:800; font-size:16px; color:var(--gold); line-height:1;}
+.ms3-details[open] .ms3-sum::before{content:"−";}
+.ms3-detail-body{padding:2px 0 4px;}
+.ms3-detail-body .ms3-sec:first-child{border-top:0; margin-top:0; padding-top:0;}
+</style>
+</head>
+<body>
+<div class="frame-line" aria-hidden="true"></div>
+<div class="sheet">
+
+  <!-- ===================== 1. HOME ===================== -->
+  <section id="stage-input" class="stage" aria-labelledby="hook">
+    <header class="masthead">
+      <span class="seal seal-top" id="seal-top" aria-label="時雨 seal" role="img"></span>
+    </header>
+
+    <h1 class="hook" id="hook">Your birthday has a <span class="hl">Season Spirit</span></h1>
+    <p class="sub">Find your Danbi among 120 seasonal spirits — save it as your profile pic.</p>
+    <p class="entry-badge">30-second reading · Free</p>
+    <button type="button" class="jump-btn" id="jump-btn">See My Danbi ↓</button>
+
+    <form class="input-card" id="birth-form" novalidate autocomplete="off">
+      <div class="field">
+        <label for="birth">Birth date</label>
+        <input id="birth" name="birth" type="text" inputmode="numeric" autocomplete="bday"
+               placeholder="e.g. 19920515" maxlength="10" enterkeyhint="done"
+               aria-describedby="birth-hint">
+        <p class="hint" id="birth-hint">Just eight digits (1900–2050)</p>
+      </div>
+
+      <div class="field">
+        <span class="label" id="basis-label">Calendar</span>
+        <div class="seg" role="group" aria-labelledby="basis-label">
+          <button type="button" class="seg-btn is-on" data-basis="solar" aria-pressed="true">Solar</button>
+          <button type="button" class="seg-btn" data-basis="lunar" aria-pressed="false">Lunar</button>
+        </div>
+        <label class="leap-wrap" id="leap-wrap" hidden for="leap">
+          <input type="checkbox" id="leap">
+          <span class="leap-box" aria-hidden="true"></span>
+          <span>Leap month</span>
+          <span class="leap-sub">Tick only if it applies</span>
+        </label>
+        <p class="hint" id="leap-hint" hidden></p>
+      </div>
+
+      <div class="field">
+        <span class="label" id="gender-label">Gender</span>
+        <div class="seg" role="group" aria-labelledby="gender-label">
+          <button type="button" class="seg-btn is-on" data-gender="male" aria-pressed="true">Male</button>
+          <button type="button" class="seg-btn" data-gender="female" aria-pressed="false">Female</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="time">Birth time</label>
+        <div class="time-row">
+          <input type="time" id="time" step="60" aria-describedby="time-hint">
+          <button type="button" id="unknown-btn" class="unknown-btn" aria-pressed="false">Unknown time</button>
+        </div>
+        <p class="hint" id="time-hint">Enter the clock time as it was — daylight saving, the old standard time and true solar time (longitude and equation of time) are corrected for you.</p>
+      </div>
+
+      <p class="privacy-note">No name or email is asked · Your date stays in this tab only</p>
+      <p class="form-error" id="form-error" role="alert" hidden></p>
+      <button type="submit" class="btn-primary" id="go-btn">See My Danbi</button>
+      <button type="button" class="btn-ghost btn-sample" id="sample-btn">Try a Sample Chart</button>
+    </form>
+
+    <button type="button" class="btn-ghost share-url-btn" id="share-page-top">Send this link to a friend</button>
+    <p class="small-note share-line" id="share-line-top" hidden></p>
+
+    <p class="foot-mark">時雨 · Siu Myeongri · siumyeongri.com/mulsang</p>
+  </section>
+
+  <!-- ===================== 2. RESULT ===================== -->
+  <section id="stage-result" class="stage" hidden aria-label="Your Season Spirit">
+    <div class="result-top">
+      <span class="seal seal-top" id="seal-result" role="img" aria-label="時雨 seal"></span>
+      <button type="button" class="link-btn" id="again-top">Try another birth date</button>
+    </div>
+
+    <!-- A. Season Spirit card preview -->
+    <section class="danbi-block" aria-labelledby="h-danbi">
+      <h2 class="block-title" id="h-danbi">Your Season Spirit</h2>
+      <div class="danbi-frame">
+        <canvas id="danbi-preview" class="danbi-preview" role="img" aria-label="Your Season Spirit card"></canvas>
+      </div>
+      <p class="danbi-cycle" id="danbi-cycle"></p>
+      <p class="danbi-extra" id="danbi-extra" hidden></p>
+    </section>
+
+    <!-- B. Three save tracks -->
+    <section class="save-block" aria-labelledby="h-save">
+      <h2 class="block-title" id="h-save">Save Your Danbi</h2>
+      <div class="save-actions">
+        <button type="button" class="btn-primary" id="save-pfp-btn">Save 1:1 Profile Pic</button>
+        <button type="button" class="btn-ghost" id="save-story-btn">Save 9:16 Story Card</button>
+        <button type="button" class="btn-ghost" id="save-feed-btn">Save 4:5 Feed Card</button>
+      </div>
+      <p class="small-note saved-note" id="saved-note">Saved to your device · your date stays in this tab only and clears when the tab is closed.</p>
+    </section>
+
+    <!-- C. Friend match relay — 7,260 pairs, no score, nothing stored -->
+    <section class="relay-block" aria-labelledby="h-relay">
+      <h2 class="block-title" id="h-relay">Your Season Chemistry</h2>
+      <p class="relay-lead">Enter a friend’s Danbi number (001–120) and see your season chemistry.</p>
+      <form class="relay-form" id="relay-form" novalidate autocomplete="off">
+        <label class="relay-label" for="friend-no">Friend’s number</label>
+        <div class="relay-row">
+          <input id="friend-no" class="relay-input" type="text" inputmode="numeric" maxlength="3" placeholder="001" autocomplete="off" enterkeyhint="done" aria-describedby="relay-error">
+          <button type="submit" class="btn-ghost relay-btn" id="relay-btn">Show Chemistry</button>
+        </div>
+      </form>
+      <p class="form-error relay-error" id="relay-error" role="alert" hidden></p>
+      <div class="relay-result" id="relay-result" hidden>
+        <div class="match-frame"><canvas id="match-preview" class="match-preview" role="img" aria-label="Season chemistry card"></canvas></div>
+        <p class="relay-pair" id="relay-pair"></p>
+        <p class="relay-line" id="relay-line"></p>
+        <div class="relay-actions">
+          <button type="button" class="btn-primary" id="save-match-btn">Save Match Card</button>
+          <button type="button" class="btn-ghost" id="copy-line-btn">Copy Line</button>
+        </div>
+      </div>
+      <button type="button" class="link-btn ask-btn" id="ask-friend-btn">Copy “Ask a friend” line</button>
+      <p class="ask-text" id="ask-text" hidden></p>
+    </section>
+
+    <!-- D. Your reading, tidied below the card -->
+    <section class="mulsang-card" id="mulsang-card" aria-label="Mulsang card" hidden>
+      <p class="ms-kicker">MULSANG · THE PICTURE OF YOUR CHART</p>
+      <div id="mulsang-body"></div>
+    </section>
+
+    <details class="acc" id="acc-balance" open>
+      <summary>8-Character Balance</summary>
+      <div class="acc-body">
+        <div class="balance-chips" id="balance-chips" role="img" aria-label=""></div>
+        <div class="balance-bar" id="balance-bar" aria-hidden="true">
+          <span class="bb-seg bb-warm" id="bb-warm"></span>
+          <span class="bb-seg bb-mid" id="bb-mid"></span>
+          <span class="bb-seg bb-cool" id="bb-cool"></span>
+        </div>
+        <p class="balance-line" id="balance-line"></p>
+        <p class="small-note balance-legend" id="balance-legend">Warm favors Fire, Wood and dry Earth; Cool favors Water, Metal and moist Earth; Neutral Earth is Wu and Ji.</p>
+        <p class="small-note" id="balance-hour-note" hidden></p>
+      </div>
+    </details>
+
+    <details class="acc" id="acc-year">
+      <summary><span class="sum-title">2027 Ding-Wei Year · 丁未</span> <span class="sum-note" id="year-sum"></span></summary>
+      <div class="acc-body">
+        <div class="year-head">
+          <div class="year-glyph" aria-hidden="true"><span>丁</span><span>未</span></div>
+          <div>
+            <p class="year-label" id="year-label">Year pillar · Ding-Wei (丁未)</p>
+            <h2 class="year-keyword" id="year-keyword"></h2>
+          </div>
+        </div>
+        <ol class="year-lines" id="year-lines"></ol>
+        <div class="month-cols">
+          <div class="month-col">
+            <h3 class="month-h fast" id="fast-h">Three months to push ahead</h3>
+            <ul class="month-list" id="fast-list" aria-labelledby="fast-h"></ul>
+          </div>
+          <div class="month-col">
+            <h3 class="month-h rest" id="rest-h">Three months to slow down</h3>
+            <ul class="month-list" id="rest-list" aria-labelledby="rest-h"></ul>
+          </div>
+        </div>
+        <p class="small-note">Months follow the solar terms (Start of Spring, Awakening of Insects, and so on), so they begin a few days either side of the calendar month. The monthly flow is a reference for self-reflection.</p>
+      </div>
+    </details>
+
+    <details class="acc" id="acc-traits">
+      <summary>Three Lines of Temperament</summary>
+      <div class="acc-body">
+        <dl class="traits">
+          <div class="trait">
+            <dt>Innate Nature <span class="trait-sub" id="trait-day-sub"></span></dt>
+            <dd id="trait-day"></dd>
+          </div>
+          <div class="trait">
+            <dt>Season of Birth <span class="trait-sub" id="trait-season-sub"></span></dt>
+            <dd id="trait-season"></dd>
+          </div>
+          <div class="trait">
+            <dt>Element Balance <span class="trait-sub" id="trait-balance-sub"></span></dt>
+            <dd id="trait-balance"></dd>
+          </div>
+        </dl>
+        <p class="el-title" id="el-title">Visible Element Balance</p>
+        <div class="element-bar" id="element-bar" role="img" aria-label=""></div>
+      </div>
+    </details>
+
+    <details class="acc" id="acc-hidden" hidden>
+      <summary>Hidden Imagery</summary>
+      <div class="acc-body">
+        <p class="hp-kicker" id="hp-kicker">Hidden Imagery</p>
+        <h3 class="hp-name" id="hp-name"></h3>
+        <p class="hp-desc" id="hp-desc"></p>
+        <p class="hp-helpers-label" id="hp-helpers-label">Supporting energies</p>
+        <div class="hp-helpers" id="hp-helpers" role="img" aria-label=""></div>
+        <p class="small-note hp-hour-note" id="hp-hour-note" hidden></p>
+      </div>
+    </details>
+
+    <details class="acc" id="acc-hour" hidden>
+      <summary>A Turning Point in the Hour Pillar</summary>
+      <div class="acc-body">
+        <p class="hour-main" id="hour-main"></p>
+        <ul class="hour-details" id="hour-details"></ul>
+      </div>
+    </details>
+
+    <details class="acc" id="acc-landscape">
+      <summary>The Landscape Behind Your Season Spirit</summary>
+      <div class="acc-body">
+        <article class="scenery-card" id="scenery-card">
+          <div class="scenery-art" id="scenery-art" aria-hidden="true"></div>
+          <div class="scenery-info">
+            <p class="scenery-kicker">The season of your birth chart</p>
+            <h3 class="scenery-name" id="scenery-name"></h3>
+            <p class="scenery-meta" id="scenery-meta"></p>
+            <p class="scenery-image" id="scenery-image"></p>
+            <p class="birth-line" id="birth-line"></p>
+            <p class="small-note hour-unknown-note" id="hour-unknown-note" hidden></p>
+          </div>
+        </article>
+      </div>
+    </details>
+
+    <section class="deficit" aria-label="Next chapter">
+      <p>The landscape you have just seen is the first page, drawn from <strong>two of your four pillars — the Day Master and the season</strong>. The other two pillars decide how your 2027 truly unfolds.</p>
+    </section>
+
+    <section class="trust" aria-label="Method">
+      <p class="trust-line">Solar terms to the minute and Korea’s daylight-saving history are calculated astronomically · Siu Myeongri, traditional Four Pillars research</p>
+    </section>
+
+    <section class="cta-block" aria-labelledby="h-cta">
+      <h2 class="block-title" id="h-cta">Go Deeper</h2>
+      <a class="btn-primary cta-primary" id="cta-report" href="https://siumyeongri.com/">Explore Full 19-Page Report →</a>
+      <a class="btn-ghost cta-secondary" id="cta-guide" href="https://siumyeongri.com/">Free Saju Calculator &amp; Guide</a>
+      <p class="small-note cta-note">No name or email required. Entered dates stay inside this tab only.</p>
+    </section>
+
+    <button type="button" class="btn-ghost share-url-btn" id="share-page">Send this link to a friend</button>
+    <p class="small-note share-line" id="share-line" hidden></p>
+  </section>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+</div>
+
+<!-- result overlay (app webviews: big picture + Save Image + Share) -->
+<div class="img-overlay" id="img-overlay" hidden role="dialog" aria-modal="true" aria-label="Save image">
+  <div class="overlay-bar">
+    <span class="overlay-title" id="overlay-title">Save your card</span>
+    <button type="button" class="overlay-close" id="overlay-close">Close</button>
+  </div>
+  <div class="overlay-scroll"><img id="overlay-img" alt="Your Season Spirit card"></div>
+  <div class="overlay-actions">
+    <a class="overlay-save" id="overlay-save" href="#" download="danbi.png">Save Image</a>
+    <button type="button" class="overlay-share" id="overlay-share" hidden>Share</button>
+  </div>
+  <p class="overlay-hint" id="overlay-hint">Tap “Save Image”, or press and hold the picture to choose “Add to Photos” / “Save Image” · a screenshot works too</p>
+  <a class="overlay-external" id="overlay-external" href="#" hidden>Open in browser</a>
+</div>
+
+<script src="vsop-earth.js"></script>
+<script src="lunar-kr.js"></script>
+<script src="saju-engine.js"></script>
+<script src="season-data.js"></script>
+<script src="hidden-point.js"></script>
+<script src="danbi-data.js"></script>
+<script src="danbi-assets.js"></script>
+<script src="danbi-card.js"></script>
+<script src="mulsang-rules.js"></script>
+<script src="mulsang.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  var D = window.SEASON_DATA;
+  var $ = function (id) { return document.getElementById(id); };
+
+  /* standalone address — the only URL the share buttons use */
+  var SHARE_URL = 'https://siumyeongri.com/mulsang/';
+
+  /* edition numbering order — edition = stemIdx × 12 + branchIdx + 1 (see the Danbi spec) */
+  var STEM_ORDER = ['甲', '乙', '丙', '丁', '戊', '己', '庚', '辛', '壬', '癸'];
+  var BRANCH_ORDER = ['寅', '卯', '辰', '巳', '午', '未', '申', '酉', '戌', '亥', '子', '丑'];
+
+  /* Han characters are calculation keys only; the screen speaks English */
+  var STEM_KEY = { '甲': 'jia', '乙': 'yi', '丙': 'bing', '丁': 'ding', '戊': 'wu', '己': 'ji', '庚': 'geng', '辛': 'xin', '壬': 'ren', '癸': 'gui' };
+  var BRANCH_KEY = { '子': 'zi', '丑': 'chou', '寅': 'yin', '卯': 'mao', '辰': 'chen', '巳': 'si', '午': 'wu', '未': 'wei', '申': 'shen', '酉': 'you', '戌': 'xu', '亥': 'hai' };
+
+  /* ------------------------------------------------------------ storage keys (one per value, this tab only) */
+  var K = {
+    solar: 'siuseason.en.solar',
+    time: 'siuseason.en.time',
+    unknown: 'siuseason.en.unknown',
+    basis: 'siuseason.en.basis',
+    lunar: 'siuseason.en.lunar',
+    leap: 'siuseason.en.leap',
+    gender: 'siuseason.en.gender'
+  };
+  function ssGet(k) { try { return window.sessionStorage.getItem(k); } catch (e) { return null; } }
+  function ssSet(k, v) { try { window.sessionStorage.setItem(k, v); } catch (e) {} }
+  function ssRemove(k) { try { window.sessionStorage.removeItem(k); } catch (e) {} }
+
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+
+  /* ------------------------------------------------------------ seal (時雨) */
+  function sealSVG(size) {
+    return '<svg width="' + size + '" height="' + size + '" viewBox="0 0 64 64">' +
+      '<rect x="2" y="2" width="60" height="60" rx="7" fill="#A82E24"/>' +
+      '<rect x="6.6" y="6.6" width="50.8" height="50.8" rx="4" fill="none" stroke="#F8F5EE" stroke-opacity=".8" stroke-width="1.5"/>' +
+      '<text x="32" y="29" text-anchor="middle" font-family="Hahmlet, Noto Serif CJK KR, Batang, serif" font-weight="700" font-size="24" fill="#F8F5EE">時</text>' +
+      '<text x="32" y="54" text-anchor="middle" font-family="Hahmlet, Noto Serif CJK KR, Batang, serif" font-weight="700" font-size="24" fill="#F8F5EE">雨</text>' +
+      '</svg>';
+  }
+  function placeSeals() {
+    var top = $('seal-top'), res = $('seal-result'), card = $('seal-card');
+    if (top) top.innerHTML = sealSVG(56);
+    if (res) res.innerHTML = sealSVG(44);
+    if (card) card.innerHTML = sealSVG(38);
+  }
+
+  /* ------------------------------------------------------------ landscape drawing (inline SVG) */
+  var PAL = {
+    '子': { sky: ['#172230', '#3b5269'], far: '#2c3f53', near: '#1d2c3d', ground: '#d5dee6', orb: '#f2ebd6', ox: 455, oy: 78, or: 22, weather: 'snow', night: true },
+    '丑': { sky: ['#cfd9e4', '#eef0ea'], far: '#a8b6c4', near: '#7c8b98', ground: '#f4f4ef', orb: '#f7e2b8', ox: 452, oy: 92, or: 28, weather: 'snow' },
+    '寅': { sky: ['#f2d2ba', '#f7eedd'], far: '#c7b59b', near: '#978870', ground: '#b7c39d', orb: '#e9a05a', ox: 450, oy: 96, or: 28, weather: 'petal' },
+    '卯': { sky: ['#f2d9e2', '#f9f3e4'], far: '#bccba8', near: '#8ea77f', ground: '#9ab382', orb: '#e8b063', ox: 450, oy: 92, or: 28, weather: 'petal' },
+    '辰': { sky: ['#c6d5d2', '#e8eee3'], far: '#99aea2', near: '#72877d', ground: '#8a9d72', orb: '#e8e6d4', ox: 400, oy: 86, or: 22, weather: 'rain' },
+    '巳': { sky: ['#bee0d6', '#f5f1d6'], far: '#84a987', near: '#5f8668', ground: '#7c9f67', orb: '#ee9a45', ox: 452, oy: 84, or: 28, weather: 'none' },
+    '午': { sky: ['#f4d9a8', '#f9efd2'], far: '#7f9c69', near: '#5c7a4e', ground: '#71915b', orb: '#e0642e', ox: 450, oy: 82, or: 34, weather: 'rays' },
+    '未': { sky: ['#e9d7ae', '#f4efd4'], far: '#8a9a5f', near: '#667a48', ground: '#7a8d55', orb: '#e07a38', ox: 450, oy: 98, or: 28, weather: 'haze' },
+    '申': { sky: ['#c9d7d3', '#f1efe0'], far: '#93a18b', near: '#6c7c66', ground: '#98a176', orb: '#e8b66b', ox: 452, oy: 96, or: 26, weather: 'leaf' },
+    '酉': { sky: ['#eed2a4', '#f6ecce'], far: '#b3895a', near: '#8a6642', ground: '#b08655', orb: '#e78a3a', ox: 400, oy: 140, or: 38, weather: 'leaf' },
+    '戌': { sky: ['#e3c3a4', '#f1e7d3'], far: '#a07a55', near: '#7a5c42', ground: '#a17c57', orb: '#e3944a', ox: 400, oy: 138, or: 34, weather: 'leaf' },
+    '亥': { sky: ['#b8c6d2', '#e4e8e8'], far: '#8597a5', near: '#5d6e7b', ground: '#e6e8e4', orb: '#f0ead8', ox: 452, oy: 88, or: 26, weather: 'snow' }
+  };
+
+  var svgSeq = 0;
+  function rng(seed) {
+    var s = seed >>> 0;
+    return function () { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; };
+  }
+  function f1(n) { return Math.round(n * 10) / 10; }
+
+  function weatherLayer(kind, br) {
+    var r = rng(97 + br.charCodeAt(0) * 31), out = '', i, x, y, d;
+    if (kind === 'snow') {
+      for (i = 0; i < 26; i++) {
+        x = f1(r() * 600); y = f1(r() * 250);
+        out += '<circle cx="' + x + '" cy="' + y + '" r="' + f1(1.1 + r() * 2.2) + '" fill="#ffffff" opacity="' + f1(0.45 + r() * 0.45) + '"/>';
+      }
+    } else if (kind === 'petal') {
+      for (i = 0; i < 16; i++) {
+        x = f1(r() * 600); y = f1(60 + r() * 200); d = Math.round(r() * 80 - 40);
+        out += '<ellipse cx="' + x + '" cy="' + y + '" rx="3.6" ry="2.2" fill="#f4a9bd" opacity=".8" transform="rotate(' + d + ' ' + x + ' ' + y + ')"/>';
+      }
+    } else if (kind === 'rain') {
+      for (i = 0; i < 24; i++) {
+        x = f1(r() * 600); y = f1(20 + r() * 230);
+        out += '<line x1="' + x + '" y1="' + y + '" x2="' + f1(x - 6) + '" y2="' + f1(y + 16) + '" stroke="#6f95ad" stroke-width="1.4" opacity=".5" stroke-linecap="round"/>';
+      }
+    } else if (kind === 'leaf') {
+      for (i = 0; i < 14; i++) {
+        x = f1(r() * 600); y = f1(90 + r() * 190); d = Math.round(r() * 360);
+        out += '<path d="M0 0 C 4 -4, 10 -4, 13 0 C 10 4, 4 4, 0 0Z" fill="' + (i % 3 === 0 ? '#b5532e' : '#d08a3c') + '" opacity=".8" transform="translate(' + x + ' ' + y + ') rotate(' + d + ')"/>';
+      }
+    } else if (kind === 'haze') {
+      out += '<rect x="0" y="112" width="600" height="16" fill="#ffffff" opacity=".16"/>' +
+             '<rect x="0" y="160" width="600" height="12" fill="#ffffff" opacity=".13"/>' +
+             '<rect x="0" y="212" width="600" height="14" fill="#ffffff" opacity=".12"/>';
+    }
+    return out;
+  }
+
+  function stemSymbol(stem, br, pal) {
+    var snow = pal.weather === 'snow', petal = pal.weather === 'petal';
+    switch (stem) {
+      case '甲':
+        return '<g transform="translate(300,282)">' +
+          '<path d="M-10 0 L-5 -84 L5 -84 L10 0Z" fill="#5b4632"/>' +
+          '<path d="M-4 -56 L-36 -84 M4 -62 L36 -92" stroke="#5b4632" stroke-width="5" stroke-linecap="round" fill="none"/>' +
+          '<ellipse cx="0" cy="-126" rx="60" ry="40" fill="#4d7a55"/>' +
+          '<ellipse cx="-36" cy="-98" rx="38" ry="28" fill="#5b8a62"/>' +
+          '<ellipse cx="38" cy="-102" rx="40" ry="28" fill="#3f6a49"/>' +
+          (snow ? '<ellipse cx="-26" cy="-146" rx="30" ry="9" fill="#fff" opacity=".85"/><ellipse cx="26" cy="-140" rx="26" ry="8" fill="#fff" opacity=".8"/>' : '') +
+          (petal ? '<circle cx="-30" cy="-116" r="5" fill="#f3b0c2"/><circle cx="22" cy="-132" r="5" fill="#f3b0c2"/><circle cx="44" cy="-98" r="4.5" fill="#f3b0c2"/><circle cx="-48" cy="-92" r="4.5" fill="#f3b0c2"/>' : '') +
+          '</g>';
+      case '乙':
+        return '<g transform="translate(300,282)">' +
+          '<path d="M-46 0 C -24 -52, 28 -66, 12 -124 C 4 -158, 34 -176, 62 -156" stroke="#4f7d57" stroke-width="6" fill="none" stroke-linecap="round"/>' +
+          '<ellipse cx="-22" cy="-34" rx="16" ry="8" transform="rotate(-35 -22 -34)" fill="#5b8a62"/>' +
+          '<ellipse cx="20" cy="-58" rx="16" ry="8" transform="rotate(25 20 -58)" fill="#4d7a55"/>' +
+          '<ellipse cx="-4" cy="-96" rx="15" ry="7.5" transform="rotate(-30 -4 -96)" fill="#5b8a62"/>' +
+          '<ellipse cx="38" cy="-126" rx="15" ry="7.5" transform="rotate(20 38 -126)" fill="#4d7a55"/>' +
+          (petal ? '<circle cx="-30" cy="-58" r="6" fill="#f3b0c2"/><circle cx="24" cy="-92" r="6" fill="#f3b0c2"/><circle cx="60" cy="-152" r="6" fill="#f7c9d6"/>'
+                 : '<circle cx="-28" cy="-58" r="5" fill="#d9c07a"/><circle cx="24" cy="-92" r="5" fill="#d9c07a"/>') +
+          '</g>';
+      case '丁':
+        return '<g transform="translate(300,282)">' +
+          '<ellipse cx="0" cy="1" rx="30" ry="7" fill="#3a2a18" opacity=".16"/>' +
+          '<rect x="-17" y="-74" width="34" height="74" rx="5" fill="#f0e7d3"/>' +
+          '<rect x="-17" y="-74" width="34" height="14" rx="5" fill="#e2d5b8"/>' +
+          '<line x1="0" y1="-74" x2="0" y2="-86" stroke="#4a3a2a" stroke-width="3"/>' +
+          '<circle cx="0" cy="-96" r="38" fill="#f2b04a" opacity=".22"/>' +
+          '<path d="M0 -116 C 13 -99, 11 -86, 0 -82 C -11 -86, -13 -99, 0 -116Z" fill="#dd6f2c"/>' +
+          '<path d="M0 -105 C 6 -96, 6 -88, 0 -84 C -6 -88, -6 -96, 0 -105Z" fill="#f8d479"/>' +
+          '<ellipse cx="0" cy="1" rx="26" ry="6" fill="#cbb994"/>' +
+          '</g>';
+      case '戊':
+        return '<g transform="translate(300,282)">' +
+          '<path d="M-140 0 L-72 -78 L-20 -40 L28 -96 L140 0Z" fill="#7a5f3e" opacity=".5"/>' +
+          '<path d="M-118 0 L-8 -152 L24 -108 L52 -134 L126 0Z" fill="#8b6a3f"/>' +
+          '<path d="M-8 -152 L24 -108 L12 -100 L-2 -112 L-18 -100Z" fill="#fff" opacity=".82"/>' +
+          '</g>';
+      case '己':
+        return '<g transform="translate(300,282)">' +
+          '<path d="M-150 8 C -70 -12, 70 -12, 150 8" stroke="#6d5a3a" stroke-width="3" fill="none" opacity=".55"/>' +
+          '<path d="M-130 -8 C -60 -26, 60 -26, 130 -8" stroke="#6d5a3a" stroke-width="3" fill="none" opacity=".45"/>' +
+          '<path d="M-108 -24 C -50 -40, 50 -40, 108 -24" stroke="#6d5a3a" stroke-width="3" fill="none" opacity=".35"/>' +
+          '<g transform="translate(-64,-8)"><path d="M0 0 L0 -18" stroke="#4f7d57" stroke-width="3"/><ellipse cx="-8" cy="-22" rx="8" ry="4" transform="rotate(-30 -8 -22)" fill="#5b8a62"/><ellipse cx="8" cy="-24" rx="8" ry="4" transform="rotate(30 8 -24)" fill="#4d7a55"/></g>' +
+          '<g transform="translate(0,-16)"><path d="M0 0 L0 -20" stroke="#4f7d57" stroke-width="3"/><ellipse cx="-8" cy="-24" rx="8" ry="4" transform="rotate(-30 -8 -24)" fill="#5b8a62"/><ellipse cx="8" cy="-26" rx="8" ry="4" transform="rotate(30 8 -26)" fill="#4d7a55"/></g>' +
+          '<g transform="translate(66,-8)"><path d="M0 0 L0 -18" stroke="#4f7d57" stroke-width="3"/><ellipse cx="-8" cy="-22" rx="8" ry="4" transform="rotate(-30 -8 -22)" fill="#5b8a62"/><ellipse cx="8" cy="-24" rx="8" ry="4" transform="rotate(30 8 -24)" fill="#4d7a55"/></g>' +
+          '</g>';
+      case '庚':
+        return '<g transform="translate(300,282)">' +
+          '<path d="M0 -164 L13 -134 L13 -34 L-13 -34 L-13 -134Z" fill="#aab3bd"/>' +
+          '<path d="M0 -164 L0 -34 L-13 -34 L-13 -134Z" fill="#8892a0"/>' +
+          '<rect x="-38" y="-34" width="76" height="9" rx="3" fill="#6a5a3a"/>' +
+          '<rect x="-6" y="-25" width="12" height="40" rx="3" fill="#4e3b28"/>' +
+          '<circle cx="0" cy="-4" r="7" fill="#6a5a3a"/>' +
+          '<path d="M4 -150 L4 -48" stroke="#fff" stroke-width="2" opacity=".5" stroke-linecap="round"/>' +
+          '</g>';
+      case '辛':
+        return '<g transform="translate(300,270)">' +
+          '<circle cx="0" cy="-56" r="58" fill="#cfe3ee" opacity=".28"/>' +
+          '<polygon points="0,-118 42,-62 26,-4 -26,-4 -42,-62" fill="#a9c0d2"/>' +
+          '<polygon points="0,-118 42,-62 0,-58" fill="#c9dcea"/>' +
+          '<polygon points="-42,-62 0,-58 0,-118" fill="#8fa9bd"/>' +
+          '<polygon points="-42,-62 -26,-4 0,-58" fill="#b7cbdb"/>' +
+          '<polygon points="42,-62 26,-4 0,-58" fill="#9bb4c7"/>' +
+          '<path d="M-20 -92 L-14 -86" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".8"/>' +
+          '</g>';
+      case '壬':
+        return '<g>' +
+          '<path d="M0 288 C 70 274, 140 300, 210 288 C 280 276, 350 300, 420 288 C 480 278, 540 296, 600 286 L600 340 L0 340Z" fill="#3f6d8e" opacity=".9"/>' +
+          '<path d="M0 308 C 70 298, 140 316, 210 306 C 280 296, 350 318, 420 308 C 480 300, 540 314, 600 306 L600 340 L0 340Z" fill="#2f5878"/>' +
+          '<path d="M0 326 C 70 318, 140 332, 210 324 C 280 316, 350 334, 420 326 C 480 320, 540 330, 600 324 L600 340 L0 340Z" fill="#24455f"/>' +
+          '<path d="M60 298 C 80 294, 100 298, 120 294" stroke="#fff" stroke-width="2" opacity=".45" fill="none" stroke-linecap="round"/>' +
+          '<path d="M300 296 C 320 292, 340 296, 360 292" stroke="#fff" stroke-width="2" opacity=".4" fill="none" stroke-linecap="round"/>' +
+          '<path d="M452 300 C 472 296, 492 300, 512 296" stroke="#fff" stroke-width="2" opacity=".45" fill="none" stroke-linecap="round"/>' +
+          '</g>';
+      case '癸':
+        return '<g transform="translate(300,116)">' +
+          '<ellipse cx="0" cy="0" rx="70" ry="28" fill="#d5dde2" opacity=".95"/>' +
+          '<ellipse cx="-42" cy="-10" rx="38" ry="24" fill="#e4e9eb" opacity=".95"/>' +
+          '<ellipse cx="40" cy="-8" rx="44" ry="26" fill="#c9d5db" opacity=".95"/>' +
+          '<g stroke="#6f8ea3" stroke-width="2" stroke-linecap="round" opacity=".6">' +
+            '<line x1="-48" y1="30" x2="-53" y2="52"/><line x1="-30" y1="32" x2="-35" y2="60"/>' +
+            '<line x1="-12" y1="30" x2="-17" y2="54"/><line x1="6" y1="34" x2="1" y2="64"/>' +
+            '<line x1="24" y1="30" x2="19" y2="54"/><line x1="42" y1="32" x2="37" y2="58"/>' +
+            '<line x1="58" y1="30" x2="53" y2="50"/>' +
+          '</g>' +
+          '</g>';
+      default:
+        return '';
+    }
+  }
+
+  function buildSceneSVG(stem, br) {
+    var p = PAL[br];
+    var id = 'g' + (++svgSeq);
+    var o = '';
+    o += '<svg viewBox="0 0 600 340" role="img" aria-label="' + D.stems[STEM_KEY[stem]].name + ' and ' + D.branches[BRANCH_KEY[br]].name + ' landscape">';
+    o += '<defs><linearGradient id="' + id + '" x1="0" y1="0" x2="0" y2="1">' +
+         '<stop offset="0" stop-color="' + p.sky[0] + '"/><stop offset="1" stop-color="' + p.sky[1] + '"/></linearGradient></defs>';
+    o += '<rect width="600" height="340" fill="url(#' + id + ')"/>';
+
+    // stars (winter night)
+    if (p.night) {
+      var r = rng(2027);
+      for (var i = 0; i < 22; i++) {
+        o += '<circle cx="' + f1(r() * 600) + '" cy="' + f1(r() * 150) + '" r="' + f1(0.7 + r() * 0.9) + '" fill="#fff" opacity="' + f1(0.3 + r() * 0.45) + '"/>';
+      }
+    }
+
+    // sun / moon
+    o += '<circle cx="' + p.ox + '" cy="' + p.oy + '" r="' + (p.or + 18) + '" fill="' + p.orb + '" opacity=".15"/>';
+    o += '<circle cx="' + p.ox + '" cy="' + p.oy + '" r="' + p.or + '" fill="' + p.orb + '" opacity=".96"/>';
+
+    if (stem === '丙' || p.weather === 'rays') {
+      var rays = '';
+      for (var k = 0; k < 12; k++) {
+        var a = k * Math.PI / 6 + 0.26;
+        var r1 = p.or + 12, r2 = p.or + (stem === '丙' ? 40 : 26);
+        rays += '<line x1="' + f1(p.ox + Math.cos(a) * r1) + '" y1="' + f1(p.oy + Math.sin(a) * r1) + '" x2="' + f1(p.ox + Math.cos(a) * r2) + '" y2="' + f1(p.oy + Math.sin(a) * r2) + '" stroke="' + p.orb + '" stroke-width="3" stroke-linecap="round" opacity=".55"/>';
+      }
+      o += rays;
+    }
+
+    // hills
+    o += '<path d="M0 208 C 70 176, 130 196, 196 182 C 262 168, 318 200, 384 186 C 446 172, 512 194, 600 176 L600 340 L0 340 Z" fill="' + p.far + '" opacity=".62"/>';
+    o += '<path d="M0 238 C 80 214, 150 232, 228 222 C 306 212, 366 240, 448 228 C 516 218, 560 232, 600 222 L600 340 L0 340 Z" fill="' + p.near + '" opacity=".92"/>';
+    o += '<path d="M0 276 C 120 262, 240 284, 360 274 C 460 266, 540 280, 600 272 L600 340 L0 340 Z" fill="' + p.ground + '"/>';
+
+    // day-master symbol (壬 is the sea itself, drawn at the bottom; others sit on the ground)
+    o += stemSymbol(stem, br, p);
+
+    // weather in front
+    o += weatherLayer(p.weather, br);
+
+    // soft haze over the horizon for cohesion
+    o += '<rect x="0" y="250" width="600" height="90" fill="' + p.sky[1] + '" opacity=".08"/>';
+
+    o += '</svg>';
+    return o;
+  }
+
+  /* Show the 3D illustration as the landscape, and fall back to the inline SVG if no candidate image opens.
+     When imgList is given, candidates are tried in order (special imagery 3D → base day-master 3D → SVG). */
+  function renderArt(container, dm, mb, imgList) {
+    container.innerHTML = '';
+    var list = (imgList && imgList.length) ? imgList.slice() : [STEM_IMG[dm]];
+    var i = 0;
+    function tryNext() {
+      if (i >= list.length) { container.innerHTML = buildSceneSVG(dm, mb); return; }
+      var img = document.createElement('img');
+      img.className = 'art-photo';
+      img.alt = '';
+      img.decoding = 'async';
+      img.onerror = function () { tryNext(); };
+      img.src = list[i++];
+      container.innerHTML = '';
+      container.appendChild(img);
+    }
+    tryNext();
+  }
+
+  /* color temperature of the eight-character balance — a soft light over the landscape frame (warm, cool, even) */
+  function applyTemp(el, tendency) {
+    if (!el) return;
+    el.classList.remove('temp-warm', 'temp-cool', 'temp-even');
+    el.classList.add(tendency === 'warm' ? 'temp-warm' : (tendency === 'cool' ? 'temp-cool' : 'temp-even'));
+  }
+
+  /* ------------------------------------------------------------ input state */
+  var uiState = { basis: 'solar', unknown: false, gender: 'male' };
+
+  function setError(msg) {
+    var e = $('form-error');
+    if (!msg) { e.hidden = true; e.textContent = ''; return; }
+    e.textContent = msg; e.hidden = false;
+  }
+  function toast(msg) {
+    var t = $('toast');
+    t.textContent = msg; t.classList.add('show');
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function () { t.classList.remove('show'); }, 3000);
+  }
+
+  function parseDateDigits(raw) {
+    var dg = (raw || '').replace(/\D/g, '');
+    if (dg.length !== 8) return null;
+    var y = +dg.slice(0, 4), m = +dg.slice(4, 6), d = +dg.slice(6, 8);
+    if (y < 1900 || y > 2050 || m < 1 || m > 12 || d < 1 || d > 31) return null;
+    var dt = new Date(Date.UTC(y, m - 1, d));
+    if (dt.getUTCFullYear() !== y || dt.getUTCMonth() !== m - 1 || dt.getUTCDate() !== d) return null;
+    return { y: y, m: m, d: d };
+  }
+  function parseTimeStr(str) {
+    if (!/^\d{2}:\d{2}$/.test(str || '')) return null;
+    var h = +str.slice(0, 2), mi = +str.slice(3, 5);
+    if (h < 0 || h > 23 || mi < 0 || mi > 59) return null;
+    return { h: h, mi: mi };
+  }
+
+  function setBasis(b) {
+    uiState.basis = b;
+    var btns = document.querySelectorAll('.seg-btn[data-basis]');
+    for (var i = 0; i < btns.length; i++) {
+      var on = btns[i].getAttribute('data-basis') === b;
+      btns[i].classList.toggle('is-on', on);
+      btns[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+    $('leap-wrap').hidden = (b !== 'lunar');
+    if (b !== 'lunar') { $('leap').checked = false; $('leap-hint').hidden = true; }
+    else refreshLeapHint();
+  }
+  function setGender(g) {
+    uiState.gender = (g === 'female') ? 'female' : 'male';
+    var btns = document.querySelectorAll('.seg-btn[data-gender]');
+    for (var i = 0; i < btns.length; i++) {
+      var on = btns[i].getAttribute('data-gender') === uiState.gender;
+      btns[i].classList.toggle('is-on', on);
+      btns[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+  }
+  function refreshLeapHint() {
+    var hint = $('leap-hint');
+    if (uiState.basis !== 'lunar') { hint.hidden = true; return; }
+    var dd = parseDateDigits($('birth').value);
+    if (!dd) { hint.hidden = true; return; }
+    var lm = KoreanLunar.leapMonth(dd.y);
+    if (lm > 0) {
+      hint.textContent = 'In lunar year ' + dd.y + ', the leap month is month ' + lm + '.';
+    } else {
+      hint.textContent = 'Lunar year ' + dd.y + ' has no leap month.';
+      $('leap').checked = false;
+    }
+    hint.hidden = false;
+  }
+  function setUnknown(flag) {
+    uiState.unknown = !!flag;
+    var btn = $('unknown-btn');
+    btn.classList.toggle('is-on', uiState.unknown);
+    btn.setAttribute('aria-pressed', uiState.unknown ? 'true' : 'false');
+    $('time').disabled = uiState.unknown;
+    if (uiState.unknown) { $('time').blur(); }
+  }
+
+  /* 서머타임이 시작된 날 시계가 건너뛴 구간(1948년 등 00:00→01:00, 1988년 02:00→03:00)을 찾는다. 표에 없으면 null. */
+  function dstGapTimes(y, m, d) {
+    var T = (window.Saju && Saju.KR_TZ_TABLE) || [];
+    function hm(min) { var q = new Date(min * 60000); return pad2(q.getUTCHours()) + ':' + pad2(q.getUTCMinutes()); }
+    for (var i = 1; i < T.length; i++) {
+      var prev = T[i - 1][1], next = T[i][1];
+      if (next <= prev) continue;
+      var tr = Date.parse(T[i][0] + ':00Z') / 60000;
+      var from = tr + prev, to = tr + next;
+      var fd = new Date(from * 60000);
+      if (fd.getUTCFullYear() === y && fd.getUTCMonth() + 1 === m && fd.getUTCDate() === d) {
+        return { from: hm(from), to: hm(to), before: hm(from - 1), after: hm(to) };
+      }
+    }
+    return null;
+  }
+
+  /* ------------------------------------------------------------ compute and draw */
+  function computeChart(st) {
+    var p = st.solar.split('-').map(Number);
+    var tt = (!st.unknown && st.time) ? parseTimeStr(st.time) : null;
+    return Saju.compute({
+      year: p[0], month: p[1], day: p[2],
+      hour: tt ? tt.h : 0, minute: tt ? tt.mi : 0,
+      hourUnknown: st.unknown || !tt,
+      tz: 9,
+      gender: st.gender === 'female' ? 'female' : 'male'
+    });
+  }
+
+  var EL_EN = { wood: 'Wood', fire: 'Fire', earth: 'Earth', metal: 'Metal', water: 'Water' };
+  var STEM_EMOJI = { '甲': '🌿', '乙': '🌿', '丙': '✨', '丁': '🕯️', '戊': '⛰️', '己': '⛰️', '庚': '🌙', '辛': '🌙', '壬': '🌊', '癸': '🌊' };
+  var STEM_IMG = { '甲': 'assets/stem_gap.jpg', '乙': 'assets/stem_eul.jpg', '丙': 'assets/stem_byeong.jpg', '丁': 'assets/stem_jeong.jpg', '戊': 'assets/stem_mu.jpg',
+    '己': 'assets/stem_gi.jpg', '庚': 'assets/stem_gyeong.jpg', '辛': 'assets/stem_sin.jpg', '壬': 'assets/stem_im.jpg', '癸': 'assets/stem_gye.jpg' };
+  var EL_COLOR = { wood: '#4d7a55', fire: '#b3442c', earth: '#8b6a3f', metal: '#7b8794', water: '#345b78' };
+  var GEN = { wood: 'fire', fire: 'earth', earth: 'metal', metal: 'water', water: 'wood' };
+  var CTL = { wood: 'earth', fire: 'metal', earth: 'water', metal: 'wood', water: 'fire' };
+  var MONTHS_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  var MONTHS_FULL = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+
+  /* Five-element balance, in ordinary words with no technical jargon */
+  function balancePhrase(dmEl, mEl) {
+    if (dmEl === mEl) return 'a balance where kindred energy lends its strength';
+    if (GEN[dmEl] === mEl) return 'a balance that carries talent outward';
+    if (CTL[dmEl] === mEl) return 'a balance that turns sense into solid results';
+    if (CTL[mEl] === dmEl) return 'a balance that shines under healthy pressure';
+    return 'a balance nourished by learning and care';
+  }
+  function termEn(term) { return term ? (term.en || term.roman) : ''; }
+  function fmtDateEn(y, m, d) { return MONTHS_FULL[m - 1] + ' ' + d + ', ' + y; }
+  function fmtMD(dd) { return MONTHS_FULL[dd.month - 1] + ' ' + dd.day; }
+  function clockStr(h, mi) { return pad2(h) + ':' + pad2(mi); }
+  function hourBranchIdx(h, mi) { return Math.floor(((h + mi / 60 + 1) % 24) / 2); }
+  function pillarLabel(branchHan) {
+    var bk = BRANCH_KEY[branchHan];
+    return D.branches[bk].reading + ' (' + D.branches[bk].name + ')';
+  }
+
+  /* Hour boundary, daylight saving, Seoul standard time and solar-term notices */
+  function boundaryInfo(chart, st) {
+    var inp = chart.input;
+    var res = { main: '', details: [], any: false };
+    if (inp.hourUnknown) {
+      if (chart.termOnBirthDay) {
+        var p = st.solar.split('-').map(Number);
+        var bA, bB;
+        try {
+          bA = Saju.compute({ year: p[0], month: p[1], day: p[2], hour: 0, minute: 0, hourUnknown: false, tz: 9 }).pillars.month.branchHan;
+          bB = Saju.compute({ year: p[0], month: p[1], day: p[2], hour: 23, minute: 59, hourUnknown: false, tz: 9 }).pillars.month.branchHan;
+        } catch (e) { bA = null; bB = null; }
+        if (bA && bB && bA !== bB) {
+          var td = chart.termOnBirthDay.date;
+          res.main = 'With the birth time unknown, this day sits where a solar term turns, so the month pillar could go either way.';
+          res.details.push(fmtMD(td) + ': ' + termEn(chart.termOnBirthDay.term) + ' entered at about ' + td.hour + ':' + pad2(td.minute) + '.');
+          res.details.push('Before the turn the month is ' + pillarLabel(bA) + '; after it, ' + pillarLabel(bB) + '. The landscape shown is drawn for noon.');
+          res.any = true;
+        }
+      }
+      return res.any ? res : null;
+    }
+
+    var h = inp.hour, mi = inp.minute;
+    var stdH = h, stdMi = mi;
+    var dstStatus = chart.dst && chart.dst.status;
+    if (dstStatus && dstStatus !== 'none' && chart.dst.standard) {
+      var sp = chart.dst.standard.split(':');
+      stdH = +sp[0]; stdMi = +sp[1];
+    }
+    var tcx = chart.timeCorrection;
+    if (tcx && tcx.status === 'applied' && tcx.basis !== 'none' && tcx.corrected) {
+      var cp = tcx.corrected.split(':');
+      stdH = +cp[0]; stdMi = +cp[1];
+    }
+    var clock = clockStr(h, mi);
+
+    if (tcx && tcx.status === 'applied' && tcx.basis !== 'none') {
+      var tcxDayD = (tcx.correctedDate && tcx.correctedDate !== st.solar) ? tcx.correctedDate + ' ' : '';
+      res.details.push('Clock time ' + clock + ' → calculated on Seoul true solar time ' + tcxDayD + tcx.corrected + ' (longitude ' + tcx.lonMin + ' min, equation of time ' + tcx.eotMin + ' min).');
+      res.any = true;
+    }
+    if (dstStatus === 'applied') {
+      res.details.push('That was during daylight saving time. Clock time ' + clock + ' → calculated on standard time ' + chart.dst.standard + '.');
+      res.any = true;
+    } else if (dstStatus === 'ambiguous') {
+      res.details.push('On the day daylight saving ended, this clock time occurs twice. We took the earlier (daylight saving) occurrence and calculated on standard time ' + chart.dst.standard + '.');
+      res.any = true;
+    }
+
+    /* 1954–1961: Seoul standard time UTC+8:30 */
+    var y = inp.year;
+    var mdNum = inp.month * 100 + inp.day;
+    if (y === 1954 && mdNum >= 321) res._std8430 = true;
+    if (y >= 1955 && y <= 1960) res._std8430 = true;
+    if (y === 1961 && mdNum <= 809) res._std8430 = true;
+    if (res._std8430) {
+      res.details.push('You were born during the period when Seoul standard time was UTC+8:30 (1954–1961). The clock of that era is turned back automatically before the chart is cast.');
+      res.any = true;
+    }
+
+    /* hour boundary ±30 minutes (standard time) */
+    var t = stdH * 60 + stdMi;
+    var best = null;
+    for (var k = 0; k < 12; k++) {
+      var b = 60 * (2 * k + 1);
+      for (var w = -1; w <= 1; w++) {
+        var bb = b + w * 1440;
+        var d = t - bb;
+        if (best === null || Math.abs(d) < Math.abs(best.d)) best = { d: d, b: bb };
+      }
+    }
+    if (best && Math.abs(best.d) <= 30) {
+      var hb = hourBranchIdx(stdH, stdMi);
+      var alt = best.d < 0 ? (hb + 1) % 12 : (hb - 1 + 12) % 12;
+      var hStyle = function (i) {
+        var st = (23 + i * 2) % 24, en = (st + 2) % 24;
+        return Saju.BRANCHES[i].roman + ' hour (' + pad2(st) + ':00–' + pad2(en) + ':00)';
+      };
+      var bHour = ((best.b % 1440) + 1440) % 1440 / 60;
+      var mins = Math.abs(best.d);
+      res.main = 'You were born close to a boundary between two hour pillars; a few minutes one way or the other can change how the other two pillars resolve.';
+      res.details.push('Clock time ' + clock + (dstStatus && dstStatus !== 'none' ? ' (standard time ' + clockStr(stdH, stdMi) + ')' : '') +
+        ' — ' + mins + ' minutes from the hour boundary at ' + pad2(bHour % 24) + ':00. This is the ' + hStyle(hb) +
+        (best.d < 0 ? '; past the boundary it becomes ' : '; just before the boundary it is ') + hStyle(alt) + '.');
+      res.any = true;
+    }
+
+    /* solar term entry within ±30 minutes */
+    if (chart.termOnBirthDay) {
+      var diffMin = Math.abs(chart.julianDayUT - chart.termOnBirthDay.jd) * 1440;
+      if (diffMin <= 30) {
+        var td2 = chart.termOnBirthDay.date;
+        if (!res.main) res.main = 'You were born close to the moment a solar term entered; a few minutes can change the month pillar.';
+        res.details.push('On your birth day, ' + termEn(chart.termOnBirthDay.term) + ' entered at about ' + td2.hour + ':' + pad2(td2.minute) + ' — a difference of ' + Math.round(diffMin) + ' minutes.');
+        res.any = true;
+      }
+    }
+
+    return res.any ? res : null;
+  }
+
+  function renderResult(st, chart) {
+    var dm = chart.pillars.day.stemHan;
+    var mb = chart.pillars.month.branchHan;
+    var dmKey = STEM_KEY[dm], mbKey = BRANCH_KEY[mb];
+    var stem = D.stems[dmKey], branch = D.branches[mbKey];
+    var scene = D.scenes[dmKey][mbKey];
+    var y27 = D.y2027[dmKey];
+
+    /* hidden imagery: scan the whole chart over the day master × month branch landscape */
+    var hp = HIDDEN_POINT.detect(chart);
+    var specialArt = (hp.matched && hp.artKey === 'ship')
+      ? ['assets/special_ship.jpg', 'assets/special_lighthouse.jpg', STEM_IMG[dm]]
+      : [STEM_IMG[dm]];
+
+    renderArt($('scenery-art'), dm, mb, specialArt);
+    applyTemp($('scenery-art'), hp.balance.tendency);
+    $('scenery-name').textContent = scene.name;
+    $('scenery-meta').textContent = stem.reading + ' (' + stem.name + ') + ' + branch.reading + ' (' + branch.name + ')';
+    $('scenery-image').textContent = scene.image;
+
+    /* birth date and time line */
+    var inp = chart.input;
+    var solarY = inp.year, solarM = inp.month, solarD = inp.day;
+    var parts = [];
+    if (st.basis === 'lunar' && st.lunar) {
+      var lp = st.lunar.split('-').map(Number);
+      parts.push('<b>Lunar ' + lp[0] + '-' + pad2(lp[1]) + '-' + pad2(lp[2]) + (st.leap ? ' (leap month)' : '') + '</b> → Solar ' + fmtDateEn(solarY, solarM, solarD));
+    } else {
+      parts.push('<b>Solar ' + fmtDateEn(solarY, solarM, solarD) + '</b>');
+      var lunar = KoreanLunar.solarToLunar(solarY, solarM, solarD);
+      if (lunar) parts.push('Lunar ' + lunar.year + '-' + pad2(lunar.month) + '-' + pad2(lunar.day) + (lunar.leap ? ' (leap month)' : ''));
+    }
+    if (st.unknown) {
+      parts.push('Birth time unknown');
+    } else {
+      parts.push('<b>' + clockStr(inp.hour, inp.minute) + '</b>');
+      if (chart.timeCorrection && chart.timeCorrection.status === 'applied' && chart.timeCorrection.basis !== 'none') {
+        var tcxB = chart.timeCorrection;
+        var tcxDay = (tcxB.correctedDate && tcxB.correctedDate !== st.solar) ? tcxB.correctedDate + ' ' : '';
+        parts.push('solar time ' + tcxDay + tcxB.corrected);
+      }
+      if (chart.dst && chart.dst.status === 'applied') {
+        parts.push('daylight saving → standard time ' + chart.dst.standard);
+      } else if (chart.dst && chart.dst.status === 'ambiguous') {
+        parts.push('daylight saving ended that day — read on standard time ' + chart.dst.standard);
+      }
+    }
+    $('birth-line').innerHTML = parts.join(' · ');
+
+    var un = $('hour-unknown-note');
+    if (st.unknown) {
+      un.textContent = 'This season is read from your birth date alone, so fine details can shift with the actual hour. The drawing uses the three pillars of year, month and day; the day master and the season landscape are the same whatever the hour.';
+      un.hidden = false;
+    } else {
+      un.hidden = true; un.textContent = '';
+    }
+
+    /* hidden imagery (accordion) */
+    var hpEl = $('acc-hidden');
+    if (hp.matched) {
+      $('hp-name').textContent = hp.name;
+      $('hp-desc').textContent = hp.desc;
+      $('hp-helpers').innerHTML = hp.helpers.map(function (h) {
+        return '<span class="hp-chip"><b>' + h.main + '</b><small>' + h.sub + '</small></span>';
+      }).join('');
+      $('hp-helpers').setAttribute('aria-label', 'Supporting energies: ' + hp.helpers.map(function (h) { return h.place + ' ' + h.short; }).join(', '));
+      if (hp.hourUnknown) { $('hp-hour-note').textContent = hp.hourNote; $('hp-hour-note').hidden = false; }
+      else { $('hp-hour-note').hidden = true; $('hp-hour-note').textContent = ''; }
+      hpEl.hidden = false;
+    } else {
+      hpEl.hidden = true;
+    }
+
+    /* full balance of the chart (8 characters, or 6 when the hour is unknown) */
+    var bal = hp.balance;
+    var balItems = [
+      ['Warm', bal.warm, '#C4553A'],
+      ['Neutral Earth', bal.mid, '#B08D57'],
+      ['Cool', bal.cool, '#345B78']
+    ];
+    $('balance-chips').innerHTML = balItems.map(function (c) {
+      return '<span class="el-chip' + (c[1] === 0 ? ' is-zero' : '') + '"><span class="el-dot" style="background:' + c[2] + '"></span>' + c[0] + ' <b>' + c[1] + '</b></span>';
+    }).join('');
+    $('balance-chips').setAttribute('aria-label', (bal.total === 8 ? 'Eight characters' : 'Six characters') + ' — Warm ' + bal.warm + ', Neutral Earth ' + bal.mid + ', Cool ' + bal.cool);
+    $('bb-warm').style.width = (bal.warm / bal.total * 100) + '%';
+    $('bb-mid').style.width = (bal.mid / bal.total * 100) + '%';
+    $('bb-cool').style.width = (bal.cool / bal.total * 100) + '%';
+    $('balance-line').innerHTML = hp.balanceLine;
+    if (hp.hourUnknown) { $('balance-hour-note').textContent = hp.balanceHourNote; $('balance-hour-note').hidden = false; }
+    else { $('balance-hour-note').hidden = true; $('balance-hour-note').textContent = ''; }
+
+    /* gender and 10-year cycle direction — the caption under the card */
+    var genderLabel = (st.gender === 'female') ? 'Female' : 'Male';
+    var cycleWord = (chart.luck && chart.luck.forward) ? 'Forward' : 'Reverse';
+    $('danbi-cycle').innerHTML = '<b>' + genderLabel + '</b> · 10-Year Cycle: <b>' + cycleWord + '</b>';
+
+    /* three lines of temperament */
+    $('trait-day-sub').textContent = stem.reading + ' · ' + stem.name;
+    $('trait-season-sub').textContent = branch.reading + ' · ' + branch.name;
+    $('trait-balance-sub').textContent = balancePhrase(stem.element, branch.element);
+    $('trait-day').textContent = scene.lines[0];
+    $('trait-season').textContent = scene.lines[1];
+    $('trait-balance').textContent = scene.lines[2];
+
+    /* visible element distribution */
+    var vis = chart.elements.visible;
+    var order = ['wood', 'fire', 'earth', 'metal', 'water'];
+    var bar = $('element-bar'), aria = [], html = '';
+    for (var i = 0; i < order.length; i++) {
+      var el = order[i], n = vis[el];
+      aria.push(EL_EN[el] + ' ' + n);
+      html += '<span class="el-chip' + (n === 0 ? ' is-zero' : '') + '">' +
+        '<span class="el-dot" style="background:' + EL_COLOR[el] + '"></span>' + EL_EN[el] + ' <b>' + n + '</b></span>';
+    }
+    bar.innerHTML = html;
+    bar.setAttribute('aria-label', 'Visible element distribution: ' + aria.join(', '));
+    $('el-title').textContent = 'Visible Element Balance · ' + (st.unknown ? '3 pillars · 6 characters' : '4 pillars · 8 characters');
+
+    /* 2027 Ding-Wei Year */
+    $('year-keyword').textContent = y27.keyword;
+    $('year-sum').textContent = y27.keyword;
+    $('year-lines').innerHTML = y27.lines.map(function (s) { return '<li>' + s + '</li>'; }).join('');
+
+    function monthItem(arr) {
+      return arr.map(function (it) {
+        var m = it[0], txt = it[1];
+        var pieces = txt.split(' — ');
+        var gj = pieces[0] || '', why = pieces[1] || '';
+        var gg = gj.split(' · ');
+        var gjMain = gg[0] || gj, gods = gg.slice(1).join(' · ');
+        return '<li class="month-item">' +
+          '<span class="month-num">' + MONTHS_SHORT[m - 1] + '</span>' +
+          '<span class="month-body">' +
+            '<span class="month-gj">' + gjMain + (gods ? '<em>' + gods + '</em>' : '') + '</span>' +
+            '<span class="month-why">' + why + '</span>' +
+          '</span>' +
+        '</li>';
+      }).join('');
+    }
+    $('fast-list').innerHTML = monthItem(y27.fast);
+    $('rest-list').innerHTML = monthItem(y27.rest);
+
+    /* hour pillar turning point */
+    var hb = boundaryInfo(chart, st);
+    var hbEl = $('acc-hour');
+    if (hb) {
+      $('hour-main').textContent = hb.main || '';
+      $('hour-main').hidden = !hb.main;
+      $('hour-details').innerHTML = hb.details.map(function (d) { return '<li>' + d + '</li>'; }).join('');
+      hbEl.hidden = false;
+    } else {
+      hbEl.hidden = true;
+    }
+
+    /* Season Spirit card — 120 editions, edition = stemIdx × 12 + branchIdx + 1 */
+    var edition = STEM_ORDER.indexOf(dm) * 12 + BRANCH_ORDER.indexOf(mb) + 1;
+    var row = (window.DANBI_CARD && window.DANBI_CARD.rowOf(edition)) || null;
+    currentRow = row;
+    currentIcon = (hp.matched && window.DANBI_CARD) ? DANBI_CARD.propFor(hp.key) : null;
+    if (hp.matched) {
+      $('danbi-extra').textContent = 'Hidden imagery · ' + hp.name;
+      $('danbi-extra').hidden = false;
+    } else {
+      $('danbi-extra').hidden = true; $('danbi-extra').textContent = '';
+    }
+    var pv = $('danbi-preview');
+    if (row) {
+      pv.setAttribute('aria-label', 'Season Spirit card: NO. ' + row.no + ' / 120 — ' + row.t + '. ' + row.m);
+      DANBI_CARD.draw(pv, row, 'feed', { icon: currentIcon }).catch(function () {});
+    }
+    $('saved-note').hidden = false;
+
+    /* friend relay starts fresh — nothing is stored */
+    resetRelay();
+
+    /* Mulsang card — additive; any failure leaves the existing result untouched */
+    try {
+      var msBox = $('mulsang-card'), msBody = $('mulsang-body');
+      if (msBox && msBody && window.MULSANG) {
+        mulsangModel = MULSANG.renderCard(msBody, MULSANG.analyze(MULSANG.fromChart(chart)), 'en', { imgDir: 'assets/mulsang/' });
+        msBox.hidden = false;
+      }
+    } catch (e) { mulsangModel = null; var msFail = $('mulsang-card'); if (msFail) msFail.hidden = true; }
+  }
+
+  function saveState(st) {
+    ssSet(K.solar, st.solar);
+    ssSet(K.time, st.time || '');
+    ssSet(K.unknown, st.unknown ? '1' : '0');
+    ssSet(K.basis, st.basis);
+    ssSet(K.lunar, st.lunar || '');
+    ssSet(K.leap, st.leap ? '1' : '0');
+    ssSet(K.gender, st.gender === 'female' ? 'female' : 'male');
+  }
+  function clearSaved() {
+    Object.keys(K).forEach(function (k) { ssRemove(K[k]); });
+  }
+
+  function showInputStage() {
+    $('stage-result').hidden = true;
+    $('stage-input').hidden = false;
+  }
+  function showResultStage() {
+    $('stage-input').hidden = true;
+    var r = $('stage-result');
+    r.hidden = false;
+    r.style.animation = 'none';
+    void r.offsetWidth;
+    r.style.animation = '';
+  }
+
+  /* ------------------------------------------------------------ form flow */
+  function goWithState(st) {
+    var chart;
+    try {
+      chart = computeChart(st);
+    } catch (err) {
+      if (err && err.code === 'DST_NONEXISTENT') {
+        var gp = st.solar.split('-').map(Number);
+        var gap = dstGapTimes(gp[0], gp[1], gp[2]);
+        setError(gap
+          ? 'That clock time never existed — the clock jumped from ' + gap.from + ' to ' + gap.to + ' when the time changed. Check the time, or try just before the jump (' + gap.before + ') or right after it (' + gap.after + ').'
+          : 'That clock time never existed — the clock skipped forward when the time changed. Check the time, or try just before or after it.');
+        $('time').focus();
+        return;
+      }
+      setError('Something went wrong with the calculation. Please check the birth date and time again.');
+      return;
+    }
+    saveState(st);
+    renderResult(st, chart);
+    showResultStage();
+    window.scrollTo(0, 0);
+  }
+
+  function submitBirth(ev) {
+    if (ev) ev.preventDefault();
+    setError('');
+    var dd = parseDateDigits($('birth').value);
+    if (!dd) {
+      setError('Please enter the birth date as eight digits — for example 1992-05-15 (years 1900–2050).');
+      $('birth').focus();
+      return;
+    }
+    var basis = uiState.basis;
+    var leap = basis === 'lunar' && $('leap').checked;
+    var sy, sm, sd;
+    if (basis === 'lunar') {
+      var lm = KoreanLunar.leapMonth(dd.y);
+      if (leap) {
+        if (lm === 0) {
+          setError('Lunar year ' + dd.y + ' has no leap month. Please untick “Leap month”.');
+          return;
+        }
+        if (dd.m !== lm) {
+          setError('In lunar year ' + dd.y + ', the leap month is month ' + lm + '. Please check the month.');
+          return;
+        }
+      }
+      var sol = KoreanLunar.lunarToSolar(dd.y, dd.m, dd.d, leap);
+      if (!sol) {
+        setError('Please check the lunar date — that day does not exist in that month.');
+        return;
+      }
+      sy = sol.year; sm = sol.month; sd = sol.day;
+    } else {
+      sy = dd.y; sm = dd.m; sd = dd.d;
+    }
+
+    var unknown = uiState.unknown;
+    var tt = null;
+    if (!unknown) {
+      tt = parseTimeStr($('time').value);
+      if (!tt) {
+        setError('Please enter a birth time, or tap “Unknown time”.');
+        $('time').focus();
+        return;
+      }
+    }
+
+    var st = {
+      solar: sy + '-' + pad2(sm) + '-' + pad2(sd),
+      time: unknown ? '' : clockStr(tt.h, tt.mi),
+      unknown: unknown,
+      basis: basis,
+      leap: leap,
+      lunar: basis === 'lunar' ? (dd.y + '-' + pad2(dd.m) + '-' + pad2(dd.d)) : '',
+      gender: uiState.gender
+    };
+    goWithState(st);
+  }
+
+  /* A made-up sample chart: 15 May 1992, Solar, 09:30, Female */
+  function trySampleChart() {
+    setError('');
+    setBasis('solar');
+    setGender('female');
+    setUnknown(false);
+    $('birth').value = '1992-05-15';
+    $('time').value = '09:30';
+    $('leap').checked = false;
+    var st = { solar: '1992-05-15', time: '09:30', unknown: false, basis: 'solar', leap: false, lunar: '', gender: 'female' };
+    goWithState(st);
+  }
+
+  function resetFlow() {
+    clearSaved();
+    $('birth').value = '';
+    $('time').value = '';
+    $('leap').checked = false;
+    setBasis('solar');
+    setGender('male');
+    setUnknown(false);
+    setError('');
+    showInputStage();
+    window.scrollTo(0, 0);
+    setTimeout(function () { try { $('birth').focus(); } catch (e) {} }, 60);
+  }
+
+  function readSavedState() {
+    var solar = ssGet(K.solar);
+    if (!solar || !/^\d{4}-\d{2}-\d{2}$/.test(solar)) return null;
+    var p = solar.split('-').map(Number);
+    var dt = new Date(Date.UTC(p[0], p[1] - 1, p[2]));
+    if (dt.getUTCFullYear() !== p[0] || dt.getUTCMonth() !== p[1] - 1 || dt.getUTCDate() !== p[2]) return null;
+    if (p[0] < 1900 || p[0] > 2050) return null;
+    var unknown = ssGet(K.unknown) === '1';
+    var time = ssGet(K.time) || '';
+    if (!unknown && !parseTimeStr(time)) return null;
+    return {
+      solar: solar,
+      time: unknown ? '' : time,
+      unknown: unknown,
+      basis: ssGet(K.basis) === 'lunar' ? 'lunar' : 'solar',
+      leap: ssGet(K.leap) === '1',
+      lunar: ssGet(K.lunar) || '',
+      gender: ssGet(K.gender) === 'female' ? 'female' : 'male'
+    };
+  }
+
+  /* ------------------------------------------------------------ clipboard */
+  function copyText(text, okMsg, failEl) {
+    var ok = false;
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.top = '0'; ta.style.left = '0';
+      ta.style.width = '1px'; ta.style.height = '1px'; ta.style.opacity = '0';
+      ta.style.border = '0'; ta.style.padding = '0';
+      document.body.appendChild(ta);
+      ta.focus(); ta.select(); ta.setSelectionRange(0, text.length);
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+    } catch (e) { ok = false; }
+    if (ok) { toast(okMsg || 'Copied'); return true; }
+    if (failEl) {
+      if (failEl.id !== 'relay-line') { failEl.textContent = text; failEl.hidden = false; }
+      try {
+        var range = document.createRange();
+        range.selectNodeContents(failEl);
+        var sel = window.getSelection();
+        sel.removeAllRanges(); sel.addRange(range);
+      } catch (e2) {}
+    }
+    toast('Press and hold the highlighted text to copy it');
+    return false;
+  }
+
+  /* ------------------------------------------------------------ Danbi saves (Canvas → PNG) */
+  var currentRow = null, currentIcon = null;
+  var mulsangModel = null, mulsangSaving = false;
+  var relayState = { row: null, line: '' };
+  var overlayState = { blobUrl: null, file: null };
+  var saveBusy = false;
+
+  var OVERLAY_HINT_NORMAL = 'Tap “Save Image”, or press and hold the picture to choose “Add to Photos” / “Save Image” · a screenshot works too';
+  var OVERLAY_HINT_INAPP_KAKAO = 'Button downloads are blocked inside this in-app browser. Press and hold the image to save it, or tap “Open in browser”.';
+  var OVERLAY_HINT_INAPP_OTHER = 'Button downloads are blocked inside this in-app browser. Press and hold the image to save it, or take a screenshot.';
+
+  function isKakaoTalk() {
+    return /KAKAOTALK/i.test(navigator.userAgent || '');
+  }
+  function isInAppWebView() {
+    var ua = (navigator.userAgent || '');
+    return /KAKAOTALK|Instagram|FBAN|FBAV|FB_IAB|Line\/|NAVER\(inapp|DaumApps|EverytimeApp|Snapchat|TikTok|; wv\)/i.test(ua);
+  }
+  /* In-app webviews block <a download>; use the file share sheet when the webview offers one */
+  function shareFileInApp(file) {
+    if (!file || !navigator.canShare || !navigator.share) return false;
+    var can = false;
+    try { can = navigator.canShare({ files: [file] }); } catch (e) { can = false; }
+    if (!can) return false;
+    navigator.share({ files: [file], title: file.name || 'danbi.png' }).then(function () {
+      toast('Shared');
+    }).catch(function (err) {
+      if (err && err.name === 'AbortError') return;
+      toast(isKakaoTalk() ? 'Press and hold the image to save it, or tap “Open in browser”' : 'Press and hold the image (or take a screenshot) to save it');
+    });
+    return true;
+  }
+
+  function openOverlay(imgUrl, title, blobUrl, file) {
+    overlayState.blobUrl = blobUrl || null;      /* revoked on close */
+    overlayState.file = file || null;
+    $('overlay-img').src = imgUrl;               /* data:image/png — long-press / screenshot */
+    $('overlay-title').textContent = title || 'Save your card';
+    var a = $('overlay-save');
+    a.href = blobUrl || imgUrl;                  /* app webview: <a download> blob:/data: → share sheet */
+    a.setAttribute('download', title || 'danbi.png');
+    var sh = $('overlay-share');
+    var canSh = false;
+    if (file && navigator.canShare && navigator.share) {
+      try { canSh = navigator.canShare({ files: [file] }); } catch (e) { canSh = false; }
+    }
+    sh.hidden = !canSh;
+    /* in-app webview (KakaoTalk etc.): <a download> is blocked → intercept Save and swap the hint */
+    var inApp = isInAppWebView(), kakao = isKakaoTalk();
+    var ov = $('img-overlay');
+    ov.classList.toggle('has-external', kakao && inApp);
+    var hint = $('overlay-hint');
+    if (hint) hint.textContent = inApp ? (kakao ? OVERLAY_HINT_INAPP_KAKAO : OVERLAY_HINT_INAPP_OTHER) : OVERLAY_HINT_NORMAL;
+    var ext = $('overlay-external');
+    if (ext) {
+      ext.hidden = !(kakao && inApp);
+      if (kakao && inApp) ext.setAttribute('href', 'kakaotalk://web/openExternal?url=' + encodeURIComponent(location.href));
+    }
+    ov.hidden = false;
+    document.body.classList.add('overlay-open');
+  }
+  function closeOverlay() {
+    $('img-overlay').hidden = true;
+    document.body.classList.remove('overlay-open');
+    $('overlay-img').removeAttribute('src');
+    overlayState.file = null;
+    if (overlayState.blobUrl) { try { URL.revokeObjectURL(overlayState.blobUrl); } catch (e) {} overlayState.blobUrl = null; }
+  }
+  function blobToDataURL(blob) {
+    return new Promise(function (resolve, reject) {
+      try {
+        var fr = new FileReader();
+        fr.onload = function () { resolve(String(fr.result || '')); };
+        fr.onerror = function () { reject(fr.error || new Error('FileReader error')); };
+        fr.readAsDataURL(blob);
+      } catch (e) { reject(e); }
+    });
+  }
+
+  /* Canvas PNG export → file share when supported, else always open the result overlay */
+  function saveCard(row, track, buddy, toastMsg) {
+    if (!row || !window.DANBI_CARD) { toast('Press and hold the card to save a screenshot'); return; }
+    if (saveBusy) return;
+    saveBusy = true;
+    var name = DANBI_CARD.fileName(row, track, buddy);
+    DANBI_CARD.exportPNG(row, track, { buddy: buddy || null, icon: track === 'buddy' ? null : currentIcon })
+      .then(function (blob) {
+        return blobToDataURL(blob).then(function (dataUrl) {
+          var blobUrl = null;
+          try { blobUrl = URL.createObjectURL(blob); } catch (e) { blobUrl = null; }
+          var file = null;
+          try { file = new File([blob], name, { type: 'image/png' }); } catch (e) { file = null; }
+          if (file && navigator.canShare && navigator.share) {
+            var can = false;
+            try { can = navigator.canShare({ files: [file] }); } catch (e) { can = false; }
+            if (can) {
+              saveBusy = false;
+              navigator.share({ files: [file], title: 'Siu Myeongri — Season Spirit' })
+                .then(function () {
+                  toast('Shared');
+                  if (blobUrl) setTimeout(function () { try { URL.revokeObjectURL(blobUrl); } catch (e) {} }, 30000);
+                })
+                .catch(function (err) {
+                  if (err && err.name === 'AbortError') { if (blobUrl) { try { URL.revokeObjectURL(blobUrl); } catch (e) {} } return; }
+                  openOverlay(dataUrl, name, blobUrl, file);
+                });
+              return;
+            }
+          }
+          openOverlay(dataUrl, name, blobUrl, file);
+          saveBusy = false;
+        });
+      })
+      .catch(function (err) {
+        try { console.warn('[danbi save]', (err && err.message) ? err.message : err); } catch (e) {}
+        toast('Could not prepare the image — please try again');
+        saveBusy = false;
+      });
+  }
+
+  /* ------------------------------------------------------------ 3D Mulsang image save (same-origin JPEG → share sheet / overlay) */
+  function saveMulsangImage() {
+    var m = mulsangModel;
+    if (!m || !m.img || mulsangSaving) return;
+    mulsangSaving = true;
+    var src = 'assets/mulsang/' + m.img, fname = m.img;
+    function done() { mulsangSaving = false; }
+    fetch(src, { cache: 'force-cache' }).then(function (res) {
+      if (!res.ok) throw new Error('img http ' + res.status);
+      return res.blob();
+    }).then(function (blob) {
+      if (!blob.type || blob.type.indexOf('image/') !== 0) blob = new Blob([blob], { type: 'image/jpeg' });
+      return blobToDataURL(blob).then(function (dataUrl) {
+        var blobUrl = null;
+        try { blobUrl = URL.createObjectURL(blob); } catch (e) { blobUrl = null; }
+        var file = null;
+        try { file = new File([blob], fname, { type: blob.type || 'image/jpeg' }); } catch (e) { file = null; }
+        if (file && navigator.canShare && navigator.share) {
+          var can = false;
+          try { can = navigator.canShare({ files: [file] }); } catch (e) { can = false; }
+          if (can) {
+            done();
+            navigator.share({ files: [file], title: fname }).then(function () {
+              toast('Shared — choose “Save Image” to keep it');
+              if (blobUrl) setTimeout(function () { try { URL.revokeObjectURL(blobUrl); } catch (e) {} }, 30000);
+            }).catch(function (err) {
+              if (err && err.name === 'AbortError') { if (blobUrl) { try { URL.revokeObjectURL(blobUrl); } catch (e) {} } return; }
+              openOverlay(dataUrl, fname, blobUrl, file);
+            });
+            return;
+          }
+        }
+        openOverlay(dataUrl, fname, blobUrl, file);
+        done();
+      });
+    }).catch(function (err) {
+      try { console.warn('[mulsang save]', (err && err.message) ? err.message : err); } catch (e) {}
+      try {
+        if (isInAppWebView()) {
+          /* in-app webview: <a download> is blocked → guidance only */
+          toast('Press and hold the image (or take a screenshot) to save it');
+          done();
+          return;
+        }
+        var a = document.createElement('a');
+        a.href = src; a.setAttribute('download', fname);
+        document.body.appendChild(a); a.click(); document.body.removeChild(a);
+        toast('Image saved');
+      } catch (e2) { toast('Could not prepare the image — please try again'); }
+      done();
+    });
+  }
+
+  /* ------------------------------------------------------------ friend relay (7,260 pairs) */
+  function pad3num(n) { n = parseInt(n, 10); return (n < 100 ? (n < 10 ? '00' : '0') : '') + n; }
+
+  function resetRelay() {
+    relayState.row = null; relayState.line = '';
+    var rr = $('relay-result'); if (rr) rr.hidden = true;
+    var re = $('relay-error'); if (re) { re.hidden = true; re.textContent = ''; }
+    var fn = $('friend-no'); if (fn) fn.value = '';
+    var at = $('ask-text'); if (at) { at.hidden = true; at.textContent = ''; }
+  }
+
+  function submitRelay(ev) {
+    if (ev) ev.preventDefault();
+    var err = $('relay-error');
+    err.hidden = true; err.textContent = '';
+    if (!currentRow || !window.DANBI_CARD) return;
+    var raw = ($('friend-no').value || '').replace(/\D/g, '');
+    var n = parseInt(raw, 10);
+    if (!raw || !n || n < 1 || n > 120) {
+      err.textContent = 'Enter a number from 001 to 120.';
+      err.hidden = false;
+      $('relay-result').hidden = true;
+      $('friend-no').focus();
+      return;
+    }
+    $('friend-no').value = pad3num(n);
+    var rowB = DANBI_CARD.rowOf(n);
+    var line = DANBI_CARD.buddyLine(parseInt(currentRow.no, 10), n);
+    relayState.row = rowB; relayState.line = line;
+    $('relay-pair').textContent = 'NO. ' + currentRow.no + ' × NO. ' + rowB.no;
+    $('relay-line').textContent = line;
+    $('relay-result').hidden = false;
+    $('ask-text').hidden = true;
+    var pv = $('match-preview');
+    pv.setAttribute('aria-label', 'Season chemistry card: NO. ' + currentRow.no + ' × NO. ' + rowB.no + ' — ' + line);
+    DANBI_CARD.draw(pv, currentRow, 'buddy', { buddy: rowB }).catch(function () {});
+  }
+
+  function askFriend() {
+    if (!currentRow) return;
+    var text = 'I got ' + currentRow.t + ' — What’s yours? Find your Season Spirit at ' + SHARE_URL;
+    copyText(text, 'Copied — paste it to your friend', $('ask-text'));
+  }
+
+  function jumpToInput() {
+    var el = $('birth');
+    try { el.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) { try { el.scrollIntoView(); } catch (e2) {} }
+    setTimeout(function () { try { el.focus(); } catch (e) {} }, 240);
+  }
+
+  /* ------------------------------------------------------------ events */
+  placeSeals();
+
+  $('birth').addEventListener('input', function () {
+    var el = this;
+    var dg = el.value.replace(/\D/g, '').slice(0, 8);
+    var out = dg;
+    if (dg.length >= 5) out = dg.slice(0, 4) + '-' + dg.slice(4);
+    if (dg.length >= 7) out = dg.slice(0, 4) + '-' + dg.slice(4, 6) + '-' + dg.slice(6);
+    el.value = out;
+    if (uiState.basis === 'lunar') refreshLeapHint();
+  });
+  $('birth').addEventListener('blur', function () {
+    if (uiState.basis === 'lunar') refreshLeapHint();
+  });
+
+  var basisBtns = document.querySelectorAll('.seg-btn[data-basis]');
+  for (var i = 0; i < basisBtns.length; i++) {
+    basisBtns[i].addEventListener('click', function () {
+      setBasis(this.getAttribute('data-basis'));
+    });
+  }
+  var genderBtns = document.querySelectorAll('.seg-btn[data-gender]');
+  for (var j = 0; j < genderBtns.length; j++) {
+    genderBtns[j].addEventListener('click', function () {
+      setGender(this.getAttribute('data-gender'));
+    });
+  }
+
+  $('time').addEventListener('input', function () { if (uiState.unknown) setUnknown(false); });
+  $('unknown-btn').addEventListener('click', function () {
+    setUnknown(!uiState.unknown);
+  });
+
+  $('birth-form').addEventListener('submit', submitBirth);
+  $('sample-btn').addEventListener('click', trySampleChart);
+  $('again-top').addEventListener('click', resetFlow);
+  var jumpBtn = $('jump-btn');
+  if (jumpBtn) jumpBtn.addEventListener('click', jumpToInput);
+
+  $('save-pfp-btn').addEventListener('click', function () { saveCard(currentRow, 'pfp', null, 'Profile pic saved — check your photos or downloads'); });
+  $('save-story-btn').addEventListener('click', function () { saveCard(currentRow, 'story', null, 'Story card saved — check your photos or downloads'); });
+  $('save-feed-btn').addEventListener('click', function () { saveCard(currentRow, 'feed', null, 'Feed card saved — check your photos or downloads'); });
+  $('overlay-close').addEventListener('click', closeOverlay);
+  $('overlay-save').addEventListener('click', function (ev) {
+    if (!isInAppWebView()) return;            /* normal browser: keep the <a download> flow */
+    ev.preventDefault();                      /* in-app webview: stop the "unsupported file type" error */
+    if (shareFileInApp(overlayState.file)) return;
+    toast(isKakaoTalk() ? 'Press and hold the image to save it, or tap “Open in browser”' : 'Press and hold the image (or take a screenshot) to save it');
+  });
+  $('overlay-share').addEventListener('click', function () {
+    var file = overlayState.file;
+    if (!file || !navigator.share) return;
+    navigator.share({ files: [file], title: file.name }).then(function () {
+      toast('Shared');
+    }).catch(function (err) {
+      if (err && err.name === 'AbortError') return;
+      toast(isInAppWebView() ? 'Press and hold the image to save it' : 'Tap “Save Image” to save the picture');
+    });
+  });
+
+  $('relay-form').addEventListener('submit', submitRelay);
+  $('friend-no').addEventListener('input', function () {
+    this.value = this.value.replace(/\D/g, '').slice(0, 3);
+  });
+  $('friend-no').addEventListener('blur', function () {
+    var v = parseInt(this.value, 10);
+    if (v >= 1 && v <= 120) this.value = pad3num(v);
+  });
+  $('save-match-btn').addEventListener('click', function () {
+    if (relayState.row) saveCard(currentRow, 'buddy', relayState.row, 'Match card saved — check your photos or downloads');
+  });
+
+  /* 3D Mulsang card buttons — save · share (card DOM is rebuilt per render, so delegate) */
+  var msBodyWrap = $('mulsang-body');
+  if (msBodyWrap) {
+    msBodyWrap.addEventListener('click', function (ev) {
+      var t = ev.target;
+      while (t && t !== msBodyWrap) {
+        if (t.id === 'ms3-save') { saveMulsangImage(); return; }
+        if (t.id === 'ms3-share') { sharePage($('ms3-share-line')); return; }
+        t = t.parentNode;
+      }
+    });
+  }
+  $('copy-line-btn').addEventListener('click', function () {
+    if (relayState.line) copyText(relayState.line, 'Chemistry line copied', $('relay-line'));
+  });
+  $('ask-friend-btn').addEventListener('click', askFriend);
+
+  /* ------------------------------------------------------------ share link (default URL = SHARE_URL) */
+  function sharePage(lineEl) {
+    var text = currentRow ? ('I got ' + currentRow.t + ' — What’s yours? Find your Season Spirit') : 'Find your Season Spirit — 120 seasonal spirits';
+    var full = text + ' ' + SHARE_URL;
+    if (lineEl) { lineEl.textContent = full; lineEl.hidden = false; }
+    if (navigator.share) {
+      navigator.share({ title: document.title, text: text, url: SHARE_URL }).then(function () {
+        if (lineEl) lineEl.hidden = true;
+      }).catch(function (err) {
+        if (err && err.name === 'AbortError') { if (lineEl) lineEl.hidden = true; return; }
+        if (copyText(full, 'Link copied', lineEl) && lineEl) lineEl.hidden = true;
+      });
+      return;
+    }
+    if (copyText(full, 'Link copied', lineEl) && lineEl) lineEl.hidden = true;
+  }
+  $('share-page').addEventListener('click', function () { sharePage($('share-line')); });
+  $('share-page-top').addEventListener('click', function () { sharePage($('share-line-top')); });
+
+  /* ------------------------------------------------------------ first load: restore this tab session (never overwrite) */
+  var saved = readSavedState();
+  if (saved) {
+    try {
+      var ch = computeChart(saved);
+      renderResult(saved, ch);
+      setBasis(saved.basis);
+      setGender(saved.gender);
+      setUnknown(saved.unknown);
+      $('birth').value = saved.solar;
+      $('time').value = saved.time;
+      showResultStage();
+    } catch (e) {
+      showInputStage();
+    }
+  } else {
+    showInputStage();
+  }
+})();
+</script>
+</body>
+</html>
+
+</body>
+</html>

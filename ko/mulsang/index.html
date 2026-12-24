@@ -1,0 +1,1976 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#F8F5EE">
+<title>시우명리 — 내 사주의 계절 (2027 체험판)</title>
+<meta name="description" content="생일 하나로, 120종 계절 단비 중 내 단비를 찾아 프사·스토리·피드 카드로 저장하는 시우명리 체험판 (12.24 크리스마스이브 선공개)">
+<!-- 독립 배포 페이지 (/ko/mulsang/) — 공유 미리보기·검색 기준 주소 -->
+<meta property="og:title" content="시우명리 — 내 사주의 계절 (2027 체험판)">
+<meta property="og:description" content="생일 하나로, 120종 계절 단비 중 내 단비를 찾아 프사·스토리·피드 카드로 저장하는 시우명리 체험판 (12.24 크리스마스이브 선공개)">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://siumyeongri.com/ko/mulsang/">
+<meta property="og:site_name" content="시우명리 · 사주팔자">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:image" content="https://siumyeongri.com/ko/mulsang/og-mulsang-ko.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="시우명리 — 내 사주의 계절 (2027) — 계절 단비 캐릭터">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="시우명리 — 내 사주의 계절 (2027 체험판)">
+<meta name="twitter:description" content="생일 하나로, 120종 계절 단비 중 내 단비를 찾아 프사·스토리·피드 카드로 저장하는 시우명리 체험판 (12.24 크리스마스이브 선공개)">
+<meta name="twitter:image" content="https://siumyeongri.com/ko/mulsang/og-mulsang-ko.png">
+<link rel="canonical" href="https://siumyeongri.com/ko/mulsang/">
+<link rel="alternate" hreflang="ko" href="https://siumyeongri.com/ko/mulsang/">
+<link rel="alternate" hreflang="en" href="https://siumyeongri.com/mulsang/">
+<link rel="alternate" hreflang="x-default" href="https://siumyeongri.com/mulsang/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2317150F'/%3E%3Ctext x='32' y='44' font-size='34' font-family='serif' text-anchor='middle' fill='%23C8A97E'%3E%E5%9B%9B%3C/text%3E%3C/svg%3E">
+<style>
+/* ============================================================================
+   [[ 이 페이지의 룩 ]]
+   한지 한 장 위에 계절 단비(時雨)를 올린 카드 — 바탕은 밝은 한지(#F8F5EE),
+   먹(#1F1E1C), 인주 레드(#A82E24), 금선(#B08D57). 결과의 맨 위에는 캐릭터 단비 카드(4:5)가
+   색으로 얹히고, 그 아래 설명은 접어 둔 한지 패널(책력의 장)로 차분히 이어진다.
+   글꼴: 제목·카드 이름 Hahmlet / 본문 Pretendard / 번호·도메인 JetBrains Mono / 영문 이름 Bodoni Moda.
+   ========================================================================== */
+
+:root{
+  --hanji:#F8F5EE;
+  --hanji-deep:#F0EADC;
+  --paper:#FCFAF5;
+  --ink:#1F1E1C;
+  --ink-2:#403C36;
+  --ink-3:#6B6459;
+  --red:#A82E24;
+  --red-deep:#8A241C;
+  --gold:#B08D57;
+  --gold-soft:rgba(176,141,87,.42);
+  --gold-faint:rgba(176,141,87,.22);
+  --serif:'Hahmlet','Noto Serif CJK KR','Nanum Myeongjo','Batang','AppleMyungjo',serif;
+  --sans:'Pretendard','Apple SD Gothic Neo','Noto Sans CJK KR','Malgun Gothic',sans-serif;
+  --mono:'JetBrains Mono','D2Coding','Courier New',monospace;
+  --latin:'Bodoni Moda','Times New Roman',Georgia,serif;
+  --radius:5px;
+}
+*,*::before,*::after{box-sizing:border-box;}
+html{-webkit-text-size-adjust:100%; color-scheme:light; scroll-behavior:smooth;}
+html,body{margin:0; padding:0;}
+body{
+  background-color:var(--hanji);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:16.5px;
+  line-height:1.66;
+  letter-spacing:-.012em;
+  min-height:100vh;
+  background-image:
+    radial-gradient(rgba(120,96,60,.055) .7px, transparent .8px),
+    repeating-linear-gradient(0deg, rgba(120,96,60,.022) 0 1px, transparent 1px 4px),
+    radial-gradient(1100px 620px at 50% -8%, rgba(255,255,255,.62), rgba(255,255,255,0) 62%);
+  background-size:6px 6px, 100% 4px, 100% 100%;
+  -webkit-tap-highlight-color:transparent;
+}
+body.overlay-open{overflow:hidden;}
+button{font:inherit; color:inherit; cursor:pointer;}
+input{font:inherit; color:inherit;}
+[hidden]{display:none !important;}
+
+.sheet{
+  max-width:720px;
+  margin:0 auto;
+  padding:16px 18px calc(96px + env(safe-area-inset-bottom));
+  position:relative;
+}
+/* 판본의 두 줄 금선 프레임 */
+.frame-line{
+  position:fixed; inset:7px; pointer-events:none; z-index:0;
+  border:1px solid var(--gold-soft);
+  border-radius:2px;
+}
+.frame-line::after{
+  content:""; position:absolute; inset:4px;
+  border:1px solid var(--gold-faint);
+  border-radius:1px;
+}
+.sheet > *{position:relative; z-index:1;}
+
+/* ---------- seal (時雨) ---------- */
+.seal{display:inline-block; line-height:0; filter:drop-shadow(0 1px 1px rgba(60,20,10,.18));}
+.seal svg{display:block;}
+
+/* ---------- common type ---------- */
+.serif{font-family:var(--serif);}
+.small-note{font-size:13.5px; line-height:1.6; color:var(--ink-3); margin:10px 0 0;}
+
+/* ---------- stages ---------- */
+.stage{animation:stageIn .42s cubic-bezier(.22,.8,.3,1) both;}
+@keyframes stageIn{from{opacity:0; transform:translateY(10px);} to{opacity:1; transform:none;}}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto;}
+  .stage{animation:none;}
+}
+
+/* ============================= STAGE 1 : 첫 화면 ============================= */
+.masthead{display:flex; justify-content:center; padding:6px 0 0;}
+.mini-head{display:flex; align-items:center; justify-content:center; gap:9px;}
+.mini-head .drop-logo{display:inline-flex; line-height:0;}
+.mini-head .mh-name{
+  font-family:var(--serif); font-weight:700; font-size:15px; letter-spacing:.14em; color:var(--ink-2);
+}
+.hook{
+  font-family:var(--serif);
+  font-weight:700;
+  font-size:clamp(27px, 7.6vw, 44px);
+  line-height:1.46;
+  letter-spacing:-.015em;
+  text-align:center;
+  margin:14px 0 10px;
+  word-break:keep-all;
+}
+.hook .hl{
+  color:var(--red);
+  padding:0 1px 5px;
+  background:linear-gradient(transparent 85%, rgba(168,46,36,.15) 85%, rgba(168,46,36,.15) 94%, transparent 94%);
+}
+.sub{
+  text-align:center; color:var(--ink-2);
+  font-size:15.5px; margin:0 auto 10px; max-width:30em; word-break:keep-all;
+}
+.entry-badge{
+  display:flex; align-items:center; justify-content:center; gap:8px;
+  width:max-content; max-width:100%; margin:0 auto 14px; padding:4px 14px;
+  font-size:13.5px; font-weight:700; letter-spacing:.03em; color:var(--red-deep);
+  background:rgba(168,46,36,.055);
+  border:1px solid rgba(168,46,36,.24);
+  border-radius:999px;
+}
+.entry-badge::before{content:""; width:6px; height:6px; border-radius:50%; background:var(--red); flex:0 0 auto;}
+
+/* 최상단 고정 「내 단비 보기」 — 입력칸으로 포커스/스크롤 */
+.btn-top-view{
+  display:flex; align-items:center; justify-content:center; gap:8px;
+  width:100%; max-width:470px; margin:0 auto 14px;
+  min-height:58px; padding:0 20px;
+  border:0; border-radius:var(--radius);
+  background:var(--red); color:#FFFDF8;
+  font-size:18px; font-weight:700; letter-spacing:.02em;
+  box-shadow:0 1px 0 rgba(255,255,255,.18) inset, 0 10px 18px -12px rgba(120,30,20,.7);
+  transition:transform .08s, background .15s;
+}
+.btn-top-view::after{content:"↓"; font-size:16px; opacity:.85;}
+.btn-top-view:active{transform:translateY(1px); background:var(--red-deep);}
+
+.input-card{
+  background:var(--paper);
+  border:1px solid var(--gold-soft);
+  border-radius:var(--radius);
+  box-shadow:0 1px 0 rgba(176,141,87,.24), 0 14px 30px -22px rgba(50,36,16,.45);
+  padding:15px 16px 15px;
+  max-width:470px;
+  margin:0 auto;
+}
+.field{margin-bottom:13px;}
+.field > label, .field > .label{
+  display:block; font-size:14px; font-weight:700; letter-spacing:.01em;
+  color:var(--ink-2); margin-bottom:7px;
+}
+.field .hint{font-size:12.8px; color:var(--ink-3); margin:7px 0 0; line-height:1.55;}
+
+#birth{
+  width:100%; height:52px;
+  padding:0 14px;
+  font-size:20px; font-weight:600; letter-spacing:.03em;
+  font-variant-numeric:tabular-nums;
+  background:#FFFDF8;
+  border:1px solid var(--gold-soft);
+  border-radius:var(--radius);
+  outline:none;
+  transition:border-color .15s, box-shadow .15s;
+}
+#birth::placeholder{color:#A69C8A; font-weight:400; font-size:17px; letter-spacing:.01em;}
+#birth:focus, #time:focus, #buddy-no:focus{border-color:var(--red); box-shadow:0 0 0 3px rgba(168,46,36,.13);}
+
+.seg{display:inline-flex; border:1px solid var(--gold-soft); border-radius:var(--radius); overflow:hidden; background:#FFFDF8;}
+.seg-btn{
+  min-height:46px; min-width:88px; padding:0 20px; border:0; background:transparent;
+  font-size:15.5px; font-weight:600; color:var(--ink-2);
+  transition:background .15s, color .15s;
+}
+.seg-btn + .seg-btn{border-left:1px solid var(--gold-soft);}
+.seg-btn.is-on{background:var(--ink); color:var(--hanji);}
+.seg-btn:active{opacity:.85;}
+
+.leap-wrap{
+  display:inline-flex; align-items:center; gap:10px; margin-top:10px; min-height:44px;
+  padding:6px 14px 6px 12px; font-size:15px; font-weight:700; color:var(--red-deep);
+  background:rgba(168,46,36,.07); border:1px solid rgba(168,46,36,.32); border-radius:var(--radius);
+  cursor:pointer; width:max-content; max-width:100%;
+  animation:stageIn .22s ease both;
+}
+.leap-sub{font-size:12.5px; font-weight:600; color:var(--ink-3); letter-spacing:0;}
+.leap-wrap input{position:absolute; opacity:0; width:1px; height:1px;}
+.leap-box{
+  width:22px; height:22px; border:1px solid var(--gold); border-radius:3px; background:#FFFDF8;
+  display:inline-flex; align-items:center; justify-content:center; flex:0 0 auto;
+}
+.leap-wrap input:checked + .leap-box{background:var(--red); border-color:var(--red);}
+.leap-wrap input:checked + .leap-box::after{content:""; width:11px; height:6px; border-left:2.2px solid #fff; border-bottom:2.2px solid #fff; transform:rotate(-45deg) translate(1px,-1px);}
+.leap-wrap input:focus-visible + .leap-box{outline:2px solid var(--red); outline-offset:2px;}
+
+.time-row{display:flex; gap:10px; align-items:stretch;}
+#time{
+  flex:1 1 auto; min-width:0; height:52px; padding:0 12px;
+  font-size:19px; font-weight:600; font-variant-numeric:tabular-nums;
+  background:#FFFDF8; border:1px solid var(--gold-soft); border-radius:var(--radius); outline:none;
+}
+#time:disabled{opacity:.38; background:var(--hanji-deep);}
+.unknown-btn{
+  flex:0 0 auto; min-width:112px; min-height:52px; padding:2px 10px;
+  border:1px solid var(--gold-soft); border-radius:var(--radius); background:#FFFDF8;
+  font-size:14.5px; font-weight:700; line-height:1.3; color:var(--ink-2);
+  transition:background .15s, color .15s, border-color .15s;
+}
+.unknown-btn.is-on{background:var(--ink); color:var(--hanji); border-color:var(--ink);}
+.unknown-btn:active{opacity:.85;}
+
+.privacy-note{
+  font-size:13px; color:var(--ink-3); margin:0 0 11px; padding:7px 10px;
+  border-top:1px solid var(--gold-faint); border-bottom:1px solid var(--gold-faint);
+  word-break:keep-all;
+}
+.form-error{
+  margin:0 0 12px; padding:10px 12px; border-left:3px solid var(--red);
+  background:rgba(168,46,36,.07); color:var(--red-deep); font-size:14px; font-weight:600; line-height:1.55;
+  word-break:keep-all;
+}
+.btn-primary{
+  display:flex; align-items:center; justify-content:center; width:100%;
+  min-height:56px; padding:0 20px;
+  border:0; border-radius:var(--radius);
+  background:var(--red); color:#FFFDF8;
+  font-size:18px; font-weight:700; letter-spacing:.02em;
+  box-shadow:0 1px 0 rgba(255,255,255,.18) inset, 0 10px 18px -12px rgba(120,30,20,.7);
+  transition:transform .08s, background .15s;
+}
+.btn-primary:active{transform:translateY(1px); background:var(--red-deep);}
+.btn-ghost{
+  display:flex; align-items:center; justify-content:center; width:100%;
+  min-height:52px; padding:0 16px;
+  border:1px solid var(--gold); border-radius:var(--radius); background:transparent;
+  font-size:15.5px; font-weight:600; color:var(--ink-2);
+}
+.btn-ghost:active{background:rgba(176,141,87,.12);}
+.btn-example{
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px;
+  width:100%; min-height:52px; margin-top:10px; padding:7px 14px;
+  border:1.5px dashed var(--gold); border-radius:var(--radius); background:transparent;
+  font-size:16px; font-weight:700; color:var(--red-deep); letter-spacing:.01em;
+  transition:background .15s, transform .08s;
+}
+.btn-example small{font-size:12.5px; font-weight:600; color:var(--ink-3); letter-spacing:0;}
+.btn-example:active{transform:translateY(1px); background:rgba(176,141,87,.12);}
+.link-btn{
+  border:0; background:transparent; padding:10px 6px; min-height:44px;
+  font-size:14px; font-weight:600; color:var(--ink-3); text-decoration:underline;
+  text-decoration-color:var(--gold-soft); text-underline-offset:3px;
+}
+.foot-mark{text-align:center; margin-top:22px; font-size:12.5px; color:var(--ink-3); letter-spacing:.06em; font-family:var(--serif);}
+
+/* ============================= STAGE 2 : 결과 ============================= */
+.result-top{display:flex; align-items:center; justify-content:space-between; padding:8px 0 4px;}
+.result-top .seal{margin-left:2px;}
+
+/* ---------- A. 내 단비 카드 미리보기 (최상단) ---------- */
+.danbi-hero{max-width:470px; margin:2px auto 0;}
+.danbi-frame{
+  position:relative; line-height:0; border-radius:12px; overflow:hidden;
+  background:#E9E3D6;
+  box-shadow:0 1px 0 rgba(255,255,255,.5) inset, 0 20px 36px -24px rgba(50,36,16,.6);
+  border:1px solid var(--gold-soft);
+}
+.danbi-frame canvas{display:block; width:100%; height:auto; aspect-ratio:4 / 5;}
+.buddy-frame canvas{aspect-ratio:4 / 5;}
+
+.danbi-meta{margin:15px 0 0; text-align:center;}
+.danbi-no{
+  display:inline-block; margin:0;
+  font-family:var(--mono); font-size:13.5px; font-weight:500; letter-spacing:.08em;
+  color:var(--ink-3);
+  padding:2px 12px; border:1px solid var(--gold-soft); border-radius:999px; background:var(--paper);
+}
+.danbi-name{
+  font-family:var(--serif); font-weight:700;
+  font-size:clamp(28px, 8vw, 40px); line-height:1.28; letter-spacing:-.02em;
+  margin:10px 0 4px; color:var(--ink); word-break:keep-all;
+}
+.danbi-mood{
+  margin:4px 0 0; font-size:17px; font-weight:800; color:var(--red-deep); letter-spacing:.005em;
+  word-break:keep-all;
+}
+.danbi-hidden{
+  margin:10px 0 0; font-size:14.5px; font-weight:700; color:var(--ink-2); word-break:keep-all;
+}
+.danbi-hidden b{color:var(--red-deep);}
+.danbi-luck-row{margin-top:12px;}
+
+/* 성별 · 대운 방향 한 줄 */
+.gender-luck{margin:12px 0 0; padding-top:12px; border-top:1px solid var(--gold-faint);}
+.gl-main{
+  display:inline-flex; align-items:center; gap:8px; margin:0;
+  padding:5px 13px 5px 11px; border-radius:999px;
+  border:1px solid rgba(168,46,36,.30); background:rgba(168,46,36,.055);
+  font-size:14.5px; font-weight:800; letter-spacing:.01em; color:var(--red-deep);
+  font-variant-numeric:tabular-nums;
+}
+.gl-main::before{content:""; width:6px; height:6px; border-radius:50%; background:var(--red); flex:0 0 auto;}
+.gl-note{margin:7px 0 0; font-size:13px; line-height:1.6; color:var(--ink-3); word-break:keep-all;}
+.hour-unknown-note{
+  margin-top:10px; padding:9px 12px; border-left:3px solid var(--gold); border-radius:3px;
+  background:rgba(176,141,87,.10); color:var(--ink-2); font-size:13.5px; line-height:1.6;
+}
+.birth-line{margin:9px 0 0; font-size:12.8px; color:var(--ink-3); line-height:1.55; word-break:keep-all; text-align:center;}
+.birth-line b{font-weight:600; color:var(--ink-2);}
+
+/* ---------- B. 3층 저장 버튼 ---------- */
+.save-block{max-width:470px; margin:24px auto 0;}
+.save-btns{display:flex; flex-direction:column; gap:10px;}
+.save-btn{
+  flex-direction:column; align-items:center; gap:2px;
+  min-height:62px; padding:9px 16px; white-space:normal;
+}
+.save-btn .save-name{display:block; font-size:17px; font-weight:800; letter-spacing:.01em;}
+.save-btn .save-sub{display:block; font-size:12.5px; font-weight:600; opacity:.82; letter-spacing:0;}
+.save-btn.btn-ghost .save-name{color:var(--ink);}
+.save-note{margin-top:11px; word-break:keep-all;}
+
+/* ---------- C. 친구 번호 릴레이 ---------- */
+.relay-block{max-width:470px; margin:30px auto 0;}
+.relay-lead{margin:0 0 12px; font-size:15px; color:var(--ink-2); line-height:1.62; word-break:keep-all;}
+.relay-lead b{color:var(--ink); font-weight:800;}
+.relay-sub{display:block; margin-top:2px; font-size:13px; color:var(--ink-3);}
+.relay-form{display:flex; gap:8px; align-items:stretch;}
+.relay-form .relay-label{
+  position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap;
+}
+#buddy-no{
+  flex:1 1 auto; min-width:0; height:54px; padding:0 14px;
+  font-family:var(--mono); font-size:20px; font-weight:500; letter-spacing:.08em;
+  text-align:center; font-variant-numeric:tabular-nums;
+  background:#FFFDF8; border:1px solid var(--gold-soft); border-radius:var(--radius); outline:none;
+}
+#buddy-no::placeholder{font-family:var(--sans); font-size:15px; letter-spacing:.02em; color:#A69C8A;}
+.relay-go{flex:0 0 auto; width:auto; min-width:118px; min-height:54px; font-size:16.5px; padding:0 16px;}
+.relay-hint{margin:10px 0 0; font-size:13px; color:var(--ink-3); line-height:1.6; word-break:keep-all;}
+.chip-btn{
+  display:inline-flex; align-items:center; min-height:36px; margin-left:4px; padding:0 12px;
+  border:1px solid var(--gold-soft); border-radius:999px; background:var(--paper);
+  font-size:12.8px; font-weight:700; color:var(--red-deep); letter-spacing:.01em;
+  vertical-align:middle;
+}
+.chip-btn:active{background:rgba(176,141,87,.14);}
+.relay-error{
+  margin:10px 0 0; padding:9px 12px; border-left:3px solid var(--ink-3);
+  background:rgba(107,100,89,.08); color:var(--ink-2); font-size:14px; font-weight:600; line-height:1.55;
+  word-break:keep-all;
+}
+.relay-result{margin-top:14px; animation:stageIn .32s cubic-bezier(.22,.8,.3,1) both;}
+.relay-line{
+  margin:13px 0 12px; text-align:center;
+  font-family:var(--serif); font-weight:700; font-size:clamp(19px, 5.2vw, 23px); line-height:1.5;
+  color:var(--ink); word-break:keep-all;
+}
+.relay-actions{display:grid; grid-template-columns:1fr 1fr; gap:8px;}
+.relay-actions .btn-primary, .relay-actions .btn-ghost{min-height:50px; font-size:15px; padding:0 8px;}
+.btn-ask{margin-top:8px; font-size:14.5px; line-height:1.4; text-align:center; min-height:50px;}
+
+/* ---------- E. 더 보기 (접힌 한지 패널) ---------- */
+.more-block{margin-top:34px;}
+.block-title{
+  font-family:var(--serif); font-weight:700; font-size:21px; letter-spacing:-.01em; margin:0 0 13px;
+  display:flex; align-items:center; gap:10px;
+}
+.block-title::before{content:""; width:7px; height:7px; background:var(--red); transform:rotate(45deg); flex:0 0 auto;}
+.acc{
+  background:var(--paper); border:1px solid var(--gold-soft); border-radius:var(--radius);
+  margin-top:10px; overflow:hidden;
+  box-shadow:0 1px 0 rgba(176,141,87,.18), 0 14px 26px -26px rgba(50,36,16,.5);
+}
+.acc > summary{
+  list-style:none; cursor:pointer; user-select:none;
+  display:flex; align-items:center; justify-content:space-between; gap:10px;
+  min-height:56px; padding:13px 16px;
+  font-family:var(--serif); font-weight:700; font-size:18px; letter-spacing:-.01em; color:var(--ink);
+}
+.acc > summary::-webkit-details-marker{display:none;}
+.acc > summary::after{
+  content:""; width:9px; height:9px; flex:0 0 auto; margin-right:3px;
+  border-right:2px solid var(--ink-3); border-bottom:2px solid var(--ink-3);
+  transform:rotate(45deg); transition:transform .18s;
+}
+.acc[open] > summary::after{transform:rotate(225deg);}
+.acc > summary:active{background:rgba(176,141,87,.08);}
+.acc-body{padding:4px 16px 18px; border-top:1px solid var(--gold-faint);}
+
+/* 기질 세 줄 */
+.traits{margin:0; padding:0;}
+.trait{display:grid; grid-template-columns:1fr; gap:3px; padding:13px 2px 13px 0; border-top:1px solid var(--gold-faint);}
+.trait:first-child{border-top:0;}
+.trait dt{
+  font-size:13px; font-weight:700; color:var(--ink-3); letter-spacing:.02em;
+  display:flex; flex-wrap:wrap; align-items:baseline; gap:8px;
+}
+.trait dt .trait-sub{font-family:var(--serif); font-size:14.5px; font-weight:700; color:var(--red-deep); letter-spacing:0;}
+.trait dd{margin:0; font-size:16px; color:var(--ink); line-height:1.68; word-break:keep-all;}
+
+.element-bar{display:flex; flex-wrap:wrap; gap:6px; margin-top:12px;}
+.el-chip{
+  display:inline-flex; align-items:center; gap:6px;
+  font-size:12.5px; font-weight:700; color:var(--ink-2);
+  border:1px solid var(--gold-faint); border-radius:999px; padding:3px 10px 3px 8px;
+  background:var(--paper);
+}
+.el-dot{width:8px; height:8px; border-radius:50%; display:inline-block;}
+.el-chip.is-zero{opacity:.55;}
+.el-title{font-size:12.5px; color:var(--ink-3); margin:12px 0 0;}
+
+/* 여덟 글자 기운 균형 */
+.balance-chips{display:flex; flex-wrap:wrap; gap:6px; margin-top:12px;}
+.balance-bar{
+  display:flex; height:10px; margin:11px 0 0; border-radius:999px; overflow:hidden;
+  border:1px solid var(--gold-soft); background:var(--hanji-deep);
+}
+.bb-seg{display:block; height:100%;}
+.bb-warm{background:#C4553A;}
+.bb-mid{background:#B08D57;}
+.bb-cool{background:#345B78;}
+.balance-line{margin:11px 0 0; font-size:15.5px; line-height:1.66; color:var(--ink); word-break:keep-all;}
+.balance-line b{color:var(--red-deep); font-weight:800;}
+.balance-legend{margin:9px 0 0;}
+
+/* 2027 정미년 흐름 */
+.year-head{display:flex; align-items:center; gap:14px; margin-bottom:14px; padding-top:10px;}
+.year-glyph{
+  flex:0 0 auto; width:56px; height:60px; border:1.5px solid var(--red); border-radius:3px;
+  display:grid; grid-template-rows:1fr 1fr; place-items:center;
+  font-family:var(--serif); font-weight:700; color:var(--red);
+  font-size:21px; line-height:1.05; padding:4px 0;
+  background:rgba(168,46,36,.04);
+}
+.year-glyph span{display:block;}
+.year-label{margin:0; font-size:13px; font-weight:700; color:var(--ink-3); letter-spacing:.03em;}
+.year-keyword{
+  font-family:var(--serif); font-weight:700; font-size:clamp(24px, 6.6vw, 32px);
+  margin:2px 0 0; line-height:1.3; color:var(--ink); word-break:keep-all;
+}
+.year-lines{margin:0 0 6px; padding:0 0 0 1.35em; font-size:16px; line-height:1.7; color:var(--ink);}
+.year-lines li{margin-bottom:7px; padding-left:2px; word-break:keep-all;}
+.year-lines li::marker{color:var(--red); font-family:var(--serif);}
+
+.month-cols{display:grid; grid-template-columns:1fr; gap:16px; margin-top:16px;}
+.month-col{background:var(--hanji); border:1px solid var(--gold-faint); border-radius:var(--radius); padding:13px 14px 8px;}
+.month-h{
+  font-family:var(--serif); font-weight:700; font-size:17px; margin:0 0 4px; letter-spacing:-.01em;
+  display:flex; align-items:baseline; gap:7px;
+}
+.month-list{list-style:none; margin:0; padding:0;}
+.month-item{display:flex; gap:10px; align-items:flex-start; padding:8px 0; border-top:1px solid var(--gold-faint);}
+.month-item:first-child{border-top:0;}
+.month-num{
+  flex:0 0 auto; min-width:44px; text-align:center;
+  font-family:var(--serif); font-weight:700; font-size:16px; color:var(--red-deep);
+  border:1px solid var(--gold-soft); border-radius:3px; padding:2px 4px; line-height:1.4; margin-top:1px;
+}
+.month-body{min-width:0; display:flex; flex-direction:column; gap:1px;}
+.month-gj{font-family:var(--serif); font-size:14.5px; font-weight:700; color:var(--ink); letter-spacing:.01em;}
+.month-gj em{font-style:normal; font-family:var(--sans); font-weight:600; font-size:12.8px; color:var(--red-deep); margin-left:6px;}
+.month-why{font-size:13.6px; color:var(--ink-2); line-height:1.55; word-break:keep-all;}
+
+/* 시주 반전 한 줄 */
+.hour-main{margin:12px 0 0; font-size:15.5px; font-weight:700; color:var(--ink); line-height:1.62; word-break:keep-all;}
+.hour-details{margin:8px 0 0; padding:0 0 0 1.1em; font-size:14px; color:var(--ink-2); line-height:1.65;}
+.hour-details li{margin-bottom:3px; word-break:keep-all;}
+
+/* ---------- F. 하단 CTA · 안내 ---------- */
+.cta-block{
+  margin:18px 0 0; padding:16px 16px 14px;
+  background:var(--paper);
+  border:1px solid var(--gold-soft); border-left:4px solid var(--red);
+  border-radius:var(--radius);
+  box-shadow:0 1px 0 rgba(176,141,87,.2), 0 14px 26px -24px rgba(50,36,16,.5);
+  display:flex; flex-direction:column; gap:10px;
+}
+.cta-label{
+  margin:0 0 2px; font-size:12.5px; font-weight:800; letter-spacing:.08em; color:var(--red);
+  display:flex; align-items:center; gap:6px;
+}
+.cta-label::before{content:""; width:6px; height:6px; border-radius:50%; background:var(--red); flex:0 0 auto;}
+.cta-btn{
+  display:flex; align-items:center; justify-content:center; width:100%;
+  min-height:56px; padding:10px 16px; border-radius:var(--radius);
+  font-size:17px; font-weight:700; letter-spacing:.01em; line-height:1.35; text-align:center;
+  text-decoration:none; word-break:keep-all;
+  transition:transform .08s, background .15s;
+}
+.cta-btn:active{transform:translateY(1px);}
+.cta-primary{background:var(--red); color:#FFFDF8; box-shadow:0 1px 0 rgba(255,255,255,.18) inset, 0 10px 18px -12px rgba(120,30,20,.7);}
+.cta-primary:active{background:var(--red-deep);}
+.cta-secondary{background:transparent; color:var(--red-deep); border:1.5px solid var(--gold); font-size:16px; min-height:52px;}
+.cta-secondary:active{background:rgba(176,141,87,.12);}
+.cta-note{margin:0; font-size:12.8px; line-height:1.6; color:var(--ink-3); word-break:keep-all;}
+.cta-input{max-width:470px; margin:22px auto 0;}
+
+.trust{margin-top:22px; text-align:center;}
+.trust-line{margin:0; font-size:13px; color:var(--ink-2); line-height:1.62; word-break:keep-all;}
+
+.btn-again{max-width:470px; margin:14px auto 0;}
+.share-url-btn{max-width:470px; margin:18px auto 0;}
+.share-line{max-width:470px; margin:10px auto 0; word-break:break-all; text-align:center;}
+.saved-note{max-width:470px; margin:10px auto 0; display:flex; align-items:center; gap:6px;}
+.saved-note::before{content:""; width:7px; height:7px; border-radius:50%; background:var(--red); flex:0 0 auto;}
+
+/* ---------- 저장용 큰 그림 오버레이 (인앱 브라우저 폴백) ---------- */
+.img-overlay{
+  position:fixed; inset:0; z-index:80; background:rgba(20,18,16,.98);
+  display:flex; flex-direction:column; color:#F8F5EE;
+  padding:0 0 env(safe-area-inset-bottom);
+}
+.overlay-bar{display:flex; align-items:center; justify-content:space-between; padding:10px 14px; flex:0 0 auto;}
+.overlay-title{font-size:13.5px; font-weight:700; letter-spacing:.02em; color:rgba(248,245,238,.85);}
+.overlay-close{
+  border:1px solid rgba(248,245,238,.5); background:transparent; color:#F8F5EE;
+  border-radius:999px; min-height:40px; padding:0 16px; font-size:14px; font-weight:700;
+}
+.overlay-scroll{flex:1 1 auto; min-height:0; overflow:auto; display:flex; align-items:center; justify-content:center; padding:6px 14px;}
+.overlay-scroll img{max-width:100%; max-height:100%; width:auto; height:auto; display:block; border-radius:8px; -webkit-user-select:auto; user-select:auto; -webkit-touch-callout:default;}
+.overlay-actions{display:flex; gap:10px; padding:10px 14px 0; flex:0 0 auto;}
+.overlay-save{flex:1 1 auto; display:flex; align-items:center; justify-content:center; min-height:50px; padding:0 16px; border-radius:999px; background:#F3EEE4; color:#2B2A28; font-size:16px; font-weight:800; text-decoration:none;}
+.overlay-save:active{background:#E6DFD0;}
+.overlay-share{flex:0 0 auto; min-height:50px; padding:0 18px; border-radius:999px; border:1.5px solid rgba(248,245,238,.55); background:transparent; color:#F8F5EE; font-size:15px; font-weight:700;}
+.overlay-hint{margin:0; padding:10px 18px calc(14px + env(safe-area-inset-bottom)); text-align:center; font-size:13.5px; font-weight:600; color:rgba(248,245,238,.9); flex:0 0 auto; word-break:keep-all;}
+.overlay-external{display:flex; align-items:center; justify-content:center; min-height:48px; margin:0 14px calc(14px + env(safe-area-inset-bottom)); padding:0 16px; border-radius:999px; border:1.5px solid rgba(248,245,238,.55); background:transparent; color:#F8F5EE; font-size:15px; font-weight:700; text-decoration:none; flex:0 0 auto;}
+.overlay-external:active{background:rgba(248,245,238,.12);}
+.overlay-external[hidden]{display:none;}
+.img-overlay.has-external .overlay-hint{padding-bottom:10px;}
+
+/* toast */
+#toast{
+  position:fixed; left:50%; bottom:calc(20px + env(safe-area-inset-bottom));
+  transform:translate(-50%, 14px); opacity:0; pointer-events:none;
+  background:var(--ink); color:var(--hanji);
+  padding:11px 18px; border-radius:999px; font-size:14px; font-weight:600;
+  box-shadow:0 10px 24px -10px rgba(0,0,0,.55);
+  transition:opacity .22s, transform .22s; z-index:95; max-width:calc(100vw - 36px); text-align:center;
+}
+#toast.show{opacity:1; transform:translate(-50%, 0);}
+
+/* ============================= wide (data-wide) ============================= */
+@media (min-width:760px){
+  .sheet{max-width:720px; padding:30px 34px calc(112px + env(safe-area-inset-bottom));}
+  .month-cols{grid-template-columns:1fr 1fr; gap:18px;}
+  .trait{grid-template-columns:170px 1fr; gap:16px; align-items:baseline;}
+  .danbi-hero, .save-block, .relay-block{max-width:520px;}
+  .btn-top-view, .input-card, .cta-input{max-width:470px;}
+}
+@media (max-width:400px){
+  .sheet{padding-left:15px; padding-right:15px;}
+  .unknown-btn{min-width:96px; font-size:13.5px;}
+  .relay-go{min-width:104px; padding:0 12px; font-size:15.5px;}
+}
+
+/* 물상론 카드 (mulsang.js) */
+.mulsang-card{margin:26px 0 8px; padding:20px 18px 14px; background:var(--paper); border:1px solid var(--gold-soft); border-radius:14px;}
+.mulsang-card[hidden]{display:none;}
+.ms-kicker{margin:0 0 4px; font-size:13px; font-weight:700; letter-spacing:.05em; color:var(--red-deep);}
+.ms-title{margin:0 0 6px; font-size:21px; line-height:1.4; color:var(--ink); word-break:keep-all;}
+.ms-sec{margin-top:16px; padding-top:12px; border-top:1px solid var(--gold-soft);}
+.ms-h{margin:0 0 8px; font-size:15px; color:var(--red-deep);}
+.ms-list{list-style:none; margin:0; padding:0;}
+.ms-list li{display:flex; gap:10px; margin:0 0 7px; line-height:1.6; font-size:15px; color:var(--ink);}
+.ms-k{flex:0 0 auto; min-width:4.6em; font-weight:700; color:var(--ink-3); font-size:13.5px; padding-top:1px;}
+.ms-v{word-break:keep-all;}
+.ms-hidden{margin:10px 0 0; padding:9px 12px; background:rgba(176,141,87,.12); border-radius:8px; font-size:14.5px; line-height:1.6; color:var(--ink);}
+.ms-chips{display:flex; flex-wrap:wrap; gap:8px;}
+.ms-chip{padding:5px 12px; border-radius:999px; border:1px solid var(--gold-soft); font-size:14.5px; color:var(--ink);}
+.ms-chip b{font-weight:800;}
+.ms-chip.is-zero{opacity:.55;}
+.ms-warm{border-color:#C4553A;} .ms-mid{border-color:#B08D57;} .ms-cool{border-color:#345B78;}
+.ms-note{margin:8px 0 0; font-size:13px; color:var(--ink-3);}
+.ms-swatches{display:flex; gap:6px; margin-top:8px;}
+.ms-sw{width:26px; height:10px; border-radius:5px; border:1px solid rgba(0,0,0,.12);}
+.ms-advice{margin:0 0 6px; font-size:15.5px; line-height:1.65; color:var(--ink); word-break:keep-all;}
+
+/* 3D 물상 카드 — 시네마틱 그림 히어로 */
+.mulsang-card{padding:18px 16px 16px;}
+.ms3-figure{max-width:470px; margin:2px auto 0; position:relative; line-height:0; border-radius:16px; overflow:hidden; background:#E9E3D6; border:1px solid var(--gold-soft); box-shadow:0 1px 0 rgba(255,255,255,.55) inset, 0 26px 44px -28px rgba(50,36,16,.7);}
+.ms3-img{display:block; width:100%; height:auto; aspect-ratio:1 / 1; object-fit:cover;}
+.ms3-meta{max-width:470px; margin:14px auto 0; text-align:center;}
+.ms3-stem{margin:0 0 2px; font-size:12.5px; font-weight:800; letter-spacing:.12em; color:var(--red-deep);}
+.ms3-title{margin:0 0 8px; font-family:var(--serif); font-size:22px; line-height:1.42; color:var(--ink); word-break:keep-all;}
+.ms3-hook{margin:0 0 2px; font-size:15.5px; font-weight:700; line-height:1.6; color:var(--ink); word-break:keep-all;}
+.ms3-chips{justify-content:center; margin-top:12px;}
+.ms3-note{margin:7px 0 0; font-size:12.5px; color:var(--ink-3);}
+.ms3-actions{max-width:470px; margin:16px auto 0; display:flex; flex-direction:column; gap:10px;}
+.ms3-save{min-height:56px;}
+.ms3-share{min-height:50px; font-size:15px;}
+.ms3-cta{max-width:470px; margin:16px auto 0; padding:16px 16px 15px; background:var(--paper); border:1px solid var(--gold-soft); border-left:4px solid var(--red); border-radius:var(--radius); box-shadow:0 1px 0 rgba(176,141,87,.2), 0 14px 26px -24px rgba(50,36,16,.5); text-align:center;}
+.ms3-cta-text{margin:0 0 12px; font-size:15.5px; font-weight:700; line-height:1.6; color:var(--ink); word-break:keep-all;}
+.ms3-cta-btn{display:flex; align-items:center; justify-content:center; width:100%; min-height:54px; padding:10px 16px; border-radius:var(--radius); background:var(--red); color:#FFFDF8; font-size:17px; font-weight:800; letter-spacing:.01em; line-height:1.35; text-decoration:none; text-align:center; word-break:keep-all; box-shadow:0 1px 0 rgba(255,255,255,.18) inset, 0 10px 18px -12px rgba(120,30,20,.7);}
+.ms3-cta-btn:active{transform:translateY(1px); background:var(--red-deep);}
+.ms3-details{max-width:470px; margin:18px auto 0; border-top:1px solid var(--gold-soft); padding-top:6px;}
+.ms3-sum{display:flex; align-items:center; gap:8px; min-height:46px; cursor:pointer; font-size:14px; font-weight:700; color:var(--ink-3); list-style:none; word-break:keep-all;}
+.ms3-sum::-webkit-details-marker{display:none;}
+.ms3-sum::before{content:"+"; font-weight:800; font-size:16px; color:var(--gold); line-height:1;}
+.ms3-details[open] .ms3-sum::before{content:"−";}
+.ms3-detail-body{padding:2px 0 4px;}
+.ms3-detail-body .ms3-sec:first-child{border-top:0; margin-top:0; padding-top:0;}
+</style>
+</head>
+<body>
+<div class="frame-line" aria-hidden="true"></div>
+<div class="sheet">
+
+  <!-- ===================== 1. 첫 화면 ===================== -->
+  <section id="stage-input" class="stage" aria-labelledby="hook">
+    <header class="masthead mini-head">
+      <span class="drop-logo" id="drop-logo" aria-hidden="true"></span>
+      <span class="seal seal-top" id="seal-top" role="img" aria-label="時雨 낙관"></span>
+      <span class="mh-name">단비 120</span>
+    </header>
+
+    <h1 class="hook" id="hook">생일 하나로,<br><span class="hl">내 단비</span>가 나와요</h1>
+    <p class="sub">120종 계절 단비 중 내 단비를 찾아 프사로 저장해 보세요.</p>
+    <p class="entry-badge">12.24 크리스마스이브 선공개 · 단비 120</p>
+
+    <button type="button" class="btn-top-view" id="top-view-btn">내 단비 보기</button>
+
+    <form class="input-card" id="birth-form" novalidate autocomplete="off">
+      <div class="field">
+        <label for="birth">생년월일</label>
+        <input id="birth" name="birth" type="text" inputmode="numeric" autocomplete="bday"
+               placeholder="예: 19920515" maxlength="10" enterkeyhint="done"
+               aria-describedby="birth-hint">
+        <p class="hint" id="birth-hint">8자리 숫자만 넣으시면 됩니다 (1900~2050년)</p>
+      </div>
+
+      <div class="field">
+        <span class="label" id="gender-label">성별</span>
+        <div class="seg" role="group" aria-labelledby="gender-label" id="gender-seg">
+          <button type="button" class="seg-btn is-on" data-gender="male" aria-pressed="true">남성</button>
+          <button type="button" class="seg-btn" data-gender="female" aria-pressed="false">여성</button>
+        </div>
+        <p class="hint">10년 흐름의 순행·역행이 성별에 따라 갈립니다</p>
+      </div>
+
+      <div class="field">
+        <span class="label" id="basis-label">달력</span>
+        <div class="seg" role="group" aria-labelledby="basis-label">
+          <button type="button" class="seg-btn is-on" data-basis="solar" aria-pressed="true">양력</button>
+          <button type="button" class="seg-btn" data-basis="lunar" aria-pressed="false">음력</button>
+        </div>
+        <label class="leap-wrap" id="leap-wrap" hidden for="leap">
+          <input type="checkbox" id="leap">
+          <span class="leap-box" aria-hidden="true"></span>
+          <span>윤달</span>
+          <span class="leap-sub">해당될 때만 선택</span>
+        </label>
+        <p class="hint" id="leap-hint" hidden></p>
+      </div>
+
+      <div class="field">
+        <label for="time">태어난 시간</label>
+        <div class="time-row">
+          <input type="time" id="time" step="60" aria-describedby="time-hint">
+          <button type="button" id="unknown-btn" class="unknown-btn" aria-pressed="false">출생시간 모름</button>
+        </div>
+        <p class="hint" id="time-hint">태어난 시계 시각 그대로 넣으시면 서머타임·옛 표준시·진태양시(경도·균시차)가 자동 보정됩니다</p>
+      </div>
+
+      <p class="privacy-note">이름·연락처는 받지 않습니다 · 입력값은 이 탭 밖으로 나가지 않습니다</p>
+      <p class="form-error" id="form-error" role="alert" hidden></p>
+      <button type="submit" class="btn-primary" id="go-btn">내 단비 보기</button>
+      <button type="button" class="btn-example" id="example-btn">예시로 먼저 보기<small>가상 인물 · 여성 · 양력 1992.05.15 09:30</small></button>
+    </form>
+
+    <div class="cta-block cta-input">
+      <p class="cta-label">더 깊은 풀이 · 정식 홈에서</p>
+      <a class="cta-btn cta-primary" href="https://siumyeongri.com/ko/">19쪽 정밀 마스터 리포트 보기 →</a>
+      <a class="cta-btn cta-secondary" href="https://siumyeongri.com/ko/">무료 만세력 계산기·상담 안내</a>
+      <p class="cta-note">※ 크리스마스 무료 이벤트: 19쪽 정밀 마스터 리포트 정가 15,000원 → 무료(0원) · 12/25~12/31 · 선착순 10명 한정 · 1인 1회 한정. 테스트 기간 무료로 보내드려요. 받아 보시고 편하게 후기 남겨주세요!</p>
+    </div>
+
+    <button type="button" class="btn-ghost share-url-btn" id="share-page-top">친구에게 이 링크 보내기</button>
+    <p class="small-note share-line" id="share-line-top" hidden></p>
+
+    <p class="foot-mark">時雨 · 시우명리 · siumyeongri.com/ko/mulsang</p>
+  </section>
+
+  <!-- ===================== 2. 결과 화면 (탑다운) ===================== -->
+  <section id="stage-result" class="stage" hidden aria-label="내 단비 결과">
+    <div class="result-top">
+      <span class="seal seal-top" id="seal-result" role="img" aria-label="時雨 낙관"></span>
+      <button type="button" class="link-btn" id="again-top">다른 생일 보기</button>
+    </div>
+
+    <!-- A. 내 단비 카드 미리보기 (최상단) -->
+    <section class="danbi-hero" aria-labelledby="danbi-name">
+      <div class="danbi-frame">
+        <canvas id="danbi-preview" width="1080" height="1350" role="img" aria-label="내 단비 카드 미리보기"></canvas>
+      </div>
+      <div class="danbi-meta">
+        <p class="danbi-no" id="danbi-no">NO. 000 / 120</p>
+        <h1 class="danbi-name" id="danbi-name"></h1>
+        <p class="danbi-mood" id="danbi-mood"></p>
+        <p class="danbi-hidden" id="danbi-hidden" hidden></p>
+        <div class="gender-luck">
+          <p class="gl-main" id="gl-main"></p>
+          <p class="gl-note">원국과 계절 물상은 남녀 같지만, 10년 대운의 흐름은 성별에 따라 순행·역행으로 달라집니다.</p>
+        </div>
+        <p class="birth-line" id="birth-line"></p>
+        <p class="small-note hour-unknown-note" id="hour-unknown-note" hidden></p>
+      </div>
+    </section>
+
+    <!-- B. 3층 저장 버튼 (프사 → 스토리 → 카드) -->
+    <section class="save-block" aria-labelledby="h-save">
+      <h2 class="block-title" id="h-save">내 단비 저장하기</h2>
+      <div class="save-btns">
+        <button type="button" class="btn-primary save-btn" id="save-pfp">
+          <span class="save-name">1:1 프사용 저장</span>
+          <span class="save-sub">1080×1080 · 원 안 글자 없는 프사</span>
+        </button>
+        <button type="button" class="btn-ghost save-btn" id="save-story">
+          <span class="save-name">9:16 스토리 저장</span>
+          <span class="save-sub">1080×1920 · “나는 …래, 너는 뭐 나와?”</span>
+        </button>
+        <button type="button" class="btn-ghost save-btn" id="save-feed">
+          <span class="save-name">4:5 피드 카드 저장</span>
+          <span class="save-sub">1080×1350 · NO. · 이름 · 한 줄 카피</span>
+        </button>
+      </div>
+      <p class="small-note save-note">저장이 안 되는 앱(인앱 브라우저)에서는 그림이 크게 열립니다 — 그림을 길게 눌러 ‘사진에 추가’를 골라 주세요. 아이폰은 ‘파일’ 앱에 저장돼요.</p>
+    </section>
+
+    <!-- C. 친구 번호 릴레이 (7,260조합) -->
+    <section class="relay-block" aria-labelledby="h-relay">
+      <h2 class="block-title" id="h-relay">친구 번호 릴레이</h2>
+      <p class="relay-lead">친구의 단비 번호를 넣으면 <b>너와 나의 계절 케미 한 줄</b>과 친구 카드가 나와요.<span class="relay-sub">번호는 001~120 · 점수 없음 · 저장되지 않아요</span></p>
+      <form class="relay-form" id="relay-form" novalidate>
+        <label class="relay-label" for="buddy-no">친구 번호 (001~120)</label>
+        <input id="buddy-no" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="3" placeholder="001~120"
+               autocomplete="off" enterkeyhint="done" aria-describedby="relay-hint">
+        <button type="submit" class="btn-primary relay-go" id="relay-btn">케미 보기</button>
+      </form>
+      <p class="relay-hint" id="relay-hint"><span id="best-match-hint">찰떡 단비 NO. 000 — 같은 결, 정반대 계절의 단비</span> <button type="button" class="chip-btn" id="best-match-btn">넣어 보기</button></p>
+      <p class="relay-error" id="relay-error" role="alert" hidden></p>
+
+      <div class="relay-result" id="relay-result" hidden>
+        <div class="danbi-frame buddy-frame">
+          <canvas id="buddy-preview" width="1080" height="1350" role="img" aria-label="친구 케미 카드 미리보기"></canvas>
+        </div>
+        <p class="relay-line" id="relay-line"></p>
+        <div class="relay-actions">
+          <button type="button" class="btn-primary" id="save-buddy">친구 카드 저장</button>
+          <button type="button" class="btn-ghost" id="copy-chem">한 줄 복사</button>
+        </div>
+        <button type="button" class="btn-ghost btn-ask" id="ask-friend">친구에게 물어보기 — “나는 …래, 너는 뭐 나와?” 복사</button>
+        <button type="button" class="link-btn" id="relay-reset" style="display:block;margin:4px auto 0;">다시 넣기</button>
+      </div>
+    </section>
+
+    <section class="mulsang-card" id="mulsang-card" aria-label="물상 카드" hidden>
+      <p class="ms-kicker">물상 · 내 사주의 그림</p>
+      <div id="mulsang-body"></div>
+    </section>
+
+    <!-- E. 더 보기 — 접힌 한지 패널 -->
+    <section class="more-block" aria-labelledby="h-more">
+      <h2 class="block-title" id="h-more">더 보기</h2>
+
+      <details class="acc" id="acc-trait">
+        <summary>기질 세 줄</summary>
+        <div class="acc-body">
+          <dl class="traits">
+            <div class="trait">
+              <dt>타고난 기운 <span class="trait-sub" id="trait-day-sub"></span></dt>
+              <dd id="trait-day"></dd>
+            </div>
+            <div class="trait">
+              <dt>태어난 계절 <span class="trait-sub" id="trait-season-sub"></span></dt>
+              <dd id="trait-season"></dd>
+            </div>
+            <div class="trait">
+              <dt>다섯 기운 균형 <span class="trait-sub" id="trait-balance-sub"></span></dt>
+              <dd id="trait-balance"></dd>
+            </div>
+          </dl>
+          <p class="el-title" id="el-title">보이는 글자 기준 다섯 기운 분포</p>
+          <div class="element-bar" id="element-bar" role="img" aria-label="다섯 기운 분포"></div>
+        </div>
+      </details>
+
+      <details class="acc" id="acc-balance">
+        <summary>여덟 글자 기운 균형</summary>
+        <div class="acc-body">
+          <div class="balance-chips" id="balance-chips" role="img" aria-label="여덟 글자 기운 균형"></div>
+          <div class="balance-bar" id="balance-bar" aria-hidden="true">
+            <span class="bb-seg bb-warm" id="bb-warm"></span>
+            <span class="bb-seg bb-mid" id="bb-mid"></span>
+            <span class="bb-seg bb-cool" id="bb-cool"></span>
+          </div>
+          <p class="balance-line" id="balance-line"></p>
+          <p class="small-note balance-legend" id="balance-legend">따뜻한 쪽은 불·나무·마른 흙, 차가운 쪽은 물·쇠·젖은 흙, 가운데 흙은 무토·기토입니다.</p>
+          <p class="small-note" id="balance-hour-note" hidden></p>
+        </div>
+      </details>
+
+      <details class="acc" id="acc-year">
+        <summary>2027 정미년 흐름</summary>
+        <div class="acc-body">
+          <div class="year-head">
+            <div class="year-glyph" aria-hidden="true"><span>丁</span><span>未</span></div>
+            <div>
+              <p class="year-label" id="year-label">2027 정미년 기상도</p>
+              <h3 class="year-keyword" id="year-keyword"></h3>
+            </div>
+          </div>
+          <ol class="year-lines" id="year-lines"></ol>
+          <div class="month-cols">
+            <div class="month-col">
+              <h3 class="month-h fast" id="fast-h">속도 낼 달 · 세 곳</h3>
+              <ul class="month-list" id="fast-list" aria-labelledby="fast-h"></ul>
+            </div>
+            <div class="month-col">
+              <h3 class="month-h rest" id="rest-h">쉬어갈 달 · 세 곳</h3>
+              <ul class="month-list" id="rest-list" aria-labelledby="rest-h"></ul>
+            </div>
+          </div>
+          <p class="small-note">달은 절기(입춘·경칩 등) 기준이라 양력 달 초입과 며칠 앞뒤로 걸칩니다. 달의 흐름은 자기 점검을 위한 참고입니다.</p>
+        </div>
+      </details>
+
+      <details class="acc" id="acc-hour" hidden>
+        <summary>시주 반전 한 줄</summary>
+        <div class="acc-body">
+          <p class="hour-main" id="hour-main"></p>
+          <ul class="hour-details" id="hour-details"></ul>
+        </div>
+      </details>
+    </section>
+
+    <!-- F-0. 이어 보기 · 오늘의 일진 (2026-12-24 양방향 연결) -->
+    <div class="cta-block" id="cta-iljin">
+      <p class="cta-label">이어 보기 · 오늘의 일진</p>
+      <a class="cta-btn cta-primary" id="to-iljin" href="../iljin/">오늘의 일진 · 애정운 바로 보기 →</a>
+      <p class="cta-note">방금 본 단비의 생일·성별 그대로 오늘의 일진과 내 격국·애정운·양념까지 이어서 봅니다. 생일을 다시 넣지 않습니다.</p>
+    </div>
+
+    <!-- F. 하단 CTA · 안내 -->
+    <div class="cta-block">
+      <p class="cta-label">더 깊은 풀이 · 정식 홈에서</p>
+      <a class="cta-btn cta-primary" href="https://siumyeongri.com/ko/">19쪽 정밀 마스터 리포트 보기 →</a>
+      <a class="cta-btn cta-secondary" href="https://siumyeongri.com/ko/">무료 만세력 계산기·상담 안내</a>
+      <p class="cta-note">※ 크리스마스 무료 이벤트: 19쪽 정밀 마스터 리포트 정가 15,000원 → 무료(0원) · 12/25~12/31 · 선착순 10명 한정 · 1인 1회 한정. 테스트 기간 무료로 보내드려요. 받아 보시고 편하게 후기 남겨주세요!</p>
+    </div>
+
+    <section class="trust" aria-label="풀이 기준">
+      <p class="trust-line">입춘·절기 분 단위와 한국 서머타임까지 천문 계산으로 세웠습니다 · 정통 명리 연구 시우명리</p>
+    </section>
+
+    <button type="button" class="btn-ghost share-url-btn" id="share-page">친구에게 이 링크 보내기</button>
+    <p class="small-note share-line" id="share-line" hidden></p>
+    <button type="button" class="btn-ghost btn-again" id="again-btn">다른 생일 보기</button>
+    <p class="small-note saved-note" id="saved-note">보기 전용 체험판입니다 — 입력한 생년월일과 친구 번호는 이 탭을 닫으면 사라집니다.</p>
+  </section>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+</div>
+
+<!-- 저장용 큰 그림 오버레이 (인앱 브라우저 폴백) -->
+<div class="img-overlay" id="img-overlay" hidden role="dialog" aria-modal="true" aria-label="저장할 그림 크게 보기">
+  <div class="overlay-bar">
+    <span class="overlay-title" id="overlay-title">저장할 그림</span>
+    <button type="button" class="overlay-close" id="overlay-close">닫기</button>
+  </div>
+  <div class="overlay-scroll"><img id="overlay-img" alt="저장할 단비 카드"></div>
+  <div class="overlay-actions">
+    <a class="overlay-save" id="overlay-save" href="#" download="danbi.png">사진에 저장</a>
+    <button type="button" class="overlay-share" id="overlay-share" hidden>공유하기</button>
+  </div>
+  <p class="overlay-hint" id="overlay-hint">‘사진에 저장’을 누르거나, 그림을 길게 눌러 ‘사진에 추가’(또는 ‘이미지 저장’)을 골라 주세요 · 스크린샷도 돼요</p>
+  <a class="overlay-external" id="overlay-external" href="#" hidden>외부 브라우저로 열기</a>
+</div>
+
+<script src="vsop-earth.js"></script>
+<script src="lunar-kr.js"></script>
+<script src="saju-engine.js"></script>
+<script src="season-data.js"></script>
+<script src="hidden-point.js"></script>
+<script src="danbi-data.js"></script>
+<script src="danbi-assets.js"></script>
+<script src="danbi-card.js"></script>
+<script src="mulsang-rules.js"></script>
+<script src="mulsang.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  var D = window.SEASON_DATA;
+  var DB = window.DANBI_DATA;
+  var DC = window.DanbiCard;
+  var $ = function (id) { return document.getElementById(id); };
+
+  /* 독립 배포 주소 — 공유 버튼의 기본 공유 URL (개인·앱 링크가 아니라 이 주소만 쓴다) */
+  var SHARE_URL = 'https://siumyeongri.com/ko/mulsang/';
+
+  /* ------------------------------------------------------------ 저장 키 (개별 키 · sessionStorage만) */
+  var K = {
+    solar: 'siuseason.solar',
+    time: 'siuseason.time',
+    unknown: 'siuseason.unknown',
+    basis: 'siuseason.basis',
+    lunar: 'siuseason.lunar',
+    leap: 'siuseason.leap',
+    gender: 'siuseason.gender'
+  };
+  /* 체험판은 보기 전용 — 브라우저 영구 저장소에는 쓰지 않고, 탭이 닫히면 사라지는 sessionStorage 만 쓴다. */
+  function lsGet(k) { try { return window.sessionStorage.getItem(k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { window.sessionStorage.setItem(k, v); } catch (e) {} }
+  function lsRemove(k) { try { window.sessionStorage.removeItem(k); } catch (e) {} }
+
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+
+  /* ------------------------------------------------------------ 낙관 (時雨) · 빗방울 로고 */
+  function sealSVG(size) {
+    return '<svg width="' + size + '" height="' + size + '" viewBox="0 0 64 64">' +
+      '<rect x="2" y="2" width="60" height="60" rx="7" fill="#A82E24"/>' +
+      '<rect x="6.6" y="6.6" width="50.8" height="50.8" rx="4" fill="none" stroke="#F8F5EE" stroke-opacity=".8" stroke-width="1.5"/>' +
+      '<text x="32" y="29" text-anchor="middle" font-family="Hahmlet, Noto Serif CJK KR, Batang, serif" font-weight="700" font-size="24" fill="#F8F5EE">時</text>' +
+      '<text x="32" y="54" text-anchor="middle" font-family="Hahmlet, Noto Serif CJK KR, Batang, serif" font-weight="700" font-size="24" fill="#F8F5EE">雨</text>' +
+      '</svg>';
+  }
+  function dropLogoSVG(size) {
+    return '<svg width="' + size + '" height="' + size + '" viewBox="-26 -28 52 56" aria-hidden="true">' +
+      '<path d="M0 -23 C 3 -13 14 -3 14 6 A 14 14 0 1 1 -14 6 C -14 -3 -3 -13 0 -23 Z" fill="none" stroke="#A82E24" stroke-width="3.4" stroke-linejoin="round"/>' +
+      '<path d="M -3 -2 L -5.5 8" stroke="#A82E24" stroke-width="3.2" stroke-linecap="round"/>' +
+      '</svg>';
+  }
+  function placeSeals() {
+    var top = $('seal-top'), res = $('seal-result'), logo = $('drop-logo');
+    if (top) top.innerHTML = sealSVG(40);
+    if (res) res.innerHTML = sealSVG(44);
+    if (logo) logo.innerHTML = dropLogoSVG(24);
+  }
+
+  /* ------------------------------------------------------------ 입력 화면 상태 */
+  var uiState = { basis: 'solar', unknown: false, gender: 'male' };
+
+  function setError(msg) {
+    var e = $('form-error');
+    if (!msg) { e.hidden = true; e.textContent = ''; return; }
+    e.textContent = msg; e.hidden = false;
+  }
+  function toast(msg) {
+    var t = $('toast');
+    t.textContent = msg; t.classList.add('show');
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function () { t.classList.remove('show'); }, 3200);
+  }
+
+  function parseDateDigits(raw) {
+    var dg = (raw || '').replace(/\D/g, '');
+    if (dg.length !== 8) return null;
+    var y = +dg.slice(0, 4), m = +dg.slice(4, 6), d = +dg.slice(6, 8);
+    if (y < 1900 || y > 2050 || m < 1 || m > 12 || d < 1 || d > 31) return null;
+    var dt = new Date(Date.UTC(y, m - 1, d));
+    if (dt.getUTCFullYear() !== y || dt.getUTCMonth() !== m - 1 || dt.getUTCDate() !== d) return null;
+    return { y: y, m: m, d: d };
+  }
+  function parseTimeStr(str) {
+    if (!/^\d{2}:\d{2}$/.test(str || '')) return null;
+    var h = +str.slice(0, 2), mi = +str.slice(3, 5);
+    if (h < 0 || h > 23 || mi < 0 || mi > 59) return null;
+    return { h: h, mi: mi };
+  }
+
+  function setBasis(b) {
+    uiState.basis = b;
+    var btns = document.querySelectorAll('.seg-btn[data-basis]');
+    for (var i = 0; i < btns.length; i++) {
+      var on = btns[i].getAttribute('data-basis') === b;
+      btns[i].classList.toggle('is-on', on);
+      btns[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+    $('leap-wrap').hidden = (b !== 'lunar');
+    if (b !== 'lunar') { $('leap').checked = false; $('leap-hint').hidden = true; }
+    else refreshLeapHint();
+  }
+  function refreshLeapHint() {
+    var hint = $('leap-hint');
+    if (uiState.basis !== 'lunar') { hint.hidden = true; return; }
+    var dd = parseDateDigits($('birth').value);
+    if (!dd) { hint.hidden = true; return; }
+    var lm = KoreanLunar.leapMonth(dd.y);
+    if (lm > 0) {
+      hint.textContent = '음력 ' + dd.y + '년의 윤달은 ' + lm + '월입니다.';
+    } else {
+      hint.textContent = '음력 ' + dd.y + '년에는 윤달이 없습니다.';
+      $('leap').checked = false;
+    }
+    hint.hidden = false;
+  }
+  function setGender(g) {
+    uiState.gender = (g === 'female') ? 'female' : 'male';
+    var btns = document.querySelectorAll('.seg-btn[data-gender]');
+    for (var i = 0; i < btns.length; i++) {
+      var on = btns[i].getAttribute('data-gender') === uiState.gender;
+      btns[i].classList.toggle('is-on', on);
+      btns[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+  }
+  function setUnknown(flag) {
+    uiState.unknown = !!flag;
+    var btn = $('unknown-btn');
+    btn.classList.toggle('is-on', uiState.unknown);
+    btn.setAttribute('aria-pressed', uiState.unknown ? 'true' : 'false');
+    $('time').disabled = uiState.unknown;
+    if (uiState.unknown) $('time').blur();
+  }
+
+  /* 서머타임이 시작된 날 시계가 건너뛴 구간(1948년 등 00:00→01:00, 1988년 02:00→03:00)을 찾는다. 표에 없으면 null. */
+  function dstGapTimes(y, m, d) {
+    var T = (window.Saju && Saju.KR_TZ_TABLE) || [];
+    function hm(min) { var q = new Date(min * 60000); return pad2(q.getUTCHours()) + ':' + pad2(q.getUTCMinutes()); }
+    for (var i = 1; i < T.length; i++) {
+      var prev = T[i - 1][1], next = T[i][1];
+      if (next <= prev) continue;
+      var tr = Date.parse(T[i][0] + ':00Z') / 60000;
+      var from = tr + prev, to = tr + next;
+      var fd = new Date(from * 60000);
+      if (fd.getUTCFullYear() === y && fd.getUTCMonth() + 1 === m && fd.getUTCDate() === d) {
+        return { from: hm(from), to: hm(to), before: hm(from - 1), after: hm(to) };
+      }
+    }
+    return null;
+  }
+
+  /* ------------------------------------------------------------ 결과 계산 */
+  function computeChart(st) {
+    var p = st.solar.split('-').map(Number);
+    var tt = (!st.unknown && st.time) ? parseTimeStr(st.time) : null;
+    return Saju.compute({
+      year: p[0], month: p[1], day: p[2],
+      hour: tt ? tt.h : 0, minute: tt ? tt.mi : 0,
+      hourUnknown: st.unknown || !tt,
+      gender: st.gender === 'female' ? 'female' : 'male',
+      tz: 9
+    });
+  }
+
+  var STEM_ORDER = ['甲', '乙', '丙', '丁', '戊', '己', '庚', '辛', '壬', '癸'];
+  var BRANCH_ORDER = ['寅', '卯', '辰', '巳', '午', '未', '申', '酉', '戌', '亥', '子', '丑'];
+  var STEM_KO = { '甲': '갑', '乙': '을', '丙': '병', '丁': '정', '戊': '무', '己': '기', '庚': '경', '辛': '신', '壬': '임', '癸': '계' };
+  var BRANCH_KO = { '子': '자', '丑': '축', '寅': '인', '卯': '묘', '辰': '진', '巳': '사', '午': '오', '未': '미', '申': '신', '酉': '유', '戌': '술', '亥': '해' };
+  var EL_KO = { wood: '나무', fire: '불', earth: '흙', metal: '쇠', water: '물' };
+  var EL_CHAR = { wood: '목', fire: '화', earth: '토', metal: '금', water: '수' };
+  var TERM_KO = { Sohan: '소한', Daehan: '대한', Ipchun: '입춘', Usu: '우수', Gyeongchip: '경칩', Chunbun: '춘분',
+    Cheongmyeong: '청명', Gogu: '곡우', Ipha: '입하', Soman: '소만', Mangjong: '망종', Haji: '하지',
+    Soseo: '소서', Daeseo: '대서', Ipchu: '입추', Cheoseo: '처서', Baengno: '백로', Chubun: '추분',
+    Hanro: '한로', Sanggang: '상강', Ipdong: '입동', Soseol: '소설', Daeseol: '대설', Dongji: '동지' };
+  var EL_COLOR = { wood: '#4d7a55', fire: '#b3442c', earth: '#8b6a3f', metal: '#7b8794', water: '#345b78' };
+  var GEN = { wood: 'fire', fire: 'earth', earth: 'metal', metal: 'water', water: 'wood' };
+  var CTL = { wood: 'earth', fire: 'metal', earth: 'water', metal: 'wood', water: 'fire' };
+
+  function balancePhrase(dmEl, mEl) {
+    if (dmEl === mEl) return '같은 기운이 힘을 보태는 균형';
+    if (GEN[dmEl] === mEl) return '재능을 밖으로 펼치는 균형';
+    if (CTL[dmEl] === mEl) return '현실 감각으로 결실을 챙기는 균형';
+    if (CTL[mEl] === dmEl) return '긴장감 속에서 힘을 발휘하는 균형';
+    return '배움과 돌봄으로 채워지는 균형';
+  }
+  function termKo(term) { return TERM_KO[term.roman] || term.roman; }
+  function fmtMD(dd) { return dd.month + '월 ' + dd.day + '일'; }
+  function clockStr(h, mi) { return pad2(h) + ':' + pad2(mi); }
+  function hourBranchIdx(h, mi) { return Math.floor(((h + mi / 60 + 1) % 24) / 2); }
+
+  /* 시주 경계·서머타임·서울표준시·절입 안내 목록 (v1.4 그대로) */
+  function boundaryInfo(chart, st) {
+    var inp = chart.input;
+    var res = { main: '', details: [], any: false };
+    if (inp.hourUnknown) {
+      if (chart.termOnBirthDay) {
+        var p = st.solar.split('-').map(Number);
+        var bA, bB;
+        try {
+          bA = Saju.compute({ year: p[0], month: p[1], day: p[2], hour: 0, minute: 0, hourUnknown: false, tz: 9 }).pillars.month.branchHan;
+          bB = Saju.compute({ year: p[0], month: p[1], day: p[2], hour: 23, minute: 59, hourUnknown: false, tz: 9 }).pillars.month.branchHan;
+        } catch (e) { bA = null; bB = null; }
+        if (bA && bB && bA !== bB) {
+          var td = chart.termOnBirthDay.date;
+          res.main = '출생시간을 모르면 이 날은 절기가 바뀌는 자리라, 계절의 기둥이 두 갈래로 갈릴 수 있습니다.';
+          res.details.push(fmtMD(td) + ' ' + termKo(chart.termOnBirthDay.term) + ' 절입이 ' + td.hour + '시 ' + td.minute + '분경이었습니다.');
+          res.details.push('절입 전이면 ' + BRANCH_KO[bA] + '월(' + D.branches[bA].name + '), 후이면 ' + BRANCH_KO[bB] + '월(' + D.branches[bB].name + ')입니다. 지금 그림은 정오 기준으로 그렸습니다.');
+          res.any = true;
+        }
+      }
+      return res.any ? res : null;
+    }
+
+    var h = inp.hour, mi = inp.minute;
+    var stdH = h, stdMi = mi;
+    var dstStatus = chart.dst && chart.dst.status;
+    if (dstStatus && dstStatus !== 'none' && chart.dst.standard) {
+      var sp = chart.dst.standard.split(':');
+      stdH = +sp[0]; stdMi = +sp[1];
+    }
+    var tcx = chart.timeCorrection;
+    if (tcx && tcx.status === 'applied' && tcx.basis !== 'none' && tcx.corrected) {
+      var cp = tcx.corrected.split(':');
+      stdH = +cp[0]; stdMi = +cp[1];
+    }
+    var clock = clockStr(h, mi);
+
+    if (tcx && tcx.status === 'applied' && tcx.basis !== 'none') {
+      var tcxDayD = (tcx.correctedDate && tcx.correctedDate !== st.solar) ? tcx.correctedDate + ' ' : '';
+      res.details.push('시계 ' + clock + ' → 서울 진태양시 ' + tcxDayD + tcx.corrected + ' 기준으로 세웠습니다(경도 ' + tcx.lonMin + '분, 균시차 ' + tcx.eotMin + '분).');
+      res.any = true;
+    }
+    if (dstStatus === 'applied') {
+      res.details.push('그때는 서머타임이었습니다. 시계 ' + clock + ' → 표준시 ' + chart.dst.standard + ' 기준으로 세웠습니다.');
+      res.any = true;
+    } else if (dstStatus === 'ambiguous') {
+      res.details.push('서머타임이 끝나는 날의 이 시각은 시계에 두 번 나옵니다. 먼저 나온 쪽(서머타임)으로 보고 표준시 ' + chart.dst.standard + ' 기준으로 세웠습니다.');
+      res.any = true;
+    }
+
+    var yS = st.solar, y = +yS.slice(0, 4);
+    var mdNum = +st.solar.slice(5, 7) * 100 + +st.solar.slice(8, 10);
+    var std8430 = false;
+    if (y === 1954 && mdNum >= 321) std8430 = true;
+    if (y >= 1955 && y <= 1960) std8430 = true;
+    if (y === 1961 && mdNum <= 809) std8430 = true;
+    if (std8430) {
+      res.details.push('서울 표준시가 UTC+8:30이던 시기(1954~1961)에 태어나셨습니다. 그때 시계를 자동으로 되돌려 세웠습니다.');
+      res.any = true;
+    }
+
+    var t = stdH * 60 + stdMi;
+    var best = null;
+    for (var k = 0; k < 12; k++) {
+      var b = 60 * (2 * k + 1);
+      for (var w = -1; w <= 1; w++) {
+        var bb = b + w * 1440;
+        var d = t - bb;
+        if (best === null || Math.abs(d) < Math.abs(best.d)) best = { d: d, b: bb };
+      }
+    }
+    if (best && Math.abs(best.d) <= 30) {
+      var hb = hourBranchIdx(stdH, stdMi);
+      var alt = best.d < 0 ? (hb + 1) % 12 : (hb - 1 + 12) % 12;
+      var hStyle = function (i) {
+        var st2 = (23 + i * 2) % 24, en = (st2 + 2) % 24;
+        return BRANCH_KO[Saju.BRANCHES[i].han] + '시(' + (st2 === 0 ? 24 : st2) + '~' + (en === 0 ? 24 : en) + '시)';
+      };
+      var bHour = ((best.b % 1440) + 1440) % 1440 / 60;
+      var mins = Math.abs(best.d);
+      res.main = '시주 경계에 가까워 태어난 몇 분 차이로 나머지 두 기둥의 결말이 크게 달라질 수 있습니다.';
+      res.details.push('태어난 시계 시각 ' + clock + (dstStatus && dstStatus !== 'none' ? ' (표준시 ' + clockStr(stdH, stdMi) + ')' : '') +
+        ' — 시주 경계 ' + pad2(bHour) + '시까지 ' + mins + '분. 지금은 ' + hStyle(hb) +
+        (best.d < 0 ? ', 경계를 지나면 ' : ', 경계 앞은 ') + hStyle(alt) + '입니다.');
+      res.any = true;
+    }
+
+    if (chart.termOnBirthDay) {
+      var diffMin = Math.abs(chart.julianDayUT - chart.termOnBirthDay.jd) * 1440;
+      if (diffMin <= 30) {
+        var td2 = chart.termOnBirthDay.date;
+        if (!res.main) res.main = '절입 시각에 가까워 태어난 몇 분 차이로 계절의 기둥이 달라질 수 있습니다.';
+        res.details.push('태어난 날 ' + termKo(chart.termOnBirthDay.term) + ' 절입이 ' + td2.hour + '시 ' + td2.minute + '분경이었습니다 — ' + Math.round(diffMin) + '분 차이.');
+        res.any = true;
+      }
+    }
+    return res.any ? res : null;
+  }
+
+  /* ------------------------------------------------------------ 단비 결과 객체 */
+  var state = { result: null, chart: null, st: null, buddy: null, saving: false, overlayUrl: null, overlayFile: null, mulsang: null, msSaving: false };
+
+  function rowToResult(no) {
+    var row = DB.rows[no - 1];
+    return {
+      no: row.no, stem: row.stem, branch: row.branch, element: row.element, color: row.color,
+      titleKr: row.titleKr, moodKr: row.moodKr, titleEn: row.titleEn, moodEn: row.moodEn,
+      bestNo: row.bestNo, bestLine: row.bestLine, hidden: null
+    };
+  }
+
+  function buildResult(chart, st) {
+    var dm = chart.pillars.day.stemHan;
+    var mb = chart.pillars.month.branchHan;
+    var s = STEM_ORDER.indexOf(dm), b = BRANCH_ORDER.indexOf(mb);
+    if (s < 0 || b < 0) throw new Error('pillar');
+    var no = s * 12 + b + 1;
+    var res = rowToResult(no);
+    var hp = HIDDEN_POINT.detect(chart);
+    var icon = hp.matched ? DC.iconForHidden(hp.name) : null;
+    res.hidden = (hp.matched && icon) ? { key: hp.key, name: hp.name, icon: icon } : null;
+    res.hp = hp;
+    res.genderLabel = (st.gender === 'female') ? '여성' : '남성';
+    res.luckForward = !!(chart.luck && chart.luck.forward);
+    res.luckDir = res.luckForward ? '대운 순행' : '대운 역행';
+    res.dm = dm; res.mb = mb;
+    return res;
+  }
+
+  function safeBalLine(s) {
+    return String(s == null ? '' : s).replace(/일간·계절/g, '타고난 기운과 계절').replace(/일간/g, '타고난 기운').replace(/월지/g, '계절');
+  }
+
+  /* ------------------------------------------------------------ 결과 화면 그리기 */
+  function renderResult(st, chart) {
+    var res = buildResult(chart, st);
+    var dm = res.dm, mb = res.mb;
+    var stem = D.stems[dm], branch = D.branches[mb];
+    var scene = D.scenes[dm][mb];
+    var y27 = D.y2027[dm];
+    var hp = res.hp;
+
+    state.result = res; state.chart = chart; state.st = st; state.buddy = null;
+
+    /* A. 미리보기 메타 */
+    $('danbi-no').textContent = 'NO. ' + DC.pad3(res.no) + ' / 120';
+    $('danbi-name').textContent = res.titleKr;
+    $('danbi-mood').textContent = res.moodKr;
+    if (res.hidden) {
+      $('danbi-hidden').innerHTML = '숨은 물상 소품 · <b>' + res.hidden.name + '</b>';
+      $('danbi-hidden').hidden = false;
+    } else {
+      $('danbi-hidden').hidden = true; $('danbi-hidden').textContent = '';
+    }
+    $('gl-main').textContent = res.genderLabel + ' · ' + res.luckDir;
+
+    /* 생년월일·시각 확인 줄 */
+    var inp = chart.input;
+    var solarY = inp.year, solarM = inp.month, solarD = inp.day;
+    var parts = [];
+    if (st.basis === 'lunar' && st.lunar) {
+      var lp = st.lunar.split('-').map(Number);
+      parts.push('<b>음력 ' + lp[0] + '년 ' + lp[1] + '월 ' + lp[2] + '일' + (st.leap ? ' (윤달)' : '') + '</b> → 양력 ' + solarY + '년 ' + solarM + '월 ' + solarD + '일');
+    } else {
+      parts.push('<b>양력 ' + solarY + '년 ' + solarM + '월 ' + solarD + '일</b>');
+      var lunar = KoreanLunar.solarToLunar(solarY, solarM, solarD);
+      if (lunar) parts.push('음력 ' + lunar.year + '년 ' + (lunar.leap ? '윤' : '') + lunar.month + '월 ' + lunar.day + '일');
+    }
+    if (st.unknown) {
+      parts.push('출생시간 모름');
+    } else {
+      parts.push('<b>' + clockStr(inp.hour, inp.minute) + '</b>');
+      if (chart.timeCorrection && chart.timeCorrection.status === 'applied' && chart.timeCorrection.basis !== 'none') {
+        var tcxB = chart.timeCorrection;
+        var tcxDay = (tcxB.correctedDate && tcxB.correctedDate !== st.solar) ? tcxB.correctedDate + ' ' : '';
+        parts.push('진태양시 ' + tcxDay + tcxB.corrected);
+      }
+      if (chart.dst && chart.dst.status === 'applied') parts.push('서머타임 보정 → 표준시 ' + chart.dst.standard);
+      else if (chart.dst && chart.dst.status === 'ambiguous') parts.push('서머타임 종료일 — 표준시 ' + chart.dst.standard + ' 기준');
+    }
+    $('birth-line').innerHTML = parts.join(' · ');
+
+    var un = $('hour-unknown-note');
+    if (st.unknown) {
+      un.textContent = '태어난 시간 없이 생년월일만으로 본 계절이라, 실제 시간에 따라 세부 기운은 달라질 수 있습니다. 연·월·일 세 기둥으로 그렸고, 타고난 기운과 계절 그림은 시간을 몰라도 같습니다.';
+      un.hidden = false;
+    } else { un.hidden = true; un.textContent = ''; }
+
+    /* 기질 세 줄 */
+    $('trait-day-sub').textContent = STEM_KO[dm] + EL_CHAR[stem.element] + ' · ' + stem.name;
+    $('trait-season-sub').textContent = BRANCH_KO[mb] + '월 · ' + branch.name;
+    $('trait-balance-sub').textContent = balancePhrase(stem.element, branch.element);
+    $('trait-day').textContent = scene.lines[0];
+    $('trait-season').textContent = scene.lines[1];
+    $('trait-balance').textContent = scene.lines[2];
+
+    /* 다섯 기운 분포 (보이는 글자 기준) */
+    var vis = chart.elements.visible;
+    var order = ['wood', 'fire', 'earth', 'metal', 'water'];
+    var bar = $('element-bar'), aria = [], html = '';
+    for (var i = 0; i < order.length; i++) {
+      var el = order[i], n = vis[el];
+      aria.push(EL_KO[el] + ' ' + n);
+      html += '<span class="el-chip' + (n === 0 ? ' is-zero' : '') + '">' +
+        '<span class="el-dot" style="background:' + EL_COLOR[el] + '"></span>' + EL_KO[el] + ' <b>' + n + '</b></span>';
+    }
+    bar.innerHTML = html;
+    bar.setAttribute('aria-label', '보이는 글자 기준 다섯 기운 분포: ' + aria.join(', '));
+    $('el-title').textContent = '보이는 글자 기준 다섯 기운 분포 · ' + (st.unknown ? '세 기둥 6자' : '네 기둥 8자');
+
+    /* 여덟 글자 기운 균형 */
+    var bal = hp.balance;
+    var balItems = [
+      ['따뜻한 기운', bal.warm, '#C4553A'],
+      ['가운데 흙', bal.mid, '#B08D57'],
+      ['차가운 기운', bal.cool, '#345B78']
+    ];
+    $('balance-chips').innerHTML = balItems.map(function (c) {
+      return '<span class="el-chip' + (c[1] === 0 ? ' is-zero' : '') + '"><span class="el-dot" style="background:' + c[2] + '"></span>' + c[0] + ' <b>' + c[1] + '</b></span>';
+    }).join('');
+    $('balance-chips').setAttribute('aria-label', (bal.total === 8 ? '여덟 글자' : '여섯 글자') + ' 기준 — 따뜻한 기운 ' + bal.warm + ', 가운데 흙 ' + bal.mid + ', 차가운 기운 ' + bal.cool);
+    $('bb-warm').style.width = (bal.warm / bal.total * 100) + '%';
+    $('bb-mid').style.width = (bal.mid / bal.total * 100) + '%';
+    $('bb-cool').style.width = (bal.cool / bal.total * 100) + '%';
+    $('balance-line').innerHTML = safeBalLine(hp.balanceLine);
+    if (hp.hourUnknown) { $('balance-hour-note').textContent = hp.balanceHourNote; $('balance-hour-note').hidden = false; }
+    else { $('balance-hour-note').hidden = true; $('balance-hour-note').textContent = ''; }
+
+    /* 2027 정미년 흐름 */
+    $('year-keyword').textContent = y27.keyword;
+    $('year-lines').innerHTML = y27.lines.map(function (s) { return '<li>' + s + '</li>'; }).join('');
+    function monthItem(arr) {
+      return arr.map(function (it) {
+        var m = it[0], txt = it[1];
+        var pieces = txt.split(' — ');
+        var gj = pieces[0] || '', why = pieces[1] || '';
+        var gg = gj.split(' · ');
+        var gjMain = gg[0] || gj, gods = gg[1] || '';
+        return '<li class="month-item">' +
+          '<span class="month-num">' + m + '월</span>' +
+          '<span class="month-body">' +
+            '<span class="month-gj">' + gjMain + (gods ? '<em>' + gods + '</em>' : '') + '</span>' +
+            '<span class="month-why">' + why + '</span>' +
+          '</span>' +
+        '</li>';
+      }).join('');
+    }
+    $('fast-list').innerHTML = monthItem(y27.fast);
+    $('rest-list').innerHTML = monthItem(y27.rest);
+
+    /* 시주 반전 한 줄 */
+    var hb = boundaryInfo(chart, st);
+    var accHour = $('acc-hour');
+    if (hb) {
+      $('hour-main').textContent = hb.main || '';
+      $('hour-main').hidden = !hb.main;
+      $('hour-details').innerHTML = hb.details.map(function (d) { return '<li>' + d + '</li>'; }).join('');
+      accHour.hidden = false;
+    } else {
+      accHour.hidden = true; accHour.open = false;
+    }
+
+    /* 더 보기 패널은 기본으로 접어 둔다 */
+    ['acc-trait', 'acc-balance', 'acc-year'].forEach(function (id) { var d = $(id); if (d) d.open = false; });
+
+    /* 친구 번호 릴레이 초기화 */
+    resetRelay(true);
+    $('best-match-hint').textContent = '찰떡 단비 NO. ' + DC.pad3(res.bestNo) + ' — 같은 결, 정반대 계절의 단비';
+    $('best-match-btn').setAttribute('data-no', DC.pad3(res.bestNo));
+
+    /* 미리보기 그림 (4:5 피드 카드) — Canvas 실측 */
+    try { $('danbi-preview').setAttribute('aria-label', '내 단비 카드 미리보기 — NO. ' + DC.pad3(res.no) + ' ' + res.titleKr); } catch (e) {}
+    DC.drawDanbi($('danbi-preview'), res, 'feed', {}).catch(function () {});
+
+    $('saved-note').hidden = false;
+
+    /* Mulsang card — additive; any failure leaves the existing result untouched */
+    try {
+      var msBox = $('mulsang-card'), msBody = $('mulsang-body');
+      if (msBox && msBody && window.MULSANG) {
+        state.mulsang = MULSANG.renderCard(msBody, MULSANG.analyze(MULSANG.fromChart(chart)), 'ko', { imgDir: 'assets/mulsang/' });
+        msBox.hidden = false;
+      }
+    } catch (e) { state.mulsang = null; var msFail = $('mulsang-card'); if (msFail) msFail.hidden = true; }
+  }
+
+  function saveState(st) {
+    lsSet(K.solar, st.solar);
+    lsSet(K.time, st.time || '');
+    lsSet(K.unknown, st.unknown ? '1' : '0');
+    lsSet(K.basis, st.basis);
+    lsSet(K.lunar, st.lunar || '');
+    lsSet(K.leap, st.leap ? '1' : '0');
+    lsSet(K.gender, st.gender === 'female' ? 'female' : 'male');
+  }
+  function clearSaved() { Object.keys(K).forEach(function (k) { lsRemove(K[k]); }); }
+
+  function showInputStage() {
+    $('stage-result').hidden = true;
+    $('stage-input').hidden = false;
+  }
+  function showResultStage() {
+    $('stage-input').hidden = true;
+    var r = $('stage-result');
+    r.hidden = false;
+    r.style.animation = 'none';
+    void r.offsetWidth;
+    r.style.animation = '';
+  }
+
+  /* ------------------------------------------------------------ 폼 흐름 */
+  function submitBirth(ev) {
+    if (ev) ev.preventDefault();
+    setError('');
+    var dd = parseDateDigits($('birth').value);
+    if (!dd) {
+      setError('생년월일 8자리를 정확히 넣어 주세요. 예: 1992-05-15 (1900~2050년)');
+      $('birth').focus();
+      return;
+    }
+    var basis = uiState.basis;
+    var leap = basis === 'lunar' && $('leap').checked;
+    var sy, sm, sd;
+    if (basis === 'lunar') {
+      var lm = KoreanLunar.leapMonth(dd.y);
+      if (leap) {
+        if (lm === 0) { setError('음력 ' + dd.y + '년에는 윤달이 없습니다. 윤달 표시를 풀어 주세요.'); return; }
+        if (dd.m !== lm) { setError('음력 ' + dd.y + '년의 윤달은 ' + lm + '월입니다. 달을 확인해 주세요.'); return; }
+      }
+      var sol = KoreanLunar.lunarToSolar(dd.y, dd.m, dd.d, leap);
+      if (!sol) { setError('음력 날짜를 확인해 주세요 — 그 달에 없는 날짜입니다.'); return; }
+      sy = sol.year; sm = sol.month; sd = sol.day;
+    } else { sy = dd.y; sm = dd.m; sd = dd.d; }
+
+    var unknown = uiState.unknown;
+    var tt = null;
+    if (!unknown) {
+      tt = parseTimeStr($('time').value);
+      if (!tt) { setError("태어난 시간을 넣거나 '출생시간 모름'을 눌러 주세요."); $('time').focus(); return; }
+    }
+
+    var st = {
+      solar: sy + '-' + pad2(sm) + '-' + pad2(sd),
+      time: unknown ? '' : clockStr(tt.h, tt.mi),
+      unknown: unknown, basis: basis, leap: leap, gender: uiState.gender,
+      lunar: basis === 'lunar' ? (dd.y + '-' + pad2(dd.m) + '-' + pad2(dd.d)) : ''
+    };
+
+    var chart;
+    try { chart = computeChart(st); }
+    catch (err) {
+      if (err && err.code === 'DST_NONEXISTENT') {
+        var gp = st.solar.split('-').map(Number);
+        var gap = dstGapTimes(gp[0], gp[1], gp[2]);
+        setError(gap
+          ? '그날 그 시각은 시계에 없습니다. 그날은 시계가 ' + gap.from + '에서 ' + gap.to + '로 건너뛴 날입니다. 시각을 다시 확인하시거나, 전환 직전(' + gap.before + ')이나 직후(' + gap.after + ') 시각으로 넣어 보세요.'
+          : '그날 그 시각은 시계에 없던 시간입니다. 시각을 다시 확인하시거나, 전환 직전이나 직후 시각으로 넣어 보세요.');
+        $('time').focus(); return;
+      }
+      setError('계산 중 문제가 생겼습니다. 생년월일과 시간을 다시 확인해 주세요.');
+      return;
+    }
+
+    saveState(st);
+    renderResult(st, chart);
+    showResultStage();
+    window.scrollTo(0, 0);
+  }
+
+  function resetFlow() {
+    clearSaved();
+    $('birth').value = '';
+    $('time').value = '';
+    $('leap').checked = false;
+    setBasis('solar'); setGender('male'); setUnknown(false);
+    setError('');
+    resetRelay(true);
+    showInputStage();
+    window.scrollTo(0, 0);
+    setTimeout(function () { try { $('birth').focus(); } catch (e) {} }, 60);
+  }
+
+  function readSavedState() {
+    var solar = lsGet(K.solar);
+    if (!solar || !/^\d{4}-\d{2}-\d{2}$/.test(solar)) return null;
+    var p = solar.split('-').map(Number);
+    var dt = new Date(Date.UTC(p[0], p[1] - 1, p[2]));
+    if (dt.getUTCFullYear() !== p[0] || dt.getUTCMonth() !== p[1] - 1 || dt.getUTCDate() !== p[2]) return null;
+    if (p[0] < 1900 || p[0] > 2050) return null;
+    var unknown = lsGet(K.unknown) === '1';
+    var time = lsGet(K.time) || '';
+    if (!unknown && !parseTimeStr(time)) return null;
+    return {
+      solar: solar, time: unknown ? '' : time, unknown: unknown,
+      basis: lsGet(K.basis) === 'lunar' ? 'lunar' : 'solar',
+      leap: lsGet(K.leap) === '1',
+      gender: lsGet(K.gender) === 'female' ? 'female' : 'male',
+      lunar: lsGet(K.lunar) || ''
+    };
+  }
+
+  /* ------------------------------------------------------------ 텍스트 복사 (앱 웹뷰에 클립보드 API 없음) */
+  function copyText(text, okMsg, fallbackEl) {
+    var ok = false;
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.top = '0'; ta.style.left = '0';
+      ta.style.width = '1px'; ta.style.height = '1px';
+      ta.style.opacity = '0'; ta.style.border = '0'; ta.style.padding = '0';
+      document.body.appendChild(ta);
+      ta.focus(); ta.select();
+      ta.setSelectionRange(0, text.length);
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+    } catch (e) { ok = false; }
+    if (ok) { toast(okMsg || '복사했어요'); return true; }
+    if (fallbackEl) {
+      try {
+        var range = document.createRange();
+        range.selectNodeContents(fallbackEl);
+        var sel = window.getSelection();
+        sel.removeAllRanges();
+        sel.addRange(range);
+      } catch (e2) {}
+    }
+    toast('문장을 길게 눌러 복사해 주세요');
+    return false;
+  }
+
+  /* ------------------------------------------------------------ 저장 (PNG · Web Share · 인앱 폴백) */
+  var OVERLAY_HINT_NORMAL = '‘사진에 저장’을 누르거나, 그림을 길게 눌러 ‘사진에 추가’(또는 ‘이미지 저장’)을 골라 주세요 · 스크린샷도 돼요';
+  var OVERLAY_HINT_INAPP_KAKAO = '카카오톡 안에서는 버튼 저장이 제한돼요. 그림을 꾹 눌러 ‘이미지 저장’을 누르시거나, 아래 ‘외부 브라우저로 열기’를 이용해 주세요. (스크린샷도 가능)';
+  var OVERLAY_HINT_INAPP_OTHER = '인앱 브라우저 안에서는 버튼 저장이 제한돼요. 그림을 꾹 눌러 ‘이미지 저장’을 누르시거나 스크린샷으로 저장해 주세요.';
+
+  function isKakaoTalk() {
+    return /KAKAOTALK/i.test(navigator.userAgent || '');
+  }
+  function isInAppWebView() {
+    var ua = (navigator.userAgent || '');
+    return /KAKAOTALK|Instagram|FBAN|FBAV|FB_IAB|Line\/|NAVER\(inapp|DaumApps|EverytimeApp|Snapchat|TikTok|; wv\)/i.test(ua);
+  }
+  /* 인앱 웹뷰에서 <a download> 대신 파일 공유 시트가 가능한지 — 가능하면 바로 공유 */
+  function shareFileInApp(file) {
+    if (!file || !navigator.canShare || !navigator.share) return false;
+    var can = false;
+    try { can = navigator.canShare({ files: [file] }); } catch (e) { can = false; }
+    if (!can) return false;
+    navigator.share({ files: [file], title: file.name || 'danbi.png' }).then(function () {
+      toast('공유 시트를 열었어요 — ‘사진에 저장’을 골라 주세요');
+    }).catch(function (err) {
+      if (err && err.name === 'AbortError') return;
+      toast(isKakaoTalk() ? '그림을 꾹 눌러 저장하거나 아래 ‘외부 브라우저로 열기’를 눌러 주세요' : '그림을 꾹 눌러 저장하거나 스크린샷으로 저장해 주세요');
+    });
+    return true;
+  }
+
+  function openOverlay(imgUrl, title, blobUrl, file) {
+    state.overlayUrl = blobUrl || null;      /* 닫을 때 revoke할 blob URL */
+    state.overlayFile = file || null;
+    $('overlay-img').src = imgUrl;           /* data:image/png — 길게 눌러 저장·스크린샷 */
+    $('overlay-title').textContent = title || '저장할 그림';
+    var a = $('overlay-save');
+    a.href = blobUrl || imgUrl;              /* 피클 앱: <a download> blob:/data: → 공유 시트 */
+    a.setAttribute('download', title || 'danbi.png');
+    var sh = $('overlay-share');
+    var canSh = false;
+    if (file && navigator.canShare && navigator.share) {
+      try { canSh = navigator.canShare({ files: [file] }); } catch (e) { canSh = false; }
+    }
+    sh.hidden = !canSh;
+    /* 인앱 웹뷰(카카오톡 등): <a download>가 막히므로 저장 버튼을 JS로 가로채고 안내를 바꾼다 */
+    var inApp = isInAppWebView(), kakao = isKakaoTalk();
+    var ov = $('img-overlay');
+    ov.classList.toggle('has-external', kakao && inApp);
+    var hint = $('overlay-hint');
+    if (hint) hint.textContent = inApp ? (kakao ? OVERLAY_HINT_INAPP_KAKAO : OVERLAY_HINT_INAPP_OTHER) : OVERLAY_HINT_NORMAL;
+    var ext = $('overlay-external');
+    if (ext) {
+      ext.hidden = !(kakao && inApp);
+      if (kakao && inApp) ext.setAttribute('href', 'kakaotalk://web/openExternal?url=' + encodeURIComponent(location.href));
+    }
+    ov.hidden = false;
+    document.body.classList.add('overlay-open');
+  }
+  function closeOverlay() {
+    $('img-overlay').hidden = true;
+    document.body.classList.remove('overlay-open');
+    $('overlay-img').removeAttribute('src');
+    state.overlayFile = null;
+    if (state.overlayUrl) { try { URL.revokeObjectURL(state.overlayUrl); } catch (e) {} state.overlayUrl = null; }
+  }
+  function blobToDataURL(blob) {
+    return new Promise(function (resolve, reject) {
+      try {
+        var fr = new FileReader();
+        fr.onload = function () { resolve(String(fr.result || '')); };
+        fr.onerror = function () { reject(fr.error || new Error('FileReader error')); };
+        fr.readAsDataURL(blob);
+      } catch (e) { reject(e); }
+    });
+  }
+
+  function saveTrack(track, optsB) {
+    if (!state.result || state.saving) return;
+    state.saving = true;
+    var res = state.result;
+    var fullOpts = optsB || {};
+    DC.exportDanbiBlob(res, track, fullOpts).then(function (blob) {
+      var fname = DC.filenameFor(track, res.no, (fullOpts.buddy && fullOpts.buddy.no) || res.no);
+      return blobToDataURL(blob).then(function (dataUrl) {
+        var blobUrl = null;
+        try { blobUrl = URL.createObjectURL(blob); } catch (e) { blobUrl = null; }
+        var file = null;
+        try { file = new File([blob], fname, { type: 'image/png' }); } catch (e) { file = null; }
+
+        /* ① 파일 공유를 지원하는 기기(Android Chrome 등)에서는 공유 시트를 바로 */
+        if (file && navigator.canShare && navigator.share) {
+          var can = false;
+          try { can = navigator.canShare({ files: [file] }); } catch (e) { can = false; }
+          if (can) {
+            state.saving = false;
+            navigator.share({ files: [file], title: fname }).then(function () {
+              toast('공유 시트를 열었어요 — ‘사진에 저장’을 골라 주세요');
+              if (blobUrl) setTimeout(function () { try { URL.revokeObjectURL(blobUrl); } catch (e) {} }, 30000);
+            }).catch(function (err) {
+              if (err && err.name === 'AbortError') { if (blobUrl) { try { URL.revokeObjectURL(blobUrl); } catch (e) {} } return; }
+              openOverlay(dataUrl, fname, blobUrl, file);
+            });
+            return;
+          }
+        }
+        /* ② 피클 앱(Android·iOS 웹뷰) 포함 모든 기기: 결과 모달을 바로 연다
+              — 큰 그림(길게 눌러 저장·스크린샷) + ‘사진에 저장’(<a download>) + 공유 버튼 */
+        openOverlay(dataUrl, fname, blobUrl, file);
+        state.saving = false;
+      });
+    }).catch(function (err) {
+      try { console.warn('[danbi save]', (err && err.message) ? err.message : err); } catch (e) {}
+      toast('저장을 준비하다 문제가 생겼어요. 한 번 더 눌러 주세요.');
+      state.saving = false;
+    });
+  }
+
+  /* ------------------------------------------------------------ 3D 물상 그림 저장 (동일 출처 JPEG → 공유 시트 / 오버레이) */
+  function saveMulsangImage() {
+    var m = state.mulsang;
+    if (!m || !m.img || state.msSaving) return;
+    state.msSaving = true;
+    var src = 'assets/mulsang/' + m.img, fname = m.img;
+    function done() { state.msSaving = false; }
+    fetch(src, { cache: 'force-cache' }).then(function (res) {
+      if (!res.ok) throw new Error('img http ' + res.status);
+      return res.blob();
+    }).then(function (blob) {
+      if (!blob.type || blob.type.indexOf('image/') !== 0) blob = new Blob([blob], { type: 'image/jpeg' });
+      return blobToDataURL(blob).then(function (dataUrl) {
+        var blobUrl = null;
+        try { blobUrl = URL.createObjectURL(blob); } catch (e) { blobUrl = null; }
+        var file = null;
+        try { file = new File([blob], fname, { type: blob.type || 'image/jpeg' }); } catch (e) { file = null; }
+        /* ① 파일 공유를 지원하는 기기(Android Chrome 등)에서는 공유 시트를 바로 */
+        if (file && navigator.canShare && navigator.share) {
+          var can = false;
+          try { can = navigator.canShare({ files: [file] }); } catch (e) { can = false; }
+          if (can) {
+            done();
+            navigator.share({ files: [file], title: fname }).then(function () {
+              toast('공유 시트를 열었어요 — ‘사진에 저장’을 골라 주세요');
+              if (blobUrl) setTimeout(function () { try { URL.revokeObjectURL(blobUrl); } catch (e) {} }, 30000);
+            }).catch(function (err) {
+              if (err && err.name === 'AbortError') { if (blobUrl) { try { URL.revokeObjectURL(blobUrl); } catch (e) {} } return; }
+              openOverlay(dataUrl, fname, blobUrl, file);
+            });
+            return;
+          }
+        }
+        /* ② 그 밖의 기기: 큰 그림 + ‘사진에 저장’(<a download>) 오버레이 */
+        openOverlay(dataUrl, fname, blobUrl, file);
+        done();
+      });
+    }).catch(function (err) {
+      try { console.warn('[mulsang save]', (err && err.message) ? err.message : err); } catch (e) {}
+      if (isInAppWebView()) {
+        /* 인앱 웹뷰: <a download>가 막히므로 숨은 링크 클릭 대신 안내만 */
+        toast('그림을 꾹 눌러 저장하거나 스크린샷으로 저장해 주세요');
+        done();
+        return;
+      }
+      try {
+        var a = document.createElement('a');
+        a.href = src; a.setAttribute('download', fname);
+        document.body.appendChild(a); a.click(); document.body.removeChild(a);
+        toast('그림을 저장했어요');
+      } catch (e2) { toast('저장을 준비하다 문제가 생겼어요. 한 번 더 눌러 주세요.'); }
+      done();
+    });
+  }
+
+  /* ------------------------------------------------------------ 친구 번호 릴레이 */
+  var relayNo = null;
+
+  function parseBuddyNo(str) {
+    var dg = String(str || '').replace(/\D/g, '');
+    if (!dg) return null;
+    var n = parseInt(dg, 10);
+    if (!(n >= 1 && n <= 120)) return null;
+    return n;
+  }
+  function showRelayError() {
+    $('relay-error').textContent = '001~120 사이 번호를 넣어 주세요';
+    $('relay-error').hidden = false;
+    $('relay-result').hidden = true;
+  }
+  function resetRelay(keepHint) {
+    relayNo = null;
+    $('buddy-no').value = '';
+    $('relay-error').hidden = true; $('relay-error').textContent = '';
+    $('relay-result').hidden = true;
+    $('relay-line').textContent = '';
+    if (!keepHint) { try { $('buddy-no').focus(); } catch (e) {} }
+  }
+  function renderBuddy(n) {
+    if (!state.result) return;
+    var me = state.result;
+    var other = rowToResult(n);
+    relayNo = n;
+    $('buddy-no').value = DC.pad3(n);
+    $('relay-error').hidden = true;
+    var chem = DC.buddyLine(me.no, n);
+    $('relay-line').textContent = chem;
+    $('relay-result').hidden = false;
+    $('buddy-preview').setAttribute('aria-label', '친구 케미 카드 미리보기 — NO. ' + DC.pad3(me.no) + ' × NO. ' + DC.pad3(n));
+    state.buddy = other;
+    DC.drawDanbi($('buddy-preview'), me, 'buddy', { buddy: other }).catch(function () {});
+  }
+  function submitRelay(ev) {
+    if (ev) ev.preventDefault();
+    var n = parseBuddyNo($('buddy-no').value);
+    if (!n) { showRelayError(); return; }
+    renderBuddy(n);
+  }
+
+  function askFriendText() {
+    if (!state.result) return '';
+    var ir = DC.withIrae(state.result.titleKr);           /* '촛불이래' / '안개비래' */
+    var josa = ir.slice(state.result.titleKr.length) === '이래' ? '이래' : '래';
+    return '나 ' + state.result.titleKr + josa + '. 너는 뭐 나와?';
+  }
+
+  /* ------------------------------------------------------------ 이벤트 연결 */
+  placeSeals();
+
+  $('top-view-btn').addEventListener('click', function () {
+    try { $('birth').scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) { $('birth').scrollIntoView(); }
+    setTimeout(function () { try { $('birth').focus(); } catch (e) {} }, 120);
+  });
+
+  $('birth').addEventListener('input', function () {
+    var el = this;
+    var dg = el.value.replace(/\D/g, '').slice(0, 8);
+    var out = dg;
+    if (dg.length >= 5) out = dg.slice(0, 4) + '-' + dg.slice(4);
+    if (dg.length >= 7) out = dg.slice(0, 4) + '-' + dg.slice(4, 6) + '-' + dg.slice(6);
+    el.value = out;
+    if (uiState.basis === 'lunar') refreshLeapHint();
+  });
+  $('birth').addEventListener('blur', function () { if (uiState.basis === 'lunar') refreshLeapHint(); });
+
+  var segBtns = document.querySelectorAll('.seg-btn[data-basis]');
+  for (var i = 0; i < segBtns.length; i++) {
+    segBtns[i].addEventListener('click', function () { setBasis(this.getAttribute('data-basis')); });
+  }
+  var genderBtns = document.querySelectorAll('.seg-btn[data-gender]');
+  for (var gi = 0; gi < genderBtns.length; gi++) {
+    genderBtns[gi].addEventListener('click', function () { setGender(this.getAttribute('data-gender')); });
+  }
+  $('time').addEventListener('input', function () { if (uiState.unknown) setUnknown(false); });
+  $('unknown-btn').addEventListener('click', function () { setUnknown(!uiState.unknown); });
+
+  function submitExample() {
+    setBasis('solar'); setGender('female'); setUnknown(false);
+    $('leap').checked = false;
+    $('birth').value = '1992-05-15';
+    $('time').value = '09:30';
+    submitBirth();
+  }
+
+  $('birth-form').addEventListener('submit', submitBirth);
+  $('example-btn').addEventListener('click', submitExample);
+  $('again-btn').addEventListener('click', resetFlow);
+  $('again-top').addEventListener('click', resetFlow);
+
+  $('save-pfp').addEventListener('click', function () { saveTrack('pfp'); });
+  $('save-story').addEventListener('click', function () { saveTrack('story'); });
+  $('save-feed').addEventListener('click', function () { saveTrack('feed'); });
+  $('save-buddy').addEventListener('click', function () { if (state.buddy) saveTrack('buddy', { buddy: state.buddy }); });
+
+  /* 3D 물상 카드 안 버튼 — 저장 · 공유 (카드 DOM은 렌더 때마다 새로 만들어지므로 위임) */
+  var msBodyWrap = $('mulsang-body');
+  if (msBodyWrap) {
+    msBodyWrap.addEventListener('click', function (ev) {
+      var t = ev.target;
+      while (t && t !== msBodyWrap) {
+        if (t.id === 'ms3-save') { saveMulsangImage(); return; }
+        if (t.id === 'ms3-share') { sharePage($('ms3-share-line')); return; }
+        t = t.parentNode;
+      }
+    });
+  }
+
+  $('overlay-close').addEventListener('click', closeOverlay);
+  $('overlay-save').addEventListener('click', function (ev) {
+    if (!isInAppWebView()) return;            /* 일반 브라우저: 기존 <a download> 그대로 */
+    ev.preventDefault();                      /* 인앱 웹뷰: "지원하지 않는 파일 형식입니다." 차단 */
+    if (shareFileInApp(state.overlayFile)) return;
+    toast(isKakaoTalk() ? '그림을 꾹 눌러 저장하거나 아래 ‘외부 브라우저로 열기’를 눌러 주세요' : '그림을 꾹 눌러 저장하거나 스크린샷으로 저장해 주세요');
+  });
+  $('overlay-share').addEventListener('click', function () {
+    var file = state.overlayFile;
+    if (!file || !navigator.share) return;
+    navigator.share({ files: [file], title: file.name }).then(function () {
+      toast('공유 시트를 열었어요 — ‘사진에 저장’을 골라 주세요');
+    }).catch(function (err) {
+      if (err && err.name === 'AbortError') return;
+      toast(isInAppWebView() ? '그림을 꾹 눌러 저장해 주세요' : '‘사진에 저장’을 눌러 저장해 주세요');
+    });
+  });
+
+  $('relay-form').addEventListener('submit', submitRelay);
+  $('buddy-no').addEventListener('input', function () {
+    this.value = this.value.replace(/\D/g, '').slice(0, 3);
+    if (!$('relay-error').hidden) { $('relay-error').hidden = true; }
+  });
+  $('buddy-no').addEventListener('blur', function () {
+    var n = parseBuddyNo(this.value);
+    if (n) this.value = DC.pad3(n);
+  });
+  $('best-match-btn').addEventListener('click', function () {
+    var no = this.getAttribute('data-no');
+    if (!no) return;
+    $('buddy-no').value = no;
+    renderBuddy(parseInt(no, 10));
+  });
+  $('copy-chem').addEventListener('click', function () {
+    if (relayNo && state.result) copyText(DC.buddyLine(state.result.no, relayNo), '케미 한 줄을 복사했어요', $('relay-line'));
+  });
+  $('ask-friend').addEventListener('click', function () {
+    var t = askFriendText();
+    if (t) copyText(t + ' ' + SHARE_URL, '친구에게 물어볼 문장을 복사했어요', $('relay-line'));
+  });
+  $('relay-reset').addEventListener('click', function () { resetRelay(false); });
+
+  /* ------------------------------------------------------------ 링크 공유 (기본 공유 URL = SHARE_URL) */
+  function sharePage(lineEl) {
+    var text = state.result ? askFriendText() : '생일 하나로, 내 사주의 계절 단비를 찾아보세요';
+    var full = text + ' ' + SHARE_URL;
+    if (lineEl) { lineEl.textContent = full; lineEl.hidden = false; }
+    if (navigator.share) {
+      navigator.share({ title: document.title, text: text, url: SHARE_URL }).then(function () {
+        if (lineEl) lineEl.hidden = true;
+      }).catch(function (err) {
+        if (err && err.name === 'AbortError') { if (lineEl) lineEl.hidden = true; return; }
+        if (copyText(full, '링크를 복사했어요', lineEl) && lineEl) lineEl.hidden = true;
+      });
+      return;
+    }
+    if (copyText(full, '링크를 복사했어요', lineEl) && lineEl) lineEl.hidden = true;
+  }
+  $('share-page').addEventListener('click', function () { sharePage($('share-line')); });
+  $('share-page-top').addEventListener('click', function () { sharePage($('share-line-top')); });
+
+  /* ------------------------------------------------------------ 오늘의 일진으로 원클릭 연결 (2026-12-24) */
+  /* 결과 화면의 '오늘의 일진 · 애정운 바로 보기 →'를 누르면 이 탭의 sessionStorage에만
+     양력 생일(siuseason.solar)·성별(siuseason.gender)을 남기고 /ko/iljin/으로 간다.
+     주소(URL 해시·쿼리)·서버에는 아무것도 싣지 않는다. /ko/iljin/이 읽자마자 지운다. */
+  (function () {
+    var a = $('to-iljin');
+    if (!a) return;
+    a.addEventListener('click', function () {
+      var st = state.st;
+      var savedSolar = lsGet(K.solar);
+      var solar = /^\d{4}-\d{2}-\d{2}$/.test(savedSolar || '') ? savedSolar : ((st && st.solar) || '');
+      var savedG = lsGet(K.gender);
+      var g = (savedG === 'female' || savedG === 'male') ? savedG : ((st && st.gender) || '');
+      if (/^\d{4}-\d{2}-\d{2}$/.test(solar)) lsSet(K.solar, solar);
+      if (g === 'female' || g === 'male') lsSet(K.gender, g);
+    });
+  })();
+
+  /* ------------------------------------------------------------ /ko/ 사주정보 자동 전달 (2026-12-24) */
+  /* '19쪽 정밀 마스터 리포트 보기 →' 등 /ko/로 가는 링크를 누르면 여기서 입력·확인한 값을
+     서버 전송·쿼리 노출 없이 sessionStorage + URL 해시(#saju=…) 두 길로 넘긴다.
+     sessionStorage가 막히는 인앱 브라우저에서도 해시가 같은 값을 나르고, /ko/는 읽자마자
+     history.replaceState로 해시를 지워 주소에 개인정보가 남지 않는다. */
+  var HANDOFF_KEY = 'siumyeongri.saju.prefill';
+
+  function b64urlEncode(str) {
+    var bin = unescape(encodeURIComponent(str));
+    var b = btoa(bin);
+    return b.replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  }
+
+  /* 지금 화면에 입력된 사주 정보 → 전달용 짧은 개체. 날짜가 없거나 잘못됐으면 null. */
+  function buildHandoff() {
+    var dd = parseDateDigits($('birth').value);
+    if (!dd) return null;
+    var basis = uiState.basis === 'lunar' ? 'lunar' : 'solar';
+    var leap = basis === 'lunar' && $('leap').checked;
+    if (basis === 'lunar') {
+      if (leap) {
+        var lm = KoreanLunar.leapMonth(dd.y);
+        if (!lm || dd.m !== lm) return null;
+      }
+      if (!KoreanLunar.lunarToSolar(dd.y, dd.m, dd.d, leap)) return null;
+    }
+    var unknown = uiState.unknown;
+    var time = '';
+    if (!unknown) {
+      var tt = parseTimeStr($('time').value);
+      if (tt) time = clockStr(tt.h, tt.mi);
+    }
+    return {
+      v: 1,
+      g: uiState.gender === 'female' ? 'f' : 'm',
+      b: basis === 'lunar' ? 'l' : 's',
+      lp: leap ? 1 : 0,
+      d: dd.y + '-' + pad2(dd.m) + '-' + pad2(dd.d),
+      t: time,
+      u: unknown ? 1 : 0,
+      n: '',
+      z: '9'
+    };
+  }
+
+  /* /ko/로 가는 링크(절대 주소 https://siumyeongri.com/ko/ 도 포함)만 골라 값을 붙인다. */
+  document.addEventListener('click', function (ev) {
+    var a = ev.target && ev.target.closest ? ev.target.closest('a[href]') : null;
+    if (!a) return;
+    var abs;
+    try { abs = new URL(a.getAttribute('href'), location.href); } catch (e) { return; }
+    if (!/(^|\.)siumyeongri\.com$/i.test(abs.hostname) || !/^\/ko\/?$/.test(abs.pathname)) return;
+    if (abs.search) return;                       /* 쿼리가 붙은 링크는 건드리지 않는다 */
+    var base = abs.origin + abs.pathname;
+    var payload = buildHandoff();
+    if (!payload) { a.setAttribute('href', base); return; }   /* 입력값이 없으면 평소 링크 그대로 */
+    var json = JSON.stringify(payload);
+    try { window.sessionStorage.setItem(HANDOFF_KEY, json); } catch (e) { /* 인앱 브라우저: 해시로 넘긴다 */ }
+    a.setAttribute('href', base + '#saju=' + b64urlEncode(json));
+  }, true);
+
+  /* 첫 로드: 저장값 복원 (덮어쓰기 금지) */
+  var saved = readSavedState();
+  if (saved) {
+    try {
+      var ch = computeChart(saved);
+      renderResult(saved, ch);
+      showResultStage();
+    } catch (e) {
+      showInputStage();
+    }
+  } else {
+    showInputStage();
+  }
+
+  /* 테스트·검증용 핸들 (화면 동작에는 쓰지 않는다) */
+  window.__danbiApp = {
+    state: state,
+    submitBirth: submitBirth,
+    renderBuddy: renderBuddy,
+    askFriendText: askFriendText,
+    parseBuddyNo: parseBuddyNo,
+    saveTrack: saveTrack,
+    sharePage: sharePage
+  };
+})();
+</script>
+</body>
+</html>
