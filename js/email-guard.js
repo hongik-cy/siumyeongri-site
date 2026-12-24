@@ -644,6 +644,8 @@
 
     applying = true;
     submitBtn.disabled = true;
+    // 측정: 접수 시도 한 번. 이름·메일·사주는 넘기지 않는다(analytics.js는 placement 토큰만 통과시킨다).
+    if (window.SiuAnalytics) window.SiuAnalytics.track("form_submit", { placement: "order_prep" });
     submitGoogleForm(APP_FORM.action, buildAppPairs(src, name, mail), function () {
       showDone(src, name, mail);
     });

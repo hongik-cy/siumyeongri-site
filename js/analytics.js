@@ -2,17 +2,19 @@
    개인정보 원칙: 생년월일·시간·성별·이름·메일·원국 글자(일간 포함)는 어떤 경우에도 보내지 않는다.
    - 이벤트 이름과 파라미터 키는 아래 허용 목록에 있는 것만 나가고, 값은 짧은 영문 소문자 토큰만 통과한다.
    - UTM(utm_source·medium·campaign·content·term)은 이 탭의 sessionStorage에만 두고 이벤트에 붙인다.
-   ID를 켜려면: GA4_ID = "G-XXXXXXXXXX", META_PIXEL_ID = "숫자" 를 채우고 개인정보 처리방침에 측정 도구 고지를 먼저 넣는다.
+   ID를 켜려면: GA4_MEASUREMENT_ID = "G-XXXXXXXXXX", META_PIXEL_ID = "숫자" 를 채우고 개인정보 처리방침에 측정 도구 고지를 먼저 넣는다.
    사용: SiuAnalytics.track("iljin_share_card", { format: "9x16" }) */
 (function (global) {
   "use strict";
 
-  var GA4_ID = "";        // 예: "G-ABCDE12345" — 비어 있으면 로드하지 않는다
+  var GA4_MEASUREMENT_ID = ""; // 예: "G-ABCDE12345" — 비어 있으면 로드하지 않는다(no-op). 측정 ID만 채우면 gtag('event', ...)가 바로 나간다
   var META_PIXEL_ID = ""; // 예: "1234567890123456" — 비어 있으면 로드하지 않는다
 
   var EVENTS = {
     view_iljin: "ViewContent", iljin_select_stem: "CustomizeProduct", iljin_share_card: "Share",
-    iljin_copy_link: "Share", view_mulsang: "ViewContent", generate_lead: "Lead"
+    iljin_copy_link: "Share", view_mulsang: "ViewContent", generate_lead: "Lead",
+    // 2026-12-24 최소 4이벤트: 물상 결과 확인 · 일진 이동 · 신청폼 시작 · 신청 제출(파라미터는 placement 하나뿐)
+    mulsang_complete: "CompleteRegistration", iljin_click: "ViewContent", form_start: "InitiateCheckout", form_submit: "SubmitApplication"
   };
   var PARAM_KEYS = { method: 1, format: 1, placement: 1, utm_source: 1, utm_medium: 1, utm_campaign: 1, utm_content: 1, utm_term: 1 };
   var UTM_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"];
@@ -38,21 +40,21 @@
   }
 
   var utm = captureUtm();
-  var enabled = !!(GA4_ID || META_PIXEL_ID) && !(global.navigator && global.navigator.doNotTrack === "1");
+  var enabled = !!(GA4_MEASUREMENT_ID || META_PIXEL_ID) && !(global.navigator && global.navigator.doNotTrack === "1");
   var loaded = false;
 
   function load() {
     if (loaded || !enabled) return;
     loaded = true;
     var d = global.document;
-    if (GA4_ID) {
+    if (GA4_MEASUREMENT_ID) {
       var s = d.createElement("script");
-      s.async = true; s.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(GA4_ID);
+      s.async = true; s.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(GA4_MEASUREMENT_ID);
       d.head.appendChild(s);
       global.dataLayer = global.dataLayer || [];
       global.gtag = function () { global.dataLayer.push(arguments); };
       global.gtag("js", new Date());
-      global.gtag("config", GA4_ID);
+      global.gtag("config", GA4_MEASUREMENT_ID);
     }
     if (META_PIXEL_ID && !global.fbq) {
       var n = global.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); };
@@ -84,10 +86,43 @@
     if (!enabled) return false;
     load();
     try {
-      if (GA4_ID && global.gtag) global.gtag("event", name, p);
+      if (GA4_MEASUREMENT_ID && global.gtag) global.gtag("event", name, p);
       if (META_PIXEL_ID && global.fbq) global.fbq(name === "generate_lead" ? "track" : "trackCustom", name === "generate_lead" ? "Lead" : name, p);
     } catch (e) { /* 측정 실패가 화면을 막지 않는다 */ }
     return true;
+  }
+
+  // 실제 UI 동선 연결. 이벤트에는 placement 토큰만 실린다(이름·메일·생일·시각·원국은 값으로 넘기지 않는다).
+  function wireUi() {
+    var d = global.document, loc = global.location;
+    if (!d || !loc) return;
+    var path = String(loc.pathname || "");
+    var page = path.indexOf("/mulsang") >= 0 ? "mulsang" : (path.indexOf("/iljin") >= 0 ? "iljin" : "ko_home");
+    // iljin_click: /ko/mulsang/ · /ko/ 에서 /ko/iljin/ 으로 가는 링크(일진 페이지 안의 이동은 제외)
+    if (page !== "iljin") {
+      d.addEventListener("click", function (ev) {
+        var a = ev.target && ev.target.closest ? ev.target.closest("a[href]") : null;
+        if (!a) return;
+        var p = "";
+        try { p = new URL(a.getAttribute("href"), loc.href).pathname; } catch (e) { return; }
+        if (/\/ko\/iljin(\/|$)/.test(p)) track("iljin_click", { placement: page });
+      }, true);
+    }
+    // form_start: 무료 신청 섹션(#order-prep) 안에서 처음 입력칸을 만졌을 때 한 번
+    var prep = d.getElementById("order-prep");
+    if (prep) {
+      var started = false;
+      prep.addEventListener("focusin", function (ev) {
+        var t = ev.target && ev.target.tagName;
+        if (started || !(t === "INPUT" || t === "TEXTAREA" || t === "SELECT")) return;
+        started = true;
+        track("form_start", { placement: "order_prep" });
+      });
+    }
+  }
+  if (global.document) {
+    if (global.document.readyState === "loading") global.document.addEventListener("DOMContentLoaded", wireUi);
+    else wireUi();
   }
 
   global.SiuAnalytics = { track: track, sanitize: sanitize, utm: function () { return utm; }, enabled: function () { return enabled; }, EVENTS: EVENTS };

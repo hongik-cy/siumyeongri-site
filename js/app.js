@@ -653,7 +653,7 @@
     var i = chart.input, tc = chart.timeCorrection;
     var timeLine = i.hourUnknown
       ? (ko() ? "출생시간 미상" : "birth time unknown")
-      : pad(i.hour) + ":" + pad(i.minute) + " (UTC" + (i.tz >= 0 ? "+" : "−") + fmtTz(i.tz) + ")";
+      : pad(i.hour) + ":" + pad(i.minute) + " (" + utcLabel(i.tz, tc) + ")";
     // 보정이 걸렸으면 보정 시각과 시지를 머리줄에 붙인다. 예: 23:20 (UTC+9) → 보정 22:51 · 亥時
     if (!i.hourUnknown && tc && tc.status === "applied" && tc.basis !== "none" && chart.pillars.hour) {
       var corr = (tc.correctedDate !== tc.clockDate ? tc.correctedDate.slice(5).replace("-", "/") + " " : "") + tc.corrected;
@@ -688,6 +688,12 @@
   function termStamp(d) {
     return ko() ? d.year + "년 " + d.month + "월 " + d.day + "일 " + pad(d.hour) + ":" + pad(d.minute)
                 : d.day + " " + monthNames[d.month - 1] + " " + d.year + ", " + pad(d.hour) + ":" + pad(d.minute);
+  }
+
+  // UTC 오프셋 라벨. 보정에 실제로 쓴 표준 자오선(meridian/15)을 따른다: 1954~1961년 한국 시계는 UTC+8:30.
+  function utcLabel(tz, tc) {
+    var z = (tz === 9 && tc && typeof tc.meridian === "number") ? tc.meridian / 15 : tz;
+    return "UTC" + (z >= 0 ? "+" : "−") + fmtTz(z);
   }
 
   function fmtTz(tz) {
@@ -990,7 +996,7 @@
     var L = links();
     var btn = $("#checkout");
     if (btn && btn.tagName === "A" && !btn.hasAttribute("data-locked") && btn.getAttribute("aria-disabled") !== "true") {
-      // /ko/ #checkout은 2026-12-24 크리스마스 무료 이벤트(정가 15,000원 → 무료 0원) 신청 버튼 <a>다.
+      // /ko/ #checkout은 2026-12-24 크리스마스 무료 이벤트(정가 30,000원 → 무료 0원) 신청 버튼 <a>다.
       // 무료 이벤트 기간에는 같은 페이지의 1단계 신청 폼(#order-prep)으로 보낸다(유료 전환 시 리틀리 LINKS.ko.checkout).
       // #checkout-premium은 아직 <button disabled>라 여기 걸리지 않는다.
       if (ko() && KO_FREE_DIRECT_FORM) {
