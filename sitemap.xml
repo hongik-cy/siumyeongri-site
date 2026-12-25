@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- 영어(/)와 한국어(/ko/) 두 주소, 그리고 계절 단비 체험판(/mulsang/ · /ko/mulsang/). 서로 가리키는 hreflang은 각 페이지 <head>에 있다. -->
+<!-- 영어(/)와 한국어(/ko/) 두 주소, 그리고 계절 단비 체험판(/mulsang/ · /ko/mulsang/), 오늘의 일진(/ko/iljin/), 시우명리 칼럼(/ko/column/). 서로 가리키는 hreflang은 각 페이지 <head>에 있다. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://siumyeongri.com/</loc>
@@ -15,5 +15,8 @@
   </url>
   <url>
     <loc>https://siumyeongri.com/ko/iljin/</loc>
+  </url>
+  <url>
+    <loc>https://siumyeongri.com/ko/column/2027-ipchun/</loc>
   </url>
 </urlset>
