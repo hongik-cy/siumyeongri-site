@@ -3,7 +3,10 @@
    - 이벤트 이름과 파라미터 키는 아래 허용 목록에 있는 것만 나가고, 값은 짧은 영문 소문자 토큰만 통과한다.
    - UTM(utm_source·medium·campaign·content·term)은 이 탭의 sessionStorage에만 두고 이벤트에 붙인다.
    - GA4 측정 ID는 2026-12-25 시우명리 웹 스트림(G-C4ZR0T04N9)으로 연결했다. Meta Pixel ID는 빈 값(미연결).
-   - 개인정보 처리방침(web/ko/privacy.html 2·5·6·11절)에 GA4 고지를 함께 넣었다.
+   - 개인정보 처리방침(web/ko/privacy.html 2·5·6·11절, web/privacy.html)에 GA4 고지를 함께 넣었다.
+   - EU/UK GDPR·ePrivacy 대응(2026-12-25, 클로드 #54): GA4 Consent Mode v2 기본 거부 — gtag('js')·gtag('config')보다 먼저
+     consent default에서 저장 4종(ad_storage·ad_user_data·ad_personalization·analytics_storage)을 모두 'denied'로 둔다.
+     동의 배너는 아직 없으므로 저장은 늘 denied로 남고, 쿠키 없는 집계 신호(cookieless ping)만 나간다.
    사용: SiuAnalytics.track("iljin_share_card", { format: "9x16" }) */
 (function (global) {
   "use strict";
@@ -55,6 +58,15 @@
       d.head.appendChild(s);
       global.dataLayer = global.dataLayer || [];
       global.gtag = function () { global.dataLayer.push(arguments); };
+      // GA4 Consent Mode v2 기본 거부: 동의하기 전에는 광고·분석 저장을 모두 'denied'로 시작한다(쿠키 없는 측정만).
+      // gtag('js')·gtag('config')보다 반드시 먼저 불러야 한다. 지금은 동의 배너가 없어 이 거부 상태가 그대로 유지된다.
+      global.gtag("consent", "default", {
+        ad_storage: "denied",
+        ad_user_data: "denied",
+        ad_personalization: "denied",
+        analytics_storage: "denied",
+        wait_for_update: 500
+      });
       global.gtag("js", new Date());
       // page_location은 해시(#saju=…)를 뺀 주소만 보낸다 — 물상→사주 자동 전달 해시에 생년월일이 담길 수 있다.
       var pageLoc = String(global.location && global.location.href || "").split("#")[0];
@@ -72,7 +84,7 @@
     }
   }
 
-  // 페이지를 열면 공식 gtag.js를 곧바로 불러 config(page_view)를 보낸다.
+  // 페이지를 열면 공식 gtag.js를 곧바로 불러 consent default(거부) → js → config(page_view) 순서로 보낸다.
   // ID가 없거나 추적 거부(Do Not Track)면 enabled=false라 아무것도 로드하지 않는다. Node 테스트(document 없음)에서는 건너뛴다.
   if (enabled && global.document) load();
 
