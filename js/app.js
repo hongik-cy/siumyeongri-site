@@ -26,10 +26,6 @@
   // 가이드 메일 신청 칸은 2026-12-25 정리했다. 가이드는 사이트에서 바로 받는다.
   function links() { return LINKS[I.lang()] || LINKS.en; }
 
-  // 2026-12-24 크리스마스 무료 이벤트: /ko/는 리틀리를 거치지 않고 페이지 안 1단계 신청 폼(#order-prep)으로 바로 보낸다.
-  // 유료 전환 시 false로 바꾸면 #checkout·결과 CTA가 다시 리틀리(LINKS.ko.checkout)로 간다.
-  var KO_FREE_DIRECT_FORM = true;
-
   // 샘플 PDF 같은 사이트 안 파일은 사이트 맨 위(이 파일이 있는 js/의 한 단계 위)를 기준으로 잡는다.
   // 그래야 / 와 /ko/ 어느 페이지에서도 같은 파일을 가리킨다.
   var SITE_ROOT = document.currentScript && document.currentScript.src
@@ -992,21 +988,13 @@
     var L = links();
     var btn = $("#checkout");
     if (btn && btn.tagName === "A" && !btn.hasAttribute("data-locked") && btn.getAttribute("aria-disabled") !== "true") {
-      // /ko/ #checkout은 2026-12-24 크리스마스 무료 이벤트(정가 30,000원 → 무료 0원) 신청 버튼 <a>다.
-      // 무료 이벤트 기간에는 같은 페이지의 1단계 신청 폼(#order-prep)으로 보낸다(유료 전환 시 리틀리 LINKS.ko.checkout).
-      // #checkout-premium은 아직 <button disabled>라 여기 걸리지 않는다.
-      if (ko() && KO_FREE_DIRECT_FORM) {
-        btn.href = "#order-prep";
-        btn.removeAttribute("target");
-        btn.removeAttribute("rel");
-      } else {
-        btn.href = L.checkout;
-        btn.target = "_blank";
-        btn.rel = "noopener";
-      }
+      // /ko/ #checkout은 결제 준비 중에는 <button disabled>라 여기 걸리지 않는다(build/make_ko_page.js KO_CHECKOUT_OPEN).
+      btn.href = L.checkout;
+      btn.target = "_blank";
+      btn.rel = "noopener";
     }
     // 샘플 PDF 링크는 결과 화면 유료 CTA(2026-12-21)와 리포트 섹션 두 곳에 있다 — 모두 같은 언어의 샘플로 연결한다.
-    // 2026-12-24 크리스마스 무료 이벤트: /ko/ 두 곳 모두 <a>로 열려 ../sample_master_report_ko.pdf(오류 0건 새 샘플 19쪽)를 가리킨다.
+    // /ko/ 두 곳 모두 <a>로 열려 ../sample_master_report_ko.pdf(오류 0건 새 샘플 19쪽)를 가리킨다.
     $$(".sample-link").forEach(function (a) {
       if (a.tagName !== "A" || a.getAttribute("aria-disabled") === "true") return;
       a.href = siteFile(L.sample);
@@ -1230,7 +1218,6 @@
     }
   }
 
-  // 무료 신청 폼(web/js/email-guard.js)이 계산된 사주를 읽기 전용 요약과 접수 내용으로 쓴다.
   window.SiuChart = {
     get: function () { return lastChart; },
     dates: function () { return lastDates; }
