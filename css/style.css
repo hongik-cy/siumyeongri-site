@@ -145,6 +145,27 @@ a  { color: inherit; }
 .site-nav a:hover { color: var(--ink); border-bottom-color: var(--gold-soft); }
 @media (max-width: 720px) { .site-nav { display: none; } }
 
+/* ── 2026-12-25 /ko/ 무료 콘텐츠 바로가기 줄 (build/make_ko_page.js가 헤더 바로 아래에 넣는다) ──
+   모바일(≤720px)에서는 .site-nav가 숨겨져 무료 물상·오늘의 일진·명리 칼럼으로 갈 길이 없었다.
+   세 칸을 한 줄에 나란히 두어 360~390px에서도 줄바꿈 없이 한 손가락으로 누른다. EN 페이지에는 이 요소가 없다. */
+.ko-quicknav { border-bottom: 1px solid var(--line-soft); background: rgba(251, 248, 242, .72); font-family: var(--sans); }
+.ko-quicknav .wrap { display: flex; align-items: stretch; }
+.ko-quicknav a {
+  flex: 0 0 auto; min-width: 0; min-height: 46px; padding: .45rem 1.5rem;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: .86rem; font-weight: 600; letter-spacing: .03em; line-height: 1.25;
+  color: var(--ink-soft); text-decoration: none; white-space: nowrap;
+  border-bottom: 2px solid transparent;
+}
+.ko-quicknav a + a { border-left: 1px solid var(--line-soft); }
+.ko-quicknav a:hover { color: var(--ink); background: rgba(169, 130, 78, .08); }
+.ko-quicknav a.ko-quicknav-new { color: var(--vermilion-ink); border-bottom-color: var(--vermilion); }
+.ko-quicknav a:focus-visible { outline: 2px solid var(--gold-soft); outline-offset: -2px; }
+@media (max-width: 720px) {
+  .ko-quicknav a { flex: 1 1 0; padding: .45rem .35rem; }
+}
+@media (max-width: 420px) { .ko-quicknav a { font-size: .82rem; letter-spacing: 0; padding: .45rem .2rem; } }
+
 /* ── buttons ────────────────────────────────────────────── */
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
