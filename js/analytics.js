@@ -2,12 +2,13 @@
    개인정보 원칙: 생년월일·시간·성별·이름·메일·원국 글자(일간 포함)는 어떤 경우에도 보내지 않는다.
    - 이벤트 이름과 파라미터 키는 아래 허용 목록에 있는 것만 나가고, 값은 짧은 영문 소문자 토큰만 통과한다.
    - UTM(utm_source·medium·campaign·content·term)은 이 탭의 sessionStorage에만 두고 이벤트에 붙인다.
-   ID를 켜려면: GA4_MEASUREMENT_ID = "G-XXXXXXXXXX", META_PIXEL_ID = "숫자" 를 채우고 개인정보 처리방침에 측정 도구 고지를 먼저 넣는다.
+   - GA4 측정 ID는 2026-12-25 시우명리 웹 스트림(G-C4ZR0T04N9)으로 연결했다. Meta Pixel ID는 빈 값(미연결).
+   - 개인정보 처리방침(web/ko/privacy.html 2·5·6·11절)에 GA4 고지를 함께 넣었다.
    사용: SiuAnalytics.track("iljin_share_card", { format: "9x16" }) */
 (function (global) {
   "use strict";
 
-  var GA4_MEASUREMENT_ID = ""; // 예: "G-ABCDE12345" — 비어 있으면 로드하지 않는다(no-op). 측정 ID만 채우면 gtag('event', ...)가 바로 나간다
+  var GA4_MEASUREMENT_ID = "G-C4ZR0T04N9"; // 시우명리 웹 스트림(2026-12-25 연결) — 비어 있으면 로드하지 않는다(no-op)
   var META_PIXEL_ID = ""; // 예: "1234567890123456" — 비어 있으면 로드하지 않는다
 
   var EVENTS = {
@@ -47,6 +48,7 @@
     if (loaded || !enabled) return;
     loaded = true;
     var d = global.document;
+    if (!d) return; // Node 테스트처럼 화면이 없는 환경
     if (GA4_MEASUREMENT_ID) {
       var s = d.createElement("script");
       s.async = true; s.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(GA4_MEASUREMENT_ID);
@@ -54,7 +56,10 @@
       global.dataLayer = global.dataLayer || [];
       global.gtag = function () { global.dataLayer.push(arguments); };
       global.gtag("js", new Date());
-      global.gtag("config", GA4_MEASUREMENT_ID);
+      // page_location은 해시(#saju=…)를 뺀 주소만 보낸다 — 물상→사주 자동 전달 해시에 생년월일이 담길 수 있다.
+      var pageLoc = String(global.location && global.location.href || "").split("#")[0];
+      if (pageLoc) global.gtag("config", GA4_MEASUREMENT_ID, { page_location: pageLoc });
+      else global.gtag("config", GA4_MEASUREMENT_ID);
     }
     if (META_PIXEL_ID && !global.fbq) {
       var n = global.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); };
@@ -66,6 +71,10 @@
       global.fbq("track", "PageView");
     }
   }
+
+  // 페이지를 열면 공식 gtag.js를 곧바로 불러 config(page_view)를 보낸다.
+  // ID가 없거나 추적 거부(Do Not Track)면 enabled=false라 아무것도 로드하지 않는다. Node 테스트(document 없음)에서는 건너뛴다.
+  if (enabled && global.document) load();
 
   // 허용 목록을 통과한 파라미터만 남긴다(테스트에서도 쓰도록 노출).
   function sanitize(params) {
