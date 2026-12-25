@@ -1213,3 +1213,12 @@ html[lang="ko"] .buy .sample-link.is-locked::after { content: none; }
 .apply-pillars li { text-align: center; padding: .45rem .2rem; border-radius: 8px; background: rgba(0,0,0,.04); font-size: .85rem; color: var(--ink); }
 .apply-keywords, .apply-eta, .apply-echo, .apply-echo-fix { margin: 0 0 .45rem; font-size: .84rem; line-height: 1.6; color: var(--ink); word-break: keep-all; overflow-wrap: anywhere; }
 .apply-echo-fix { font-size: .78rem; color: var(--ink-soft); }
+
+/* ── /ko/ 상단 후기 슬롯 (2026-12-25) — hidden이면 공간도 차지하지 않는다 ── */
+.review-slot[hidden] { display: none; }
+.review-slot { padding: 1.6rem 0 .4rem; }
+.review-slot-title { margin: 0 0 .9rem; font-size: 1.05rem; text-align: center; }
+.review-slot-list { list-style: none; margin: 0; padding: 0; display: grid; gap: .8rem; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.review-slot-card { padding: .9rem 1rem; border: 1px solid var(--gold-soft); border-radius: 10px; background: #fff; }
+.review-slot-text { margin: 0 0 .4rem; font-size: .92rem; line-height: 1.6; color: var(--ink); word-break: keep-all; overflow-wrap: anywhere; }
+.review-slot-who { margin: 0; font-size: .78rem; color: var(--ink-faint); }

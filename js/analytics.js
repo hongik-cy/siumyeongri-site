@@ -7,6 +7,9 @@
    - EU/UK GDPR·ePrivacy 대응(2026-12-25, 클로드 #54): GA4 Consent Mode v2 기본 거부 — gtag('js')·gtag('config')보다 먼저
      consent default에서 저장 4종(ad_storage·ad_user_data·ad_personalization·analytics_storage)을 모두 'denied'로 둔다.
      동의 배너는 아직 없으므로 저장은 늘 denied로 남고, 쿠키 없는 집계 신호(cookieless ping)만 나간다.
+   - Meta Pixel(2026-12-25 설계, 클로드 #51): META_PIXEL_ID가 비어 있으면 코드는 있어도 아무것도 로드하지 않는다. ID를 채워도
+     마케팅 동의(setMarketingConsent(true))가 오기 전에는 fbevents.js를 불러오지 않는다. 동의 배너는 아직 없으므로 지금은 늘 꺼져 있다.
+     커머스 훅 3종: SiuAnalytics.commerce("ViewContent"|"InitiateCheckout"|"Purchase", {placement, product, value, currency}).
    사용: SiuAnalytics.track("iljin_share_card", { format: "9x16" }) */
 (function (global) {
   "use strict";
@@ -20,8 +23,11 @@
     // 2026-12-24 최소 4이벤트: 물상 결과 확인 · 일진 이동 · 신청폼 시작 · 신청 제출(파라미터는 placement 하나뿐)
     mulsang_complete: "CompleteRegistration", iljin_click: "ViewContent", form_start: "InitiateCheckout", form_submit: "SubmitApplication"
   };
-  var PARAM_KEYS = { method: 1, format: 1, placement: 1, utm_source: 1, utm_medium: 1, utm_campaign: 1, utm_content: 1, utm_term: 1 };
+  var PARAM_KEYS = { method: 1, format: 1, placement: 1, product: 1, utm_source: 1, utm_medium: 1, utm_campaign: 1, utm_content: 1, utm_term: 1 };
   var UTM_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"];
+  // Meta 표준 이벤트 3종 ↔ GA4 권장 이벤트 이름. 이 밖의 이름은 commerce()가 거부한다.
+  var COMMERCE = { ViewContent: "view_item", InitiateCheckout: "begin_checkout", Purchase: "purchase" };
+  var CURRENCIES = { krw: "KRW", usd: "USD" };
   var SS_KEY = "siu_utm";
   var TOKEN = /^[a-z0-9_.\-]{1,40}$/;
 
@@ -81,15 +87,39 @@
       if (pageLoc) global.gtag("config", GA4_MEASUREMENT_ID, { page_location: pageLoc });
       else global.gtag("config", GA4_MEASUREMENT_ID);
     }
-    if (META_PIXEL_ID && !global.fbq) {
+  }
+
+  // Meta Pixel: ID가 있고 마케팅 동의가 있을 때만 불러온다(동의 전 로딩 금지). 동의 전에는 fbq 함수 자체가 없다.
+  var marketingConsent = false;
+  var pixelLoaded = false;
+  function loadPixel() {
+    var d = global.document;
+    if (pixelLoaded || !META_PIXEL_ID || !marketingConsent || dntOn() || !d) return;
+    pixelLoaded = true;
+    if (!global.fbq) {
       var n = global.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); };
       n.push = n; n.loaded = true; n.version = "2.0"; n.queue = [];
       var t = d.createElement("script");
       t.async = true; t.src = "https://connect.facebook.net/en_US/fbevents.js";
       d.head.appendChild(t);
-      global.fbq("init", META_PIXEL_ID);
-      global.fbq("track", "PageView");
     }
+    global.fbq("consent", "grant");
+    global.fbq("init", META_PIXEL_ID);
+    global.fbq("track", "PageView");
+  }
+
+  // 동의 배너(추후)가 부르는 단일 진입점. true=광고·마케팅 동의, false=철회.
+  function setMarketingConsent(granted) {
+    marketingConsent = granted === true;
+    try {
+      if (global.gtag && GA4_MEASUREMENT_ID) {
+        var v = marketingConsent ? "granted" : "denied";
+        global.gtag("consent", "update", { ad_storage: v, ad_user_data: v, ad_personalization: v });
+      }
+      if (marketingConsent) loadPixel();
+      else if (global.fbq) global.fbq("consent", "revoke");
+    } catch (e) { /* 측정 실패가 화면을 막지 않는다 */ }
+    return marketingConsent;
   }
 
   // 페이지를 열면 공식 gtag.js를 곧바로 불러 consent default(거부) → js → config(page_view) 순서로 보낸다.
@@ -116,7 +146,7 @@
     load();
     try {
       if (GA4_MEASUREMENT_ID && global.gtag) global.gtag("event", name, p);
-      if (META_PIXEL_ID && global.fbq) global.fbq(name === "generate_lead" ? "track" : "trackCustom", name === "generate_lead" ? "Lead" : name, p);
+      if (META_PIXEL_ID && global.fbq && marketingConsent) global.fbq(name === "generate_lead" ? "track" : "trackCustom", name === "generate_lead" ? "Lead" : name, p);
     } catch (e) { /* 측정 실패가 화면을 막지 않는다 */ }
     return true;
   }
@@ -154,5 +184,26 @@
     else wireUi();
   }
 
-  global.SiuAnalytics = { track: track, sanitize: sanitize, utm: function () { return utm; }, enabled: function () { return enabled; }, EVENTS: EVENTS };
+  // 커머스 훅: Meta 표준 이벤트(ViewContent·InitiateCheckout·Purchase). GA4에는 같은 뜻의 권장 이벤트로 나간다.
+  // 값은 placement·product 토큰, 금액(0~1,000,000 정수), 통화(krw|usd)만 통과한다. 개인정보는 받을 자리가 없다.
+  function commerce(name, params) {
+    if (!COMMERCE[name] || !enabled) return false;
+    var p = sanitize(params), raw = params || {};
+    var extra = {};
+    var cur = CURRENCIES[String(raw.currency || "").toLowerCase()];
+    var val = Number(raw.value);
+    if (cur) extra.currency = cur;
+    if (isFinite(val) && val >= 0 && val <= 1000000) extra.value = Math.round(val);
+    load();
+    try {
+      if (GA4_MEASUREMENT_ID && global.gtag) global.gtag("event", COMMERCE[name], Object.assign({}, p, extra));
+      if (META_PIXEL_ID && global.fbq && marketingConsent) {
+        var fp = extra; if (p.product) fp.content_name = p.product;
+        global.fbq("track", name, fp);
+      }
+    } catch (e) { /* 측정 실패가 화면을 막지 않는다 */ }
+    return true;
+  }
+
+  global.SiuAnalytics = { commerce: commerce, setMarketingConsent: setMarketingConsent, pixelLoaded: function () { return pixelLoaded; }, track: track, sanitize: sanitize, utm: function () { return utm; }, enabled: function () { return enabled; }, EVENTS: EVENTS };
 })(typeof window !== "undefined" ? window : globalThis);
