@@ -47,6 +47,7 @@
     "#siu-consent-banner .siu-consent-allow{background:#A82E24;color:#FFFDF9;border:1px solid #A82E24;}" +
     "#siu-consent-banner .siu-consent-btn:focus-visible{outline:2px solid #A9824E;outline-offset:2px;}" +
     "html.siu-consent-on body{padding-bottom:56px !important;}" +
+    "html.siu-consent-on{scroll-padding-bottom:64px;}" +
     "@media (min-width:700px){#siu-consent-banner{padding:8px 16px 8px 20px;gap:10px;}#siu-consent-banner .siu-consent-text{font-size:13px;}}" +
     "@media (max-width:360px){#siu-consent-banner{padding:5px 8px calc(5px + env(safe-area-inset-bottom,0px)) 10px;gap:6px;}#siu-consent-banner .siu-consent-text{font-size:11.5px;}#siu-consent-banner .siu-consent-btn{padding:0 10px;font-size:12.5px;}}";
   var TOKEN = /^[a-z0-9_.\-]{1,40}$/;
