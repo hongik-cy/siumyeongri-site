@@ -205,7 +205,7 @@
     "          <textarea id=\"rv-text\" name=\"rv-text\" rows=\"2\" maxlength=\"200\" placeholder=\"예: 제 사주를 이렇게 풀어 주다니, 2027년 계획을 다시 보게 됐어요.\"></textarea>",
     "        </div>",
     "        <label class=\"check order-consent\" for=\"rv-consent\">",
-    "          <input type=\"checkbox\" id=\"rv-consent\" checked>",
+    "          <input type=\"checkbox\" id=\"rv-consent\">",
     "          <span>별명·이니셜로 소개해도 괜찮아요 <span class=\"order-consent-sub\">(인스타그램·블로그 등 · '무료 제공 후기' 표기)</span></span>",
     "        </label>",
     "        <p class=\"field-error\" id=\"rv-error\" role=\"alert\" hidden></p>",
@@ -350,12 +350,6 @@
     "rguide.body": "2027 무료 가이드는 정미(" + HZ("丁未") + "), 붉은 양의 해를 읽습니다. 그해가 사주에 묻는 것, 년주로 한 해를 읽는 법, 신살 하나(화개 " + HZ("華蓋") + ") 맛보기, 그리고 해가 바뀌기 전에 써 보는 워크시트를 담았습니다.",
     "rguide.note": "버튼을 누르면 5쪽 PDF가 바로 열립니다. 가입도 이메일도 필요 없고, 위에서 넣은 생년월일은 보내지 않습니다.",
     "rguide.btn": "무료 5쪽 가이드 PDF 바로 받기",
-    "signup.title": "또는 가이드를 메일로 받기",
-    "signup.lede": "받을 것은 이메일 주소 하나뿐입니다. 보내 드리는 메일의 확인 링크를 누르면 2027 가이드가 이어서 옵니다. 사주 정보는 함께 보내지 않습니다.",
-    "signup.label": "받을 이메일",
-    "signup.placeholder": "example@gmail.com",
-    "signup.consent": "2027 무료 가이드와 시우명리 소식(한 달 두 번 정도)을 받겠습니다. 이메일 주소는 메일 발송 서비스 업체가 이 메일 발송에만 보관합니다. 모든 메일에 수신 거부 링크가 있습니다. 사주 정보는 함께 보내지 않습니다.",
-    "signup.submit": "가이드 메일 받기",
 
     "method.eyebrow": "계산 방식",
     "method.title": "이 사주를 계산하는 방법",
@@ -483,10 +477,7 @@
       certMaTitle: "English M.A. Certificate of Graduation · Kongju National University (2019)",
       certNamingTitle: "Naming Specialist Certificate (Private) · Korea Naming Association (2014)",
       certNote: "Personal info (birth date, issue no., verification no.) redacted · For display only",
-      certNamingNote: "Personal info (cert no., birth date, photo, seal) redacted · For display only",
-      signupSending: "Sending…",
-      signupSent: "Check your inbox and click the confirmation link. The guide follows after that.",
-      signupFail: "We could not send your request just now. Please try again in a few minutes."
+      certNamingNote: "Personal info (cert no., birth date, photo, seal) redacted · For display only"
     },
     ko: {
       eyebrow: "당신의 사주",
@@ -522,10 +513,7 @@
       certMaTitle: "동양학 석사 학위증명서 · 국립공주대학교 (2019)",
       certNamingTitle: "작명사 자격증 (민간자격) · 한국작명가협회 (2014)",
       certNote: "개인정보(생년월일·발급번호·원본대조번호) 비공개 처리 · 열람용",
-      certNamingNote: "개인정보(자격번호·생년월일·사진·직인) 비공개 처리 · 열람용",
-      signupSending: "보내는 중입니다…",
-      signupSent: "받은편지함에서 확인 링크를 눌러 주세요. 누르면 가이드가 메일로 옵니다.",
-      signupFail: "지금은 신청을 보내지 못했습니다. 잠시 뒤에 다시 해 주세요."
+      certNamingNote: "개인정보(자격번호·생년월일·사진·직인) 비공개 처리 · 열람용"
     }
   };
 

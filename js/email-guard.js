@@ -683,7 +683,7 @@
         if (rvError) rvError.hidden = true;
         if (rvNick) rvNick.value = "";
         if (rvText) rvText.value = "";
-        if (rvConsent) rvConsent.checked = true;
+        if (rvConsent) rvConsent.checked = false; // 제출 뒤에도 기본은 미체크(명시적 동의는 다음 후기에서 다시 받는다)
         if (rvSubmit) rvSubmit.hidden = true;
         if (rvDone) rvDone.hidden = false;
         try { if (rvDone) rvDone.scrollIntoView({ block: "nearest", behavior: "smooth" }); } catch (e) { /* 무시 */ }

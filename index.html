@@ -268,25 +268,6 @@
         <a class="btn results-guide-btn" data-guide href="https://siumyeongri.gumroad.com/l/saju-2027-guide" target="_blank" rel="noopener" data-i18n="rguide.btn">Get the free 2027 guide</a>
       </aside>
 
-      <!-- 가이드를 메일로 받기 (2026-12-24): app.js의 GUIDE_SIGNUP_URL이 비어 있으면 hidden 그대로 둔다(라이브에서 보이지 않음) -->
-      <section class="guide-signup" id="guide-signup" aria-labelledby="guide-signup-title" hidden>
-        <div class="guide-signup-copy">
-          <h3 id="guide-signup-title" data-i18n="signup.title">Or get the guide in your inbox</h3>
-          <p class="guide-signup-lede" data-i18n="signup.lede">One email address, nothing else. Click the confirmation link in the message we send, and the 2027 guide follows. Your chart is never sent with it.</p>
-        </div>
-        <form class="guide-signup-form" id="guide-signup-form">
-          <label class="guide-signup-label" for="guide-signup-email" data-i18n="signup.label">Email address</label>
-          <input type="email" id="guide-signup-email" name="email" required autocomplete="email" inputmode="email" spellcheck="false" autocapitalize="off" placeholder="you@example.com" data-i18n-attr="placeholder:signup.placeholder">
-          <label class="guide-signup-consent" for="guide-signup-consent">
-            <input type="checkbox" id="guide-signup-consent" required>
-            <span data-i18n="signup.consent">Send me the free 2027 guide and occasional notes from Siu Myeongri (about two a month). Your email address is kept by our mail service provider, only for these messages. Every message has an unsubscribe link. Your chart is never sent with it.</span>
-          </label>
-          <button type="submit" class="btn btn-ghost" id="guide-signup-submit" data-i18n="signup.submit">Send me the guide</button>
-          <p class="guide-signup-msg" id="guide-signup-msg" role="status" aria-live="polite"></p>
-        </form>
-      </section>
-
-
     </div>
   </section>
 
@@ -530,7 +511,11 @@
         enjoyment, not as medical, legal, financial, or psychological advice, and not as a
         prediction of events. You are the authority on your own life.
       </p>
-      <p class="small" data-i18n-html="foot.copy">© 2026 <span class="notranslate" translate="no">Siu Myeongri · 사주팔자 (시우명리학)</span>. All charts calculated in your browser. · <a href="privacy.html">Privacy Policy</a></p>
+      <p class="small" data-i18n-html="foot.copy">© 2026 <span class="notranslate" translate="no">Siu Myeongri · 사주팔자 (시우명리학)</span>. All charts calculated in your browser.</p>
+      <!-- en-footer-legal:start (영어 페이지만 — /ko/에는 한국어 foot-biz가 있다. build/make_ko_page.js가 걷어 간다) -->
+      <p class="small foot-legal"><a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms of Service</a> · <a href="mailto:butterfly0202@hanmail.net">Contact</a></p>
+      <p class="small foot-operator">Myeongseong TCS (Siu Myeongri · Saju Palja) · Representative: Young Choi · Business Registration No. 366-11-03183 · Mail-order sales registration No. 2026-Incheon Yeonsu-gu-3267</p>
+      <!-- en-footer-legal:end -->
     </div>
   </div>
 </footer>

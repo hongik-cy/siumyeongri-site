@@ -278,25 +278,6 @@
         <a class="btn results-guide-btn" data-guide href="../ko/siu-saju-2027-free-guide-ko.pdf" target="_blank" rel="noopener" data-i18n="rguide.btn">무료 5쪽 가이드 PDF 바로 받기</a>
       </aside>
 
-      <!-- 가이드를 메일로 받기 (2026-12-24): app.js의 GUIDE_SIGNUP_URL이 비어 있으면 hidden 그대로 둔다(라이브에서 보이지 않음) -->
-      <section class="guide-signup" id="guide-signup" aria-labelledby="guide-signup-title" hidden>
-        <div class="guide-signup-copy">
-          <h3 id="guide-signup-title" data-i18n="signup.title">또는 가이드를 메일로 받기</h3>
-          <p class="guide-signup-lede" data-i18n="signup.lede">받을 것은 이메일 주소 하나뿐입니다. 보내 드리는 메일의 확인 링크를 누르면 2027 가이드가 이어서 옵니다. 사주 정보는 함께 보내지 않습니다.</p>
-        </div>
-        <form class="guide-signup-form" id="guide-signup-form">
-          <label class="guide-signup-label" for="guide-signup-email" data-i18n="signup.label">받을 이메일</label>
-          <input type="email" id="guide-signup-email" name="email" required autocomplete="email" inputmode="email" spellcheck="false" autocapitalize="off" placeholder="example@gmail.com" data-i18n-attr="placeholder:signup.placeholder">
-          <label class="guide-signup-consent" for="guide-signup-consent">
-            <input type="checkbox" id="guide-signup-consent" required>
-            <span data-i18n="signup.consent">2027 무료 가이드와 시우명리 소식(한 달 두 번 정도)을 받겠습니다. 이메일 주소는 메일 발송 서비스 업체가 이 메일 발송에만 보관합니다. 모든 메일에 수신 거부 링크가 있습니다. 사주 정보는 함께 보내지 않습니다.</span>
-          </label>
-          <button type="submit" class="btn btn-ghost" id="guide-signup-submit" data-i18n="signup.submit">가이드 메일 받기</button>
-          <p class="guide-signup-msg" id="guide-signup-msg" role="status" aria-live="polite"></p>
-        </form>
-      </section>
-
-
     </div>
   </section>
   <section id="order-prep" class="order-prep free-event" aria-labelledby="order-prep-title">
@@ -414,7 +395,7 @@
           <textarea id="rv-text" name="rv-text" rows="2" maxlength="200" placeholder="예: 제 사주를 이렇게 풀어 주다니, 2027년 계획을 다시 보게 됐어요."></textarea>
         </div>
         <label class="check order-consent" for="rv-consent">
-          <input type="checkbox" id="rv-consent" checked>
+          <input type="checkbox" id="rv-consent">
           <span>별명·이니셜로 소개해도 괜찮아요 <span class="order-consent-sub">(인스타그램·블로그 등 · '무료 제공 후기' 표기)</span></span>
         </label>
         <p class="field-error" id="rv-error" role="alert" hidden></p>

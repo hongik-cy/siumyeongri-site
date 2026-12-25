@@ -441,34 +441,6 @@ input[type="date"]:focus, input[type="time"]:focus, select:focus {
   .results-guide-btn { width: 100%; }
 }
 
-/* 가이드를 메일로 받기 (2026-12-24): 가이드 카드 아래 이메일 한 칸. app.js의 GUIDE_SIGNUP_URL이 비어 있으면 숨은 채로 둔다 */
-.guide-signup {
-  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); align-items: start;
-  gap: clamp(1rem, 3.4vw, 2.4rem);
-  margin-top: 1.1rem; padding: clamp(1.3rem, 3.4vw, 2rem);
-  border: 1px solid var(--card-border); border-top: 2px solid var(--gold-bar);
-  background: #FFFFFF; color: var(--ink-deep);
-}
-.guide-signup[hidden] { display: none; }
-.guide-signup h3 { color: var(--ink-deep); margin: 0 0 .45rem; }
-.guide-signup-lede { margin: 0; font-size: .9rem; line-height: 1.65; color: #57503F; word-break: keep-all; }
-.guide-signup-form { display: grid; gap: .6rem; }
-.guide-signup-label { font-family: var(--sans); font-size: .8rem; color: var(--ink-deep); }
-.guide-signup-form input[type="email"] {
-  width: 100%; padding: .7rem .8rem; font: inherit; color: var(--ink-deep);
-  background: #FFFFFF; border: 1px solid #B9B09A; border-radius: 2px;
-}
-.guide-signup-form input[type="email"]:focus { outline: 2px solid var(--gold-soft); outline-offset: 1px; border-color: var(--gold); }
-.guide-signup-consent {
-  display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .55rem; align-items: start;
-  font-size: .82rem; line-height: 1.6; color: #57503F; word-break: keep-all; cursor: pointer;
-  text-transform: none; letter-spacing: normal;
-}
-.guide-signup-consent input { margin-top: .3rem; }
-.guide-signup-form button { justify-self: start; }
-.guide-signup-msg { min-height: 1.4em; margin: 0; font-size: .85rem; color: var(--ink-deep); }
-@media (max-width: 760px) { .guide-signup { grid-template-columns: 1fr; } }
-
 /* report cta */
 .report-cta { border: 1px solid var(--line); background: var(--paper-2); padding: clamp(1.6rem, 4vw, 2.8rem); }
 .report-cta-inner { display: grid; grid-template-columns: 1.15fr .85fr; gap: clamp(1.6rem, 4vw, 3rem); }
@@ -991,6 +963,10 @@ html[lang="ko"] .buy .sample-link.is-locked::after { content: none; }
 .notice-body .notice-form { background: var(--paper); border: 1px solid var(--line-soft); padding: .75rem .85rem; font-size: .79rem; }
 .foot-biz-wrap { margin-top: 1.6rem; padding-top: 1.2rem; border-top: 1px solid var(--line-soft); }
 .foot-biz { margin: 0; font-size: .72rem; line-height: 1.75; color: var(--ink-faint); word-break: keep-all; overflow-wrap: break-word; }
+/* EN footer (2026-12-25): 조건 링크 · 사업자 한 줄 (index.html · privacy.html · terms.html) */
+.foot-legal { margin: .4rem 0 0; }
+.foot-legal a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--gold-soft); text-underline-offset: 2px; }
+.foot-operator { margin: .5rem 0 0; line-height: 1.65; }
 @media (max-width: 480px) { .notice-body p { font-size: .8rem; } .foot-biz { font-size: .68rem; } }
 
 /* ── /ko/privacy.html · /ko/terms.html (2026-12-20) ── */

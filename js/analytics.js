@@ -44,7 +44,15 @@
   }
 
   var utm = captureUtm();
-  var enabled = !!(GA4_MEASUREMENT_ID || META_PIXEL_ID) && !(global.navigator && global.navigator.doNotTrack === "1");
+  // Do Not Track: 브라우저마다 "1" 또는 "yes"로 보내고, navigator가 아닌 window에 두는 곳도 있다.
+  function dntOn() {
+    var n = global.navigator || {};
+    var v = n.doNotTrack;
+    if (v == null) v = global.doNotTrack;
+    if (v == null) v = n.msDoNotTrack;
+    return v === "1" || v === "yes";
+  }
+  var enabled = !!(GA4_MEASUREMENT_ID || META_PIXEL_ID) && !dntOn();
   var loaded = false;
 
   function load() {

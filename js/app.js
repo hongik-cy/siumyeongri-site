@@ -23,11 +23,7 @@
       guide: "ko/siu-saju-2027-free-guide-ko.pdf"
     }
   };
-  // 가이드 메일 신청 (2026-12-24): 메일 발송 서비스(ESP) 폼 주소. 비워 두면 결과 화면의 이메일 칸은 숨은 채로 있다.
-  // 계정을 만들고 주소가 정해지면 여기에 넣는다. 폼의 이메일 칸 이름이 email이 아니면 GUIDE_SIGNUP_FIELD도 그 이름으로 맞춘다.
-  // 보내는 값은 이메일 한 칸뿐이다. 생년월일·차트는 이 요청에 넣지 않는다.
-  var GUIDE_SIGNUP_URL = "";
-  var GUIDE_SIGNUP_FIELD = "email";
+  // 가이드 메일 신청 칸은 2026-12-25 정리했다. 가이드는 사이트에서 바로 받는다.
   function links() { return LINKS[I.lang()] || LINKS.en; }
 
   // 2026-12-24 크리스마스 무료 이벤트: /ko/는 리틀리를 거치지 않고 페이지 안 1단계 신청 폼(#order-prep)으로 바로 보낸다.
@@ -1026,35 +1022,6 @@
     });
   }
 
-  // ---------------------------------------------------------------- 가이드 메일 신청 (2026-12-24)
-  // GUIDE_SIGNUP_URL이 있을 때만 칸을 보여 주고 제출을 잇는다. no-cors라 ESP 응답은 읽을 수 없어서,
-  // 요청 자체가 네트워크에서 실패했을 때만 오류로 본다. 성공 문구는 "확인 링크를 누르라"는 안내다(더블 옵트인 전제).
-  function wireGuideSignup() {
-    var box = $("#guide-signup");
-    var form = $("#guide-signup-form");
-    if (!box || !form || !GUIDE_SIGNUP_URL) return;
-    var email = $("#guide-signup-email");
-    var submit = $("#guide-signup-submit");
-    var msg = $("#guide-signup-msg");
-    box.hidden = false;
-    form.addEventListener("submit", function (ev) {
-      ev.preventDefault();
-      if (!form.checkValidity()) { form.reportValidity(); return; }
-      var body = new URLSearchParams();
-      body.append(GUIDE_SIGNUP_FIELD, email.value.trim());
-      submit.disabled = true;
-      msg.textContent = t("signupSending");
-      fetch(GUIDE_SIGNUP_URL, { method: "POST", mode: "no-cors", body: body }).then(function () {
-        msg.textContent = t("signupSent");
-        form.reset();
-      }, function () {
-        msg.textContent = t("signupFail");
-      }).then(function () {
-        submit.disabled = false;
-      });
-    });
-  }
-
   // ---------------------------------------------------------------- 학위증명서 확대 모달 (2026-12-21)
   // 권위 이력 카드 안의 비공개 처리본 썸네일(.cert-thumb)을 누르면 <dialog>를 뺬운다.
   // 닫기: 닫기 버튼 · ESC(브라우저 기본) · 배경 클릭. showModal을 못 쓰는 브라우저는 새 탭으로 연다.
@@ -1272,6 +1239,5 @@
   I.init();   // 이 페이지 언어(/ = 영어, /ko/ = 한국어)로 고정 문구를 입히고 위 onChange가 화면을 맞춘다
   wireLinks(); // 사주를 세우기 전 첫 화면에서도 가이드·결제 링크를 언어에 맞춘다
   wireCertModal(); // 학위증명서 썸네일 → 확대 모달
-  wireGuideSignup(); // 가이드 메일 신청 칸 (GUIDE_SIGNUP_URL이 있을 때만 보인다)
   initHandoff(); // 물상 페이지에서 넘어온 사주 정보가 있으면 채우고 바로 계산한다
 })();
