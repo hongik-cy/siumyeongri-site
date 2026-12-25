@@ -2,20 +2,24 @@
    개인정보 원칙: 생년월일·시간·성별·이름·메일·원국 글자(일간 포함)는 어떤 경우에도 보내지 않는다.
    - 이벤트 이름과 파라미터 키는 아래 허용 목록에 있는 것만 나가고, 값은 짧은 영문 소문자 토큰만 통과한다.
    - UTM(utm_source·medium·campaign·content·term)은 이 탭의 sessionStorage에만 두고 이벤트에 붙인다.
-   - GA4 측정 ID는 2026-12-25 시우명리 웹 스트림(G-C4ZR0T04N9)으로 연결했다. Meta Pixel ID는 빈 값(미연결).
+   - GA4 측정 ID는 2026-12-25 시우명리 웹 스트림(G-C4ZR0T04N9)으로 연결했다. Meta Pixel ID는 1440720574538539로 연결했다(2026-12-25).
    - 개인정보 처리방침(web/ko/privacy.html 2·5·6·11절, web/privacy.html)에 GA4 고지를 함께 넣었다.
    - EU/UK GDPR·ePrivacy 대응(2026-12-25, 클로드 #54): GA4 Consent Mode v2 기본 거부 — gtag('js')·gtag('config')보다 먼저
      consent default에서 저장 4종(ad_storage·ad_user_data·ad_personalization·analytics_storage)을 모두 'denied'로 둔다.
-     동의 배너는 아직 없으므로 저장은 늘 denied로 남고, 쿠키 없는 집계 신호(cookieless ping)만 나간다.
-   - Meta Pixel(2026-12-25 설계, 클로드 #51): META_PIXEL_ID가 비어 있으면 코드는 있어도 아무것도 로드하지 않는다. ID를 채워도
-     마케팅 동의(setMarketingConsent(true))가 오기 전에는 fbevents.js를 불러오지 않는다. 동의 배너는 아직 없으므로 지금은 늘 꺼져 있다.
+   - 동의 배너(2026-12-25): 이 파일이 화면 아래에 띠를 직접 그린다(HTML 수정 없음). 고른 값이 없을 때만 보이고,
+     고른 값은 localStorage의 'siu_consent'('granted' | 'denied')에 남겨 다시 묻지 않는다. /ko/* 는 한국어, 그 밖은 영어.
+     '동의' → SiuAnalytics.setConsent(true) → setMarketingConsent(true): fbevents.js 로드·init·PageView 즉시 전송 +
+     GA4 consent update(analytics_storage 포함 저장 4종 granted).
+     '거부' → analytics_storage denied 유지, Pixel(fbevents.js)은 불러오지 않는다.
+   - Meta Pixel(2026-12-25, 클로드 #51): META_PIXEL_ID가 비어 있으면 코드는 있어도 아무것도 로드하지 않는다. ID가 있어도
+     마케팅 동의(setMarketingConsent(true))가 오기 전에는 fbevents.js를 불러오지 않는다.
      커머스 훅 3종: SiuAnalytics.commerce("ViewContent"|"InitiateCheckout"|"Purchase", {placement, product, value, currency}).
    사용: SiuAnalytics.track("iljin_share_card", { format: "9x16" }) */
 (function (global) {
   "use strict";
 
   var GA4_MEASUREMENT_ID = "G-C4ZR0T04N9"; // 시우명리 웹 스트림(2026-12-25 연결) — 비어 있으면 로드하지 않는다(no-op)
-  var META_PIXEL_ID = ""; // 예: "1234567890123456" — 비어 있으면 로드하지 않는다
+  var META_PIXEL_ID = "1440720574538539"; // 시우명리 Meta 픽셀(2026-12-25 연결) — 비어 있으면 로드하지 않는다
 
   var EVENTS = {
     view_iljin: "ViewContent", iljin_select_stem: "CustomizeProduct", iljin_share_card: "Share",
@@ -29,6 +33,22 @@
   var COMMERCE = { ViewContent: "view_item", InitiateCheckout: "begin_checkout", Purchase: "purchase" };
   var CURRENCIES = { krw: "KRW", usd: "USD" };
   var SS_KEY = "siu_utm";
+  var CONSENT_KEY = "siu_consent"; // "granted" | "denied" — 고른 값이 없으면 배너를 띄운다
+  var BANNER_ID = "siu-consent-banner";
+  var BANNER_CSS =
+    "#siu-consent-banner{position:fixed;left:0;right:0;bottom:0;z-index:75;" +
+    "display:flex;align-items:center;gap:8px;max-width:620px;margin:0 auto;padding:6px 12px calc(6px + env(safe-area-inset-bottom,0px)) 16px;" +
+    "background:#FFFDF9;color:#1F1E1C;border:1px solid #D9C9AC;border-bottom:0;border-radius:14px 14px 0 0;" +
+    "box-shadow:0 -8px 24px -14px rgba(23,21,15,.38);box-sizing:border-box;text-align:left;" +
+    "font-family:'Pretendard','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',Arial,sans-serif;font-size:12.5px;line-height:1.35;}" +
+    "#siu-consent-banner .siu-consent-text{flex:1 1 auto;min-width:0;margin:0;padding:0;color:#2B261C;font-family:inherit;font-size:12.5px;line-height:1.35;font-weight:500;word-break:keep-all;overflow-wrap:anywhere;}" +
+    "#siu-consent-banner .siu-consent-btn{flex:0 0 auto;min-height:36px;margin:0;padding:0 12px;border-radius:999px;font-family:inherit;font-size:13px;font-weight:700;line-height:1;white-space:nowrap;cursor:pointer;-webkit-appearance:none;appearance:none;}" +
+    "#siu-consent-banner .siu-consent-deny{background:transparent;color:#57503F;border:1px solid #D9C9AC;}" +
+    "#siu-consent-banner .siu-consent-allow{background:#A82E24;color:#FFFDF9;border:1px solid #A82E24;}" +
+    "#siu-consent-banner .siu-consent-btn:focus-visible{outline:2px solid #A9824E;outline-offset:2px;}" +
+    "html.siu-consent-on body{padding-bottom:56px !important;}" +
+    "@media (min-width:700px){#siu-consent-banner{padding:8px 16px 8px 20px;gap:10px;}#siu-consent-banner .siu-consent-text{font-size:13px;}}" +
+    "@media (max-width:360px){#siu-consent-banner{padding:5px 8px calc(5px + env(safe-area-inset-bottom,0px)) 10px;gap:6px;}#siu-consent-banner .siu-consent-text{font-size:11.5px;}#siu-consent-banner .siu-consent-btn{padding:0 10px;font-size:12.5px;}}";
   var TOKEN = /^[a-z0-9_.\-]{1,40}$/;
 
   function clean(v) {
@@ -73,7 +93,7 @@
       global.dataLayer = global.dataLayer || [];
       global.gtag = function () { global.dataLayer.push(arguments); };
       // GA4 Consent Mode v2 기본 거부: 동의하기 전에는 광고·분석 저장을 모두 'denied'로 시작한다(쿠키 없는 측정만).
-      // gtag('js')·gtag('config')보다 반드시 먼저 불러야 한다. 지금은 동의 배너가 없어 이 거부 상태가 그대로 유지된다.
+      // gtag('js')·gtag('config')보다 반드시 먼저 불러야 한다. 배너에서 '동의'를 누르면 setConsent(true)가 consented update로 바꾼다.
       global.gtag("consent", "default", {
         ad_storage: "denied",
         ad_user_data: "denied",
@@ -108,7 +128,8 @@
     global.fbq("track", "PageView");
   }
 
-  // 동의 배너(추후)가 부르는 단일 진입점. true=광고·마케팅 동의, false=철회.
+  // 광고·마케팅 동의 진입점(기존 테스트·commerce 훅 호환). true=광고 3종 granted + Pixel 로드, false=철회.
+  // 배너의 '동의'/'거부'는 아래 setConsent()가 이 함수를 부른다.
   function setMarketingConsent(granted) {
     marketingConsent = granted === true;
     try {
@@ -122,9 +143,92 @@
     return marketingConsent;
   }
 
+  // 저장된 선택(localStorage 'siu_consent')을 읽고 쓴다. 저장소가 막힌 환경은 선택을 남기지 못하므로 배너가 매번 뜬다.
+  function readConsentChoice() {
+    try { var v = global.localStorage.getItem(CONSENT_KEY); return v === "granted" || v === "denied" ? v : ""; }
+    catch (e) { return ""; }
+  }
+  function saveConsentChoice(v) { try { global.localStorage.setItem(CONSENT_KEY, v); } catch (e) {} }
+
+  function removeBanner() {
+    var d = global.document;
+    if (!d || !d.getElementById) return;
+    var el = d.getElementById(BANNER_ID);
+    if (el && el.parentNode) el.parentNode.removeChild(el);
+    if (d.documentElement && d.documentElement.classList) d.documentElement.classList.remove("siu-consent-on");
+  }
+
+  // 동의 배너·저장된 선택이 부르는 단일 진입점. true=전체 동의(GA4 저장 + 마케팅), false=거부.
+  // '동의'면 setMarketingConsent(true)가 fbevents.js를 불러 init·PageView를 바로 보낸다.
+  function setConsent(granted) {
+    granted = granted === true;
+    saveConsentChoice(granted ? "granted" : "denied");
+    removeBanner();
+    setMarketingConsent(granted);
+    try {
+      if (global.gtag && GA4_MEASUREMENT_ID) global.gtag("consent", "update", { analytics_storage: granted ? "granted" : "denied" });
+    } catch (e) { /* 측정 실패가 화면을 막지 않는다 */ }
+    return granted;
+  }
+
+  function injectBannerCss() {
+    var d = global.document;
+    if (d.getElementById("siu-consent-css")) return;
+    var st = d.createElement("style");
+    st.id = "siu-consent-css";
+    st.textContent = BANNER_CSS;
+    (d.head || d.body).appendChild(st);
+  }
+
+  function makeConsentButton(d, cls, label, granted) {
+    var b = d.createElement("button");
+    b.type = "button";
+    b.className = "siu-consent-btn " + cls;
+    b.textContent = label;
+    b.addEventListener("click", function () { setConsent(granted); });
+    return b;
+  }
+
+  // 고른 값이 없을 때만 화면 아래에 한 줄 띠를 띄운다. /ko/* 는 한국어, 그 밖은 영어.
+  function showBanner() {
+    var d = global.document;
+    if (!d || !d.body || !d.getElementById || d.getElementById(BANNER_ID)) return;
+    if (!enabled || dntOn() || readConsentChoice()) return;
+    var ko = /^\/ko(\/|$)/.test(String((global.location && global.location.pathname) || ""));
+    injectBannerCss();
+    var el = d.createElement("div");
+    el.id = BANNER_ID;
+    el.setAttribute("role", "dialog");
+    el.setAttribute("aria-label", ko ? "쿠키 사용 동의" : "Cookie consent");
+    el.setAttribute("aria-describedby", "siu-consent-text");
+    var p = d.createElement("p");
+    p.id = "siu-consent-text";
+    p.className = "siu-consent-text";
+    p.textContent = ko ? "방문 통계와 맞춤 안내를 위해 쿠키를 사용합니다." : "We use cookies for analytics & ad measurement.";
+    el.appendChild(p);
+    el.appendChild(makeConsentButton(d, "siu-consent-deny", ko ? "거부" : "Decline", false));
+    el.appendChild(makeConsentButton(d, "siu-consent-allow", ko ? "동의" : "Accept", true));
+    d.body.appendChild(el);
+    // 띠가 떠 있는 동안에는 문서 끝 여백을 56px 늘려 꼬리말이 띠에 가리지 않게 한다(첫 화면 배치는 그대로).
+    if (d.documentElement && d.documentElement.classList) d.documentElement.classList.add("siu-consent-on");
+  }
+
   // 페이지를 열면 공식 gtag.js를 곧바로 불러 consent default(거부) → js → config(page_view) 순서로 보낸다.
   // ID가 없거나 추적 거부(Do Not Track)면 enabled=false라 아무것도 로드하지 않는다. Node 테스트(document 없음)에서는 건너뛴다.
   if (enabled && global.document) load();
+
+  // 저장해 둔 선택 복원: '동의'면 이번 방문에서도 곧바로 Pixel을 불러 PageView를 보내고, '거부'면 Pixel 없이 둔다.
+  if (enabled && global.document && readConsentChoice() === "granted") setConsent(true);
+
+  function initConsentUi() {
+    if (!enabled || !global.document) return;
+    if (readConsentChoice()) return; // 이미 고른 값이 있으면 배너를 다시 띄우지 않는다
+    showBanner();
+  }
+  if (global.document) {
+    if (global.document.readyState === "loading") global.document.addEventListener("DOMContentLoaded", initConsentUi);
+    else initConsentUi();
+  }
 
   // 허용 목록을 통과한 파라미터만 남긴다(테스트에서도 쓰도록 노출).
   function sanitize(params) {
@@ -205,5 +309,5 @@
     return true;
   }
 
-  global.SiuAnalytics = { commerce: commerce, setMarketingConsent: setMarketingConsent, pixelLoaded: function () { return pixelLoaded; }, track: track, sanitize: sanitize, utm: function () { return utm; }, enabled: function () { return enabled; }, EVENTS: EVENTS };
+  global.SiuAnalytics = { commerce: commerce, setMarketingConsent: setMarketingConsent, setConsent: setConsent, consent: function () { return readConsentChoice(); }, pixelLoaded: function () { return pixelLoaded; }, track: track, sanitize: sanitize, utm: function () { return utm; }, enabled: function () { return enabled; }, EVENTS: EVENTS };
 })(typeof window !== "undefined" ? window : globalThis);
