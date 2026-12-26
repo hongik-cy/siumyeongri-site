@@ -1106,6 +1106,7 @@
       var cands = [];
       if (global.DANBI_ASSETS && typeof global.DANBI_ASSETS[key] === 'string' && global.DANBI_ASSETS[key]) cands.push(global.DANBI_ASSETS[key]);
       cands.push('assets/danbi_' + key + '.jpg');
+      cands.push('assets/danbi_' + key + '.jpg?r=3');
       var i = 0;
       function tryNext() {
         if (i >= cands.length) { imgCache[key] = null; resolve(null); return; }

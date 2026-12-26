@@ -280,7 +280,7 @@
     var cands = [];
     if (global.DANBI_ASSETS && typeof global.DANBI_ASSETS[key] === 'string' && global.DANBI_ASSETS[key]) cands.push(global.DANBI_ASSETS[key]);
     cands.push('assets/danbi_' + key + '.jpg');
-    cands.push('assets/danbi_' + key + '.jpg?r=2');
+    cands.push('assets/danbi_' + key + '.jpg?r=3');
     function tryNext(i) {
       if (i >= cands.length) { imgCache[key] = { status: 'fail' }; return Promise.resolve(null); }
       return loadImageOnce(cands[i]).then(function (im) {
