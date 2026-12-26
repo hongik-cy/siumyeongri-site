@@ -911,7 +911,7 @@ input{font:inherit; color:inherit;}
 <script src="hidden-point.js"></script>
 <script src="danbi-data.js"></script>
 <script src="danbi-assets.js?v=20261226v3"></script>
-<script src="danbi-card.js"></script>
+<script src="danbi-card.js?v=20261226_60"></script>
 <script src="mulsang-rules.js"></script>
 <script src="mulsang.js"></script>
 <script>
@@ -1222,6 +1222,8 @@ input{font:inherit; color:inherit;}
     res.luckForward = !!(chart.luck && chart.luck.forward);
     res.luckDir = res.luckForward ? '대운 순행' : '대운 역행';
     res.dm = dm; res.mb = mb;
+    /* 일주(일간+일지) 60갑자 index — 단비 60일주 그림 매핑용 (0=甲子 … 59=癸亥) */
+    res.ilju = chart.pillars.day.index;
     return res;
   }
 

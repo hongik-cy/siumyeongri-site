@@ -97,6 +97,28 @@
   for (var _si = 0; _si < STEM_KEYS.length; _si++) STEM[STEM_KEYS[_si]].key = STEM_KEYS[_si];
   function stemOf(row) { return STEM[DD.stems[row.s]] || STEM.gap; }
 
+  /* 60 day-pillar keys — same order as the saju engine's day.index (0 = 甲子 … 59 = 癸亥).
+     2026-12-26: the 60-day-pillar artwork (danbi-60-pure) now feeds the card art.
+     When a day pillar is known its own figure is drawn; without one (friend relay) or on a load
+     failure the card falls back to the ten day-master figures. */
+  var BRANCH_KEYS = ['ja', 'chuk', 'in', 'myo', 'jin', 'sa', 'o', 'mi', 'sin', 'yu', 'sul', 'hae'];
+  var ILJU_KEYS = [];
+  for (var _ij = 0; _ij < 60; _ij++) ILJU_KEYS.push(STEM_KEYS[_ij % 10] + BRANCH_KEYS[_ij % 12]);
+  function iljuKeyOf(idx) {
+    return (typeof idx === 'number' && idx >= 0 && idx < 60 && Math.floor(idx) === idx) ? ILJU_KEYS[idx] : null;
+  }
+  /* one shared folder (web/mulsang/assets/ilju/) serves both /mulsang/ and /ko/mulsang/ */
+  var ILJU_BASE = (typeof global.DANBI_ILJU_BASE === 'string' && global.DANBI_ILJU_BASE) || 'assets/ilju/';
+  var ILJU_BUNDLE = (typeof global.DANBI60_BUNDLE === 'string' && global.DANBI60_BUNDLE) || 'danbi-assets-60.js';
+  var ILJU_V = '?v=20261226_60';
+  var OPAQUE_ORIGIN = (function () {
+    try {
+      if (typeof location === 'undefined') return false;
+      if (location.protocol === 'file:') return true;
+      return !location.origin || location.origin === 'null' || location.origin === 'undefined';
+    } catch (e) { return false; }
+  })();
+
   /* ------------------------------------------------------------------ geometry (px on the 1080 canvas) */
   /* the art files are RGB (a soft studio backdrop, not transparent), so the square
      is drawn slightly larger than the circle (1.08 × diameter) to fill the porcelain disc
@@ -1097,7 +1119,17 @@
 
   /* ------------------------------------------------------------------ fonts + images */
   var imgCache = {};
-  function loadCharacter(stemIdx) {
+  function loadImageOnce(src) {
+    return new Promise(function (resolve) {
+      if (typeof Image === 'undefined') { resolve(null); return; }
+      var img = new Image();
+      img.onload = function () { resolve(img.naturalWidth ? img : null); };
+      img.onerror = function () { resolve(null); };
+      img.src = src;
+    });
+  }
+  /* ten day-master figures (v3) — default before a day pillar is known, and fallback */
+  function loadStemCharacter(stemIdx) {
     var key = DD.stems[stemIdx];
     if (Object.prototype.hasOwnProperty.call(imgCache, key)) return Promise.resolve(imgCache[key]);
     return new Promise(function (resolve) {
@@ -1117,6 +1149,53 @@
       }
       tryNext();
     });
+  }
+  /* 60 day-pillar figures — over https the ~45KB file is fetched on demand; the data URL bundle
+     (danbi-assets-60.js) is loaded only for file:// / opaque-origin WebViews or if the file fails. */
+  var iljuBundlePromise = null;
+  function loadIljuBundle() {
+    if (global.DANBI60_ASSETS) return Promise.resolve(global.DANBI60_ASSETS);
+    if (iljuBundlePromise) return iljuBundlePromise;
+    iljuBundlePromise = new Promise(function (resolve) {
+      try {
+        if (typeof document === 'undefined') { resolve(null); return; }
+        var s = document.createElement('script');
+        s.async = true;
+        s.onload = function () { resolve(global.DANBI60_ASSETS || null); };
+        s.onerror = function () { resolve(null); };
+        s.src = ILJU_BUNDLE + ILJU_V;
+        (document.head || document.documentElement).appendChild(s);
+      } catch (e) { resolve(null); }
+    });
+    return iljuBundlePromise;
+  }
+  function loadIljuCharacter(key) {
+    var ck = '60:' + key;
+    if (Object.prototype.hasOwnProperty.call(imgCache, ck)) return Promise.resolve(imgCache[ck]);
+    function fromBundle() {
+      return loadIljuBundle().then(function (B) {
+        if (!B || typeof B[key] !== 'string' || !B[key]) return null;
+        return loadImageOnce(B[key]);
+      });
+    }
+    function fromUrl() { return loadImageOnce(ILJU_BASE + 'danbi_60_' + key + '.jpg' + ILJU_V); }
+    var p = OPAQUE_ORIGIN ? fromBundle() : fromUrl().then(function (img) {
+      if (img) return img;
+      return fromBundle();
+    });
+    return p.then(function (img) {
+      imgCache[ck] = (img && img.naturalWidth) ? img : null;
+      return imgCache[ck];
+    });
+  }
+  function loadCharacter(stemIdx, iljuIdx) {
+    var ikey = iljuKeyOf(iljuIdx);
+    if (ikey) {
+      return loadIljuCharacter(ikey).then(function (img) {
+        return img || loadStemCharacter(stemIdx);
+      });
+    }
+    return loadStemCharacter(stemIdx);
   }
   function fontsReady() {
     if (typeof document === 'undefined' || !document.fonts) return Promise.resolve();
@@ -1141,8 +1220,8 @@
     var ctx = canvas.getContext('2d');
     if (!ctx) return Promise.reject(new Error('no 2d context'));
     var buddy = opts.buddy || null;
-    var need = [loadCharacter(row.s)];
-    if (buddy) need.push(loadCharacter(buddy.s));
+    var need = [loadCharacter(row.s, row.ilju)];
+    if (buddy) need.push(loadCharacter(buddy.s, buddy.ilju));
     return fontsReady().then(function () { return Promise.all(need); }).then(function (imgs) {
       ctx.clearRect(0, 0, dim.w, dim.h);
       var o = {
@@ -1213,7 +1292,10 @@
     elemKey: elemKey,
     buddyLine: buddyLine,
     buddyKind: buddyKind,
+    ILJU_KEYS: ILJU_KEYS,
+    iljuKeyOf: iljuKeyOf,
     loadCharacter: loadCharacter,
+    loadIljuCharacter: loadIljuCharacter,
     fontsReady: fontsReady,
     draw: draw,
     exportPNG: exportPNG,

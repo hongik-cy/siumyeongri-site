@@ -10,6 +10,27 @@
 
   var STEM_KEYS = ['gap', 'eul', 'byeong', 'jeong', 'mu', 'gi', 'gyeong', 'sin', 'im', 'gye'];
 
+  /* 60갑자 일주 키 — 사주 엔진 day.index(0=甲子 … 59=癸亥)와 같은 순서.
+     2026-12-26: 순수 단비 60일주 원본(danbi-60-pure)을 웹에 연동.
+     일주(일간+일지)가 계산되면 그 일주의 그림을 쓰고, 없거나 로딩에 실패하면 기존 일간 10종으로 떨어진다. */
+  var BRANCH_KEYS = ['ja', 'chuk', 'in', 'myo', 'jin', 'sa', 'o', 'mi', 'sin', 'yu', 'sul', 'hae'];
+  var ILJU_KEYS = [];
+  for (var _ij = 0; _ij < 60; _ij++) ILJU_KEYS.push(STEM_KEYS[_ij % 10] + BRANCH_KEYS[_ij % 12]);
+  function iljuKeyOf(idx) {
+    return (typeof idx === 'number' && idx >= 0 && idx < 60 && Math.floor(idx) === idx) ? ILJU_KEYS[idx] : null;
+  }
+  /* 60일주 에셋 — web/mulsang/assets/ilju/ 한 벌을 두 페이지가 공유한다(/ko/mulsang/은 ../ 경로) */
+  var ILJU_BASE = (typeof global.DANBI_ILJU_BASE === 'string' && global.DANBI_ILJU_BASE) || '../../mulsang/assets/ilju/';
+  var ILJU_BUNDLE = (typeof global.DANBI60_BUNDLE === 'string' && global.DANBI60_BUNDLE) || '../../mulsang/danbi-assets-60.js';
+  var ILJU_V = '?v=20261226_60';
+  var OPAQUE_ORIGIN = (function () {
+    try {
+      if (typeof location === 'undefined') return false;
+      if (location.protocol === 'file:') return true;
+      return !location.origin || location.origin === 'null' || location.origin === 'undefined';
+    } catch (e) { return false; }
+  })();
+
   var SERIF = 'Hahmlet, "Noto Serif CJK KR", "Nanum Myeongjo", Batang, serif';
   var SANS = 'Pretendard, "Apple SD Gothic Neo", "Noto Sans CJK KR", sans-serif';
   var MONO = '"JetBrains Mono", "D2Coding", "Courier New", monospace';
@@ -271,7 +292,8 @@
       im.src = src;
     });
   }
-  function loadCharacter(stemIdx) {
+  /* 일간 10종(v3) — 일주 계산 전 기본값이자 60일주 로딩 실패 시 폴백 */
+  function loadStemCharacter(stemIdx) {
     var key = STEM_KEYS[stemIdx] || STEM_KEYS[0];
     var c = imgCache[key];
     if (c && c.status === 'ok') return Promise.resolve(c.img);
@@ -289,6 +311,58 @@
       });
     }
     return tryNext(0);
+  }
+
+  /* 일주 60종 그림 — https에서는 파일(assets/ilju, ~45KB)을 지연 로딩하고,
+     file://·opaque origin 웹뷰에서만 필요할 때 data URL 번들(danbi-assets-60.js)을 동적으로 읽는다. */
+  var iljuBundlePromise = null;
+  function loadIljuBundle() {
+    if (global.DANBI60_ASSETS) return Promise.resolve(global.DANBI60_ASSETS);
+    if (iljuBundlePromise) return iljuBundlePromise;
+    iljuBundlePromise = new Promise(function (resolve) {
+      try {
+        if (typeof document === 'undefined') { resolve(null); return; }
+        var s = document.createElement('script');
+        s.async = true;
+        s.onload = function () { resolve(global.DANBI60_ASSETS || null); };
+        s.onerror = function () { resolve(null); };
+        s.src = ILJU_BUNDLE + ILJU_V;
+        (document.head || document.documentElement).appendChild(s);
+      } catch (e) { resolve(null); }
+    });
+    return iljuBundlePromise;
+  }
+  function loadIljuCharacter(key) {
+    var ck = '60:' + key;
+    var c = imgCache[ck];
+    if (c && c.status === 'ok') return Promise.resolve(c.img);
+    if (c && c.status === 'fail') return Promise.resolve(null);
+    function fromBundle() {
+      return loadIljuBundle().then(function (B) {
+        if (!B || typeof B[key] !== 'string' || !B[key]) return null;
+        return loadImageOnce(B[key]);
+      });
+    }
+    function fromUrl() {
+      return loadImageOnce(ILJU_BASE + 'danbi_60_' + key + '.jpg' + ILJU_V);
+    }
+    var p = OPAQUE_ORIGIN ? fromBundle() : fromUrl().then(function (im) {
+      if (im && im.naturalWidth) return im;
+      return fromBundle();
+    });
+    return p.then(function (im) {
+      if (im && im.naturalWidth) { imgCache[ck] = { status: 'ok', img: im }; return im; }
+      imgCache[ck] = { status: 'fail' }; return null;
+    });
+  }
+  function loadCharacter(stemIdx, iljuIdx) {
+    var ikey = iljuKeyOf(iljuIdx);
+    if (ikey) {
+      return loadIljuCharacter(ikey).then(function (im) {
+        return im || loadStemCharacter(stemIdx);
+      });
+    }
+    return loadStemCharacter(stemIdx);
   }
 
   /* ---------- 빗방울 모양 ---------- */
@@ -985,9 +1059,9 @@
     var t = TRACKS[track];
     if (!t) return Promise.reject(new Error('unknown track: ' + track));
     return fontsReady().then(function () {
-      return loadCharacter(result.stem);
+      return loadCharacter(result.stem, result.ilju);
     }).then(function (img) {
-      var needB = (track === 'buddy') && opts.buddy ? loadCharacter(opts.buddy.stem) : Promise.resolve(null);
+      var needB = (track === 'buddy') && opts.buddy ? loadCharacter(opts.buddy.stem, opts.buddy.ilju) : Promise.resolve(null);
       return Promise.all([img, needB]);
     }).then(function (imgs) {
       canvas.width = t.w; canvas.height = t.h;
@@ -1100,7 +1174,10 @@
     pairIndex: pairIndex,
     withIrae: withIrae,
     pad3: pad3,
+    ILJU_KEYS: ILJU_KEYS,
+    iljuKeyOf: iljuKeyOf,
     loadCharacter: loadCharacter,
+    loadIljuCharacter: loadIljuCharacter,
     lastLayout: lastLayout
   };
 })(typeof window !== 'undefined' ? window : this);

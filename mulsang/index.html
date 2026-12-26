@@ -996,7 +996,7 @@ a.btn-primary, a.btn-ghost{text-decoration:none;}
 <script src="hidden-point.js"></script>
 <script src="danbi-data.js"></script>
 <script src="danbi-assets.js?v=20261226v3"></script>
-<script src="danbi-card.js"></script>
+<script src="danbi-card.js?v=20261226_60"></script>
 <script src="mulsang-rules.js"></script>
 <script src="../js/analytics.js"></script>
 <script src="mulsang.js"></script>
@@ -1665,6 +1665,13 @@ a.btn-primary, a.btn-ghost{text-decoration:none;}
     /* Season Spirit card — 120 editions, edition = stemIdx × 12 + branchIdx + 1 */
     var edition = STEM_ORDER.indexOf(dm) * 12 + BRANCH_ORDER.indexOf(mb) + 1;
     var row = (window.DANBI_CARD && window.DANBI_CARD.rowOf(edition)) || null;
+    /* day pillar (60) → its own 60-day-pillar figure; clone so the shared DANBI_DATA row stays untouched */
+    if (row) {
+      var rowWithIlju = {};
+      for (var rk in row) if (Object.prototype.hasOwnProperty.call(row, rk)) rowWithIlju[rk] = row[rk];
+      rowWithIlju.ilju = chart.pillars.day.index;
+      row = rowWithIlju;
+    }
     currentRow = row;
     currentIcon = (hp.matched && window.DANBI_CARD) ? DANBI_CARD.propFor(hp.key) : null;
     if (hp.matched) {
