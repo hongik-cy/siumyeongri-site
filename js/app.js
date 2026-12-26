@@ -18,7 +18,7 @@
       guide: "https://siumyeongri.gumroad.com/l/saju-2027-guide"
     },
     ko: {
-      checkout: "https://litt.ly/siumyeongri",
+      checkout: "https://litt.ly/siumyeongri/sale/Of55gV4",
       sample: "sample_master_report_ko.pdf",
       guide: "ko/siu-saju-2027-free-guide-ko.pdf"
     }
@@ -988,10 +988,11 @@
     var L = links();
     var btn = $("#checkout");
     if (btn && btn.tagName === "A" && !btn.hasAttribute("data-locked") && btn.getAttribute("aria-disabled") !== "true") {
-      // /ko/ #checkout은 결제 준비 중에는 <button disabled>라 여기 걸리지 않는다(build/make_ko_page.js KO_CHECKOUT_OPEN).
+      // /ko/ #checkout은 KO_CHECKOUT_OPEN = true일 때 <a> 링크로 만들어지고(LINKS.ko.checkout = 리틀리 공식 결제 페이지),
+      // 잠금일 때는 <button disabled>라 여기 걸리지 않는다.
       btn.href = L.checkout;
       btn.target = "_blank";
-      btn.rel = "noopener";
+      btn.rel = "noopener noreferrer";
     }
     // 샘플 PDF 링크는 결과 화면 유료 CTA(2026-12-21)와 리포트 섹션 두 곳에 있다 — 모두 같은 언어의 샘플로 연결한다.
     // /ko/ 두 곳 모두 <a>로 열려 ../sample_master_report_ko.pdf(오류 0건 새 샘플 19쪽)를 가리킨다.
