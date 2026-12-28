@@ -1,0 +1,171 @@
+/* ============================================================
+   /ko/ 전용 화면 (2026-12-28) — style.css 다음에 읽는다.
+   첫 화면: 머리 한 줄 + 쉬운 한 줄 + 단비 결과 예시 + 버튼 하나 + 첫 질문.
+   본문·버튼은 고딕 16px 이상, 옅은 글자는 더 진하게(대비 4.5:1 이상).
+   ============================================================ */
+
+html[lang="ko"] {
+  --ink-soft: #433D30;
+  --ink-faint: #5F5646;
+}
+html[lang="ko"] body {
+  font-family: var(--sans); font-size: 16px; line-height: 1.7;
+  word-break: keep-all; overflow-wrap: break-word;
+}
+html[lang="ko"] h1, html[lang="ko"] h2, html[lang="ko"] h3, html[lang="ko"] h4 { font-family: var(--serif); text-wrap: balance; }
+html[lang="ko"] .check { font-family: var(--sans); }
+/* 결과의 금빛 글자는 옅어서 더 진한 금색으로(대비 3.1 → 5.2) */
+html[lang="ko"] .date-basis .db-sep, html[lang="ko"] .dm-body .metaphor { color: var(--gold-deep); }
+html[lang="ko"] .pillars, html[lang="ko"] .dm-glyph { font-family: var(--serif); }
+html[lang="ko"] .eyebrow { color: var(--gold-deep); letter-spacing: .08em; font-size: .875rem; }
+html[lang="ko"] .btn { letter-spacing: 0; text-transform: none; font-size: 1rem; }
+html[lang="ko"] .linkish { color: var(--gold-deep); }
+html[lang="ko"] .btn-ghost:hover { color: var(--gold-deep); }
+html[lang="ko"] .hint, html[lang="ko"] .pillar-label, html[lang="ko"] .pillar-meta { color: var(--ink-faint); }
+
+/* ── 머리 ── */
+.ko-head .head-inner { min-height: 52px; gap: .6rem; flex-wrap: wrap; }
+.ko-brand { display: inline-flex; align-items: center; gap: .45rem; text-decoration: none; white-space: nowrap; min-height: 44px; }
+.ko-brand .seal { width: 28px; height: 28px; font-size: .68rem; }
+.ko-brand-name { font-family: var(--serif); font-size: 1.16rem; font-weight: 700; color: var(--ink); }
+.ko-nav { display: flex; gap: clamp(.65rem, 2.6vw, 1.7rem); margin-left: auto; }
+.ko-nav a { font-size: .9rem; color: var(--ink-2); text-decoration: none; white-space: nowrap; padding: .7rem 0; }
+.ko-nav a:hover { color: var(--vermilion); }
+.ko-head .lang-switch a {
+  color: var(--ink-faint); border: 1px solid var(--line); border-radius: 999px;
+  padding: .2rem .55rem; font-size: .8125rem; line-height: 1.5;
+}
+@media (max-width: 420px) {
+  .ko-head .wrap { width: calc(100% - 1.4rem); }
+  .ko-brand .seal { display: none; }
+  .ko-nav a { font-size: .875rem; }
+  .ko-nav { gap: .7rem; }
+}
+@media (max-width: 370px) { .ko-nav a { font-size: .78rem; } .ko-nav { gap: .55rem; } }
+
+/* ── 첫 화면 ── */
+.ko-hero { padding: .85rem 0 1.4rem; }
+.ko-hero-grid { display: grid; gap: .7rem; }
+.ko-hero h1 { font-size: clamp(1.8rem, 8vw, 3.2rem); line-height: 1.22; margin: 0; font-weight: 700; }
+.ko-hero-lede { margin: .4rem 0 0; font-size: 1rem; line-height: 1.55; color: var(--ink-2); }
+.ko-hero-art { margin: 0; }
+.ko-preview {
+  display: grid; grid-template-columns: 108px minmax(0, 1fr); gap: .85rem; align-items: center;
+  padding: .65rem .8rem; background: var(--card-paper); border: 1px solid var(--card-border);
+  border-radius: 16px; box-shadow: 0 18px 40px -30px rgba(23,21,15,.45);
+}
+.ko-preview img { display: block; width: 108px; height: auto; border-radius: 10px; }
+.ko-preview-text p { margin: 0; }
+.ko-preview-tag { display: inline-block; font-size: .8125rem; line-height: 1.5; padding: .05rem .55rem; border-radius: 999px; background: var(--paper-3); color: var(--ink-2); }
+.ko-preview-name { font-family: var(--serif); font-size: 1.22rem; font-weight: 700; line-height: 1.35; margin-top: .25rem !important; }
+.ko-preview-keys { display: flex; flex-wrap: wrap; gap: .28rem; list-style: none; margin: .35rem 0; padding: 0; }
+.ko-preview-keys li { font-size: .875rem; line-height: 1.45; padding: .08rem .5rem; border: 1px solid var(--gold-soft); border-radius: 999px; color: var(--ink-2); }
+.ko-preview-year { font-size: .9375rem; line-height: 1.45; color: var(--ink-2); }
+.ko-hero-art figcaption { margin-top: .4rem; font-size: .875rem; line-height: 1.5; color: var(--ink-faint); text-align: center; }
+.ko-hero-cta .btn { min-height: 52px; font-size: 1.08rem; border-radius: 12px; }
+.ko-hero-cta p { margin: .35rem 0 0; text-align: center; font-size: .875rem; color: var(--ink-faint); }
+@media (min-width: 860px) {
+  .ko-hero { padding: 3rem 0 3.2rem; }
+  .ko-hero-grid { grid-template-columns: minmax(0, 1fr) 400px; grid-template-areas: "copy art" "cta art"; column-gap: 3.5rem; row-gap: 1.4rem; align-items: center; }
+  .ko-hero-copy { grid-area: copy; align-self: end; }
+  .ko-hero-art { grid-area: art; }
+  .ko-hero-cta { grid-area: cta; align-self: start; max-width: 22rem; }
+  .ko-hero-cta p { text-align: left; }
+  .ko-preview { grid-template-columns: 160px minmax(0, 1fr); padding: 1rem 1.1rem; }
+  .ko-preview img { width: 160px; }
+}
+
+/* ── 입력 폼 ── */
+#cast, #order-prep, #notice { scroll-margin-top: 62px; }
+.ko-cast { padding-top: 0; }
+.ko-cast .form-card { padding: 1.15rem 1.05rem 1.35rem; border-radius: 16px; max-width: 560px; }
+.ko-cast .form-head { margin-bottom: .8rem; }
+.ko-cast .form-head h2 { font-size: 1.4rem; margin: 0; font-weight: 700; }
+.ko-cast #chart-form { grid-template-columns: minmax(0, 1fr); gap: 1.05rem; }
+.ko-cast #chart-form > .field, .ko-cast #chart-form > .dst-box { grid-column: 1; }
+.ko-cast label, .ko-cast .label { font-size: 1rem; letter-spacing: 0; text-transform: none; font-weight: 700; color: var(--ink); }
+.ko-cast select { min-height: 48px; font-family: var(--sans); font-size: 1rem; appearance: auto; }
+.ko-cast .check { font-weight: 400; font-size: 1rem; color: var(--ink-2); min-height: 36px; margin-top: .2rem; }
+.ko-cast .check input { width: 20px; height: 20px; flex: none; }
+.ko-cast .check-box { border: 1px solid var(--line); border-radius: 10px; padding: .55rem .75rem; background: var(--card-paper); min-height: 46px; }
+.ko-cast .segmented span { font-size: 1rem; letter-spacing: 0; padding: .75rem .5rem; }
+.ko-cast .hint { font-size: .9375rem; }
+.ko-cast .tz-fold { display: block; border: 1px dashed var(--line); border-radius: 10px; padding: 0 .75rem; }
+.ko-cast .tz-fold summary { padding: .65rem 0; font-size: 1rem; color: var(--ink-2); }
+.ko-cast .tz-fold summary small { color: var(--ink-faint); font-size: .875rem; margin-left: .35rem; }
+.ko-cast .tz-fold[open] { padding-bottom: .8rem; }
+.ko-cast .tz-fold label { display: block; margin-bottom: .35rem; }
+.ko-cast .tz-fold .hint { margin-top: .35rem; }
+.ko-cast #chart-form .btn-block { min-height: 52px; font-size: 1.06rem; border-radius: 12px; }
+.ko-cast .form-aside { margin-top: 1rem; font-size: 1rem; }
+
+/* ── 결과 화면 리포트 안내(잠긴 목차) ── */
+.ko-locked { list-style: none; margin: .5rem 0 .75rem; padding: 0; display: grid; gap: .4rem; }
+.ko-locked li {
+  display: grid; grid-template-columns: auto auto minmax(0, 1fr); gap: .5rem; align-items: baseline;
+  padding: .55rem .7rem; border: 1px dashed var(--gold-soft); border-radius: 10px; background: rgba(239,232,218,.55);
+  font-size: 1rem; line-height: 1.55; color: var(--ink-2);
+}
+.ko-locked li::before { content: "🔒"; font-size: .82rem; }
+html[lang="ko"] .results-cta { border-radius: 14px; }
+html[lang="ko"] .results-cta h3 { font-weight: 700; }
+html[lang="ko"] .results-cta-btn { min-height: 52px; border-radius: 12px; white-space: normal; }
+
+/* ── 리포트 주문 카드 ── */
+.anchor { display: block; position: relative; top: -64px; }
+.order-prep .ko-order-card { border-radius: 18px; display: grid; gap: 1rem; padding: 1.35rem 1.15rem; max-width: 900px; }
+.ko-order-card h2 { font-weight: 700; font-size: 1.5rem; margin: 0 0 .4rem; }
+.ko-order-lede { margin: 0; font-size: 1rem; color: var(--ink-2); }
+.ko-price { margin: .75rem 0 0; font-size: 1rem; color: var(--ink-2); line-height: 1.9; }
+.ko-price strong { font-size: 1.7rem; line-height: 1.2; color: var(--ink); white-space: nowrap; }
+.ko-ticks { list-style: none; margin: .55rem 0 0; padding: 0; font-size: 1rem; color: var(--ink-2); }
+.ko-ticks li::before { content: "✓"; color: #2F6B45; font-weight: 700; margin-right: .45rem; }
+.ko-basis { margin: .65rem 0 0; font-size: .9375rem; line-height: 1.6; color: var(--ink-faint); }
+.ko-order-shots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; align-self: center; }
+.ko-order-shots img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 10px 22px -18px rgba(0,0,0,.5); background: #fff; }
+.ko-order-go .btn { min-height: 54px; border-radius: 12px; font-size: 1.08rem; }
+.ko-mini-soon { margin: .55rem 0 0; text-align: center; font-size: .875rem; color: var(--ink-faint); }
+@media (min-width: 860px) {
+  .order-prep .ko-order-card { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "copy shots" "go shots"; column-gap: 2rem; padding: 2rem; }
+  .ko-order-copy { grid-area: copy; }
+  .ko-order-shots { grid-area: shots; }
+  .ko-order-go { grid-area: go; }
+}
+
+/* ── 무료로 더 보기 ── */
+.ko-more { padding: .4rem 0 1.4rem; }
+.ko-more h2 { font-size: 1.3rem; font-weight: 700; margin-bottom: .75rem; }
+.ko-more-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
+.ko-more-list a { display: block; height: 100%; padding: .75rem .85rem; background: var(--paper-2); border: 1px solid var(--line); border-radius: 14px; text-decoration: none; }
+.ko-more-list a:hover { border-color: var(--gold); }
+.ko-more-list b { display: block; font-size: 1rem; color: var(--ink); }
+.ko-more-list span { display: block; font-size: .875rem; line-height: 1.5; color: var(--ink-soft); }
+@media (min-width: 760px) { .ko-more-list { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+/* ── 접어 둔 안내: 계산 방식·학위 · 한줄평 ── */
+.ko-folds { padding: 0 0 1.6rem; }
+.ko-folds > .wrap > details { border: 1px solid var(--line); border-radius: 14px; background: var(--paper-2); margin-bottom: .6rem; padding: 0; }
+.ko-folds > .wrap > details > summary { padding: .95rem 1rem; font-weight: 700; font-size: 1rem; color: var(--ink); }
+.ko-folds .method { padding: 1.4rem 0 1.2rem; border-top: 1px solid var(--line-soft); }
+.ko-folds .method .wrap { width: calc(100% - 2rem); }
+.ko-folds .method h2 { font-size: 1.45rem; }
+.ko-folds .review-form { padding: 0 1rem 1.1rem; }
+.ko-folds .review-form input[type="text"], .ko-folds .review-form textarea {
+  font-family: var(--sans); font-size: 1rem; line-height: 1.55; color: var(--ink);
+  background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: .7rem .8rem; width: 100%; min-width: 0;
+}
+.ko-folds .review-form label:not(.check) { font-size: .9375rem; letter-spacing: 0; text-transform: none; font-weight: 700; color: var(--ink); }
+.ko-folds .review-form .order-review-btn { border-radius: 12px; min-height: 48px; }
+.ko-folds .order-review-btn:disabled { opacity: .55; cursor: default; }
+
+/* ── 안내·FAQ·꼬리말 ── */
+html[lang="ko"] .faq { padding: 2rem 0; }
+html[lang="ko"] .faq h2 { font-size: 1.45rem; font-weight: 700; }
+html[lang="ko"] .faq-grid { margin-top: 1rem; }
+html[lang="ko"] details summary { font-size: 1rem; }
+html[lang="ko"] .notice-body p { font-size: 1rem; color: var(--ink-2); }
+html[lang="ko"] .notice-body .notice-form { font-size: .9375rem; }
+.ko-foot { font-size: .875rem; line-height: 1.7; color: var(--ink-soft); }
+.ko-foot p { margin: 0 0 .55rem; overflow-wrap: anywhere; }
+.ko-foot-name { font-family: var(--serif); font-size: 1.05rem; font-weight: 700; color: var(--ink); }
+.ko-foot-links a { display: inline-block; margin-right: .9rem; padding: .3rem 0; }

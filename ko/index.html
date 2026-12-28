@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- build/make_ko_page.js가 web/index.html과 web/js/i18n.js·app.js로 만든 파일이다. 손으로 고치지 말고 그 스크립트를 다시 돌린다. -->
+<!-- build/make_ko_page.js가 web/index.html · build/ko_src · web/js/i18n.js로 만든 파일이다. 손으로 고치지 말고 그 스크립트를 다시 돌린다. -->
 <html lang="ko">
 <head>
 <meta charset="utf-8">
@@ -15,10 +15,10 @@
   if ((want === "en" || want === "ko") && want !== page) location.replace((want === "ko" ? "ko/" : "../") + location.search + location.hash);
 })();
 </script>
-<title>무료 사주 계산기 — 사주팔자 만세력 | 시우명리학</title>
-<meta name="description" content="《자평진전》 격국론으로 사주를 읽는 시우명리학의 무료 만세력입니다. 절기를 태양의 실제 위치로 분 단위까지 계산해 사주팔자와 첫 대운을 세웁니다.">
-<meta property="og:title" content="무료 사주 계산기 — 사주팔자 만세력 | 시우명리학">
-<meta property="og:description" content="《자평진전》 격국론으로 사주를 읽는 시우명리학의 무료 만세력입니다. 절기를 태양의 실제 위치로 분 단위까지 계산해 사주팔자와 첫 대운을 세웁니다.">
+<title>무료 사주 계산기 · 사주팔자 만세력 | 시우명리</title>
+<meta name="description" content="《자평진전》 격국론으로 사주를 읽는 시우명리의 무료 만세력입니다. 절기를 태양의 실제 위치로 분 단위까지 계산해 사주팔자와 첫 대운을 세웁니다.">
+<meta property="og:title" content="무료 사주 계산기 · 사주팔자 만세력 | 시우명리">
+<meta property="og:description" content="《자평진전》 격국론으로 사주를 읽는 시우명리의 무료 만세력입니다. 절기를 태양의 실제 위치로 분 단위까지 계산해 사주팔자와 첫 대운을 세웁니다.">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:locale:alternate" content="en_US">
 <meta property="og:type" content="website">
@@ -26,10 +26,10 @@
 <meta property="og:image" content="https://siumyeongri.com/ko/mulsang/og-mulsang-ko.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="시우명리 — 무료 사주 계산기 · 사주팔자 만세력">
+<meta property="og:image:alt" content="시우명리 · 무료 사주 계산기와 사주팔자 만세력">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="무료 사주 계산기 — 사주팔자 만세력 | 시우명리학">
-<meta name="twitter:description" content="《자평진전》 격국론으로 사주를 읽는 시우명리학의 무료 만세력입니다. 절기를 태양의 실제 위치로 분 단위까지 계산해 사주팔자와 첫 대운을 세웁니다.">
+<meta name="twitter:title" content="무료 사주 계산기 · 사주팔자 만세력 | 시우명리">
+<meta name="twitter:description" content="《자평진전》 격국론으로 사주를 읽는 시우명리의 무료 만세력입니다. 절기를 태양의 실제 위치로 분 단위까지 계산해 사주팔자와 첫 대운을 세웁니다.">
 <meta name="twitter:image" content="https://siumyeongri.com/ko/mulsang/og-mulsang-ko.png">
 <link rel="canonical" href="https://siumyeongri.com/ko/">
 <link rel="alternate" hreflang="en" href="https://siumyeongri.com/">
@@ -37,6 +37,7 @@
 <link rel="alternate" hreflang="x-default" href="https://siumyeongri.com/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2317150F'/%3E%3Ctext x='32' y='44' font-size='34' font-family='serif' text-anchor='middle' fill='%23C8A97E'%3E%E5%9B%9B%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/ko.css">
 <!-- 구조화 데이터(JSON-LD, GEO 1단계 2026-12-26): Organization · WebSite · FAQPage — 화면에는 보이지 않는다 -->
 <script type="application/ld+json">
 {
@@ -108,7 +109,7 @@
           "name": "시우명리(시우명리학)는 무엇인가요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "시우명리는 《자평진전(子平眞詮)》 격국론을 바탕으로 사주팔자를 읽는 한국 명리 서비스입니다. 국립공주대학교 대학원 동양학과에서 석사(2019)·박사(2025)를 받은 명리학 연구자 시우(최영)가 세웠습니다. 태양의 실제 위치로 절기를 계산하는 무료 만세력, 계절 단비 캐릭터, 오늘의 일진, 19쪽 맞춤형 마스터 리포트를 제공합니다."
+            "text": "시우명리는 《자평진전(子平眞詮)》 격국론을 바탕으로 사주팔자를 읽는 한국 명리 서비스입니다. 국립공주대학교 대학원 동양학과에서 석사(2019)·박사(2025)를 받은 명리학 연구자 시우(최영)가 세웠습니다. 태양의 실제 위치로 절기를 계산하는 무료 만세력, 계절 단비 캐릭터, 오늘의 일진, 16쪽 맞춤형 마스터 리포트를 제공합니다."
           }
         },
         {
@@ -129,10 +130,10 @@
         },
         {
           "@type": "Question",
-          "name": "19쪽 마스터 리포트는 무엇을 담고 있고 가격은 얼마인가요?",
+          "name": "16쪽 마스터 리포트는 무엇을 담고 있고 가격은 얼마인가요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "2027 정미년 개인 사주 마스터 리포트는 생년월일시로 새로 계산해 사주에 맞춰 엮은 19쪽 PDF입니다. 지장간까지 적은 여덟 글자 전체, 사주에 실제로 필요한 오행과 그 오행 곁에 서는 법, 일과 돈, 인연, 2027년 열두 달, 대운을 담습니다. 2027년 2월 28일까지 15,000원(정가 30,000원)이며, 지금 주문하실 수 있습니다(리틀리 공식 결제 페이지로 이동, 결제 후 24시간 이내에 맞춤 PDF를 이메일로 발송). 1:1 개인 간명은 테스트 기간 동안 예약을 받지 않습니다."
+            "text": "2027 정미년 개인 사주 마스터 리포트는 생년월일시로 새로 계산해 사주에 맞춰 엮은 16쪽 PDF입니다. 지장간까지 적은 여덟 글자 전체, 사주에 실제로 필요한 오행과 그 오행 곁에 서는 법, 일과 돈, 인연, 2027년 열두 달, 대운을 담습니다. ~2027-02-28 특가 15,000원 (정가 30,000원)이며, 결제는 리틀리 공식 결제 페이지에서 합니다. 24시간 이내 이메일 발송하고, 제작 착수 전 전액 환불해 드립니다. 1:1 개인 간명은 준비 중입니다."
           }
         }
       ]
@@ -145,151 +146,103 @@
 
 <a class="skip" href="#cast" data-i18n="skip">사주 보기로 건너뛰기</a>
 
-<header class="site-head">
+<header class="site-head ko-head">
   <div class="wrap head-inner">
-    <a class="brand" href="#top" aria-label="시우명리 · 사주팔자 처음으로" data-i18n-attr="aria-label:brand.aria">
-      <span class="seal notranslate" aria-hidden="true" translate="no">四柱</span>
-      <span class="brand-text notranslate" translate="no">SIU MYEONGRI <em>· 사주팔자</em></span>
-    </a>
-    <div class="head-end">
-      <nav class="site-nav" aria-label="섹션" data-i18n-attr="aria-label:nav.aria">
-        <a href="#cast" data-i18n="nav.free">무료 만세력</a>
-        <a href="#full" data-i18n="nav.full">유료 리포트</a>
-        <a href="#method" data-i18n="nav.method">계산 방식</a>
-        <a href="#faq" data-i18n="nav.faq">자주 묻는 질문</a>
-        <a class="nav-guide" data-guide href="../ko/siu-saju-2027-free-guide-ko.pdf" target="_blank" rel="noopener" data-i18n="guide.nav">무료 가이드 PDF</a>
-      </nav>
-      <div class="lang-switch notranslate" translate="no" role="group" aria-label="Language / 언어">
-        <a href="../" data-lang="en" hreflang="en" lang="en"><span>EN</span></a>
-        <a href="./" data-lang="ko" hreflang="ko" lang="ko" aria-current="true"><span>한국어</span></a>
-      </div>
-    </div>
+    <a class="ko-brand" href="./" aria-label="시우명리 처음으로"><span class="seal notranslate" aria-hidden="true" translate="no">時雨</span><span class="ko-brand-name notranslate" translate="no">시우명리</span></a>
+    <nav class="ko-nav" aria-label="주요 메뉴">
+      <a href="#cast">무료 보기</a>
+      <a href="#order-prep">16쪽 리포트</a>
+      <a href="iljin/">오늘의 일진</a>
+    </nav>
+    <div class="lang-switch notranslate" translate="no"><a href="../" data-lang="en" hreflang="en" lang="en" aria-label="English">EN</a></div>
   </div>
 </header>
 
-<nav class="ko-quicknav" aria-label="무료 콘텐츠 바로가기">
-  <div class="wrap">
-    <a href="mulsang/">무료 물상</a>
-    <a href="iljin/">오늘의 일진</a>
-    <a class="ko-quicknav-new" href="column/">명리 칼럼</a>
-  </div>
-</nav>
-
 <main id="top">
 
-  <!-- ───────────────────────────── hero ───────────────────────────── -->
-  <section class="hero">
-    <div class="wrap hero-grid">
-      <div class="hero-copy">
-        <p class="eyebrow" data-i18n-html="hero.eyebrow">한국 사주 · 사주팔자 · <span class="notranslate" translate="no">四柱八字</span></p>
-        <h1 data-i18n-html="hero.h1">네 기둥에 적힌<br>당신의 삶.</h1>
-        <p class="lede" data-i18n="hero.lede">사주는 태어난 순간의 하늘을 시(時)·일(日)·월(月)·년(年) 네 기둥의 여덟 글자로 적고, 그 글자로 한 사람이 어떻게 생겼는지 읽습니다. 많은 사이트가 태어난 달을 어림으로 정합니다. 이 사이트는 태양의 실제 황경을 계산해, 절기가 바뀌는 바로 그 분(分)에 맞춰 사주를 세웁니다.</p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="#cast" data-i18n="hero.cta">무료로 사주 보기</a>
-          <a class="btn btn-ghost hero-paused" href="#full" data-i18n="hero.cta2">19쪽 리포트 보기</a>
-          <a class="btn btn-ghost" data-guide href="../ko/siu-saju-2027-free-guide-ko.pdf" target="_blank" rel="noopener" data-i18n="guide.cta">무료 5쪽 가이드 PDF 바로 받기</a>
-        </div>
-        <ul class="hero-facts">
-          <li data-i18n-html="hero.f1"><b>24절기</b>를 분 단위로 계산, 1900~2100년</li>
-          <li data-i18n-html="hero.f2"><b>브라우저 안에서만 계산</b> — 생년월일시는 어디로도 전송되지 않으며, 익명 방문 통계만 수집됩니다</li>
-          <li data-i18n-html="hero.f3"><b>2분이면</b> 생년월일에서 네 기둥 풀이까지</li>
-        </ul>
+  <!-- ───────────────────────────── hero (한국어판: build/ko_src/hero.html) ───────────────────────────── -->
+  <section class="ko-hero">
+    <div class="wrap ko-hero-grid">
+      <div class="ko-hero-copy">
+        <h1>생년월일로 보는<br>내 성격과 2027년</h1>
+        <p class="ko-hero-lede">한자를 몰라도 괜찮아요. 태어난 날만 넣으면 1분 안에 쉬운 말로 풀어 드려요.</p>
       </div>
-
-      <div class="hero-art notranslate" aria-hidden="true" translate="no">
-        <div class="ink-disc">
-          <span class="ink-char c1">子</span>
-          <span class="ink-char c2">午</span>
-          <span class="ink-char c3">卯</span>
-          <span class="ink-char c4">酉</span>
-          <span class="ink-center">四柱</span>
+      <figure class="ko-hero-art">
+        <div class="ko-preview">
+          <img src="danbi-hero.webp" width="540" height="800" alt="보석을 안고 웃는 단비 캐릭터" fetchpriority="high">
+          <div class="ko-preview-text">
+            <p class="ko-preview-tag">결과 예시</p>
+            <p class="ko-preview-name">잘 다듬은 보석</p>
+            <ul class="ko-preview-keys"><li>섬세함</li><li>좋은 안목</li><li>높은 기준</li></ul>
+            <p class="ko-preview-year"><b>2027년</b> 맡은 일이 커지는 해</p>
+          </div>
         </div>
-        <p class="hero-caption" data-i18n-html="hero.caption">사주는 오행으로 그린 초상화입니다.<br>판결문이 아닙니다.</p>
+        <figcaption>사주는 오행으로 그린 초상화입니다. 판결문이 아닙니다.</figcaption>
+      </figure>
+      <div class="ko-hero-cta">
+        <a class="btn btn-primary btn-block" href="#cast">무료로 보기</a>
+        <p>입력한 생년월일은 서버에 저장되지 않아요</p>
       </div>
     </div>
   </section>
 
-  <!-- 실사용 후기 슬롯: 후기가 0건이면 js/reviews.js가 hidden을 유지한다(빈 박스 없음) -->
-  <section id="review-slot" class="review-slot" aria-labelledby="review-slot-title" hidden>
-    <div class="wrap">
-      <h2 id="review-slot-title" class="review-slot-title">먼저 받아 본 분들의 한 줄</h2>
-      <ul id="review-slot-list" class="review-slot-list"></ul>
-    </div>
-  </section>
-
-  <!-- ───────────────────────────── form ───────────────────────────── -->
-  <section id="cast" class="cast">
+  <!-- ───────────────────────────── form (한국어판: build/ko_src/form.html) ───────────────────────────── -->
+  <section id="cast" class="cast ko-cast">
     <div class="wrap">
       <div class="form-card">
         <div class="form-head">
-          <p class="eyebrow" data-i18n="form.eyebrow">첫 단계</p>
-          <h2 data-i18n="form.title">사주 보기</h2>
-          <p class="small" data-i18n="form.privacy">입력하신 생년월일시는 무료 계산에만 쓰이며 어디로도 전송되지 않습니다. 익명 방문 통계만 수집됩니다.</p>
+          <h2>언제 태어나셨어요?</h2>
         </div>
-
         <form id="chart-form" novalidate>
           <div class="field">
-            <label for="birth-date-text" id="birth-date-label" data-i18n="form.date">생년월일</label>
+            <label for="birth-y" id="birth-date-label">생년월일</label>
             <div class="date-fast" id="date-fast">
-              <input type="text" id="birth-date-text" class="fast-input date-text" inputmode="numeric" autocomplete="off" spellcheck="false" placeholder="예: 19700512" aria-describedby="date-fast-hint" data-i18n-attr="placeholder:form.datePh">
               <div class="date-pick" id="solar-pick">
-                <select id="birth-y" aria-label="출생 연도" data-i18n-attr="aria-label:form.year"></select>
-                <select id="birth-m" aria-label="출생 월" data-i18n-attr="aria-label:form.month"></select>
-                <select id="birth-d" aria-label="출생 일" data-i18n-attr="aria-label:form.day"></select>
+                <select id="birth-y" aria-label="출생 연도"></select>
+                <select id="birth-m" aria-label="출생 월"></select>
+                <select id="birth-d" aria-label="출생 일"></select>
               </div>
             </div>
             <input type="hidden" id="birth-date" name="birth-date">
-            <p class="hint" id="date-fast-hint" data-i18n="form.fastHint">숫자만 8자리 넣으면 1970-05-12처럼 바뀝니다. 아래 연·월·일에서 골라도 됩니다.</p>
-            <p class="field-error" id="date-error" role="alert" hidden></p>
             <div class="lunar-pick" id="lunar-pick" hidden>
-              <select id="lunar-y" aria-label="음력 연도" data-i18n-attr="aria-label:form.lunarY"></select>
-              <select id="lunar-m" aria-label="음력 월" data-i18n-attr="aria-label:form.lunarM"></select>
-              <select id="lunar-d" aria-label="음력 일" data-i18n-attr="aria-label:form.lunarD"></select>
+              <select id="lunar-y" aria-label="음력 연도"></select>
+              <select id="lunar-m" aria-label="음력 월"></select>
+              <select id="lunar-d" aria-label="음력 일"></select>
             </div>
+            <p class="field-error" id="date-error" role="alert" hidden></p>
             <div class="date-modes">
-              <label class="check" for="date-lunar">
-                <input type="checkbox" id="date-lunar" name="date-lunar">
-                <span data-i18n="form.lunar">음력</span>
-              </label>
-              <label class="check" for="date-leap" id="date-leap-wrap" hidden>
-                <input type="checkbox" id="date-leap" name="date-leap" disabled>
-                <span data-i18n="form.leap">윤달</span>
-              </label>
+              <label class="check" for="date-lunar"><input type="checkbox" id="date-lunar" name="date-lunar"><span>음력 생일이에요</span></label>
+              <label class="check" for="date-leap" id="date-leap-wrap" hidden><input type="checkbox" id="date-leap" name="date-leap" disabled><span>윤달</span></label>
             </div>
-            <p class="hint" id="date-hint" data-i18n="form.dateHint">기본은 양력입니다. 출생 기록이 음력이면 '음력'을 고르세요.</p>
-            <p class="hint" id="lunar-hint" data-i18n="form.lunarHint" hidden>적힌 숫자를 그대로 음력 날짜로 읽어 사주를 세웁니다. 1990-06-15이면 음력 1990년 6월 15일이고, 양력 날짜를 음력으로 바꿔 넣지는 않습니다. 음력 입력은 1900~2050년을 지원합니다.</p>
+            <p class="hint" id="lunar-hint" hidden>고른 숫자를 음력 날짜로 읽습니다. 음력은 1900~2050년까지 됩니다.</p>
           </div>
 
           <div class="field">
-            <label for="birth-time-text" data-i18n="form.time">출생시간</label>
+            <label for="birth-h">태어난 시각</label>
             <div class="time-fast" id="time-fast">
-              <input type="text" id="birth-time-text" class="fast-input time-text" inputmode="numeric" autocomplete="off" spellcheck="false" placeholder="예: 1430" data-i18n-attr="placeholder:form.timePh">
               <div class="time-pick" id="time-pick">
-                <select id="birth-h" aria-label="출생 시" data-i18n-attr="aria-label:form.hour"></select>
-                <select id="birth-min" aria-label="출생 분" data-i18n-attr="aria-label:form.minute"></select>
+                <select id="birth-h" aria-label="출생 시"></select>
+                <select id="birth-min" aria-label="출생 분"></select>
               </div>
             </div>
             <input type="hidden" id="birth-time" name="birth-time">
             <p class="field-error" id="time-error" role="alert" hidden></p>
-            <label class="check" for="time-unknown">
-              <input type="checkbox" id="time-unknown" name="time-unknown">
-              <span data-i18n="form.unknown">출생시간을 몰라요</span>
-            </label>
-            <p class="hint" id="time-hint">시주는 태어난 시각이 있어야 세웁니다. 시각을 모르면 세 기둥만 읽고 네 번째는 비워 둡니다.</p>
+            <label class="check check-box" for="time-unknown"><input type="checkbox" id="time-unknown" name="time-unknown"><span>출생시간을 몰라요</span></label>
+            <p class="hint" id="time-hint">예) 오후 2시 30분이면 14시 30분을 골라요. 시각을 몰라도 세 기둥으로 읽어 드려요.</p>
           </div>
 
           <div class="field" id="gender-field">
-            <span class="label" data-i18n="form.gender">성별</span>
-            <div class="segmented" role="radiogroup" aria-label="성별" data-i18n-attr="aria-label:form.gender">
-              <label><input type="radio" name="gender" value="female"><span data-i18n="form.female">여성</span></label>
-              <label><input type="radio" name="gender" value="male"><span data-i18n="form.male">남성</span></label>
+            <span class="label">성별</span>
+            <div class="segmented" role="radiogroup" aria-label="성별">
+              <label><input type="radio" name="gender" value="female"><span>여성</span></label>
+              <label><input type="radio" name="gender" value="male"><span>남성</span></label>
             </div>
             <p class="field-error" id="gender-error" role="alert" hidden></p>
-            <p class="hint" data-i18n="form.genderHint">대운의 방향(순행·역행)을 정합니다.</p>
           </div>
 
-          <div class="field">
-            <label for="tz" data-i18n="form.tz">출생지 시간대</label>
+          <details class="field tz-fold">
+            <summary><span>해외에서 태어나셨나요? <small>기본은 서울 시각</small></span></summary>
+            <label for="tz">태어난 곳의 시간대</label>
             <select id="tz" name="tz">
               <option value="9" selected data-i18n="tz.9">서울 · 한국 (UTC+9)</option>
               <option value="8" data-i18n="tz.8">타이베이 / 베이징 / 싱가포르 (UTC+8)</option>
@@ -306,26 +259,20 @@
               <option value="-8" data-i18n="tz.m8">로스앤젤레스 (UTC−8)</option>
               <option value="-10" data-i18n="tz.m10">호놀룰루 (UTC−10)</option>
             </select>
-            <p class="hint" data-i18n="form.tzHint">태어난 곳 시계에 찍힌 시각 그대로 넣으세요. 한국(UTC+9) 출생은 서머타임·옛 표준시·서울 경도(−32분)·균시차를 자동으로 보정해 진태양시로 사주를 세웁니다.</p>
-            <p class="hint tz-hist" id="tz-hist-note" data-i18n="form.tzHist">※ 한국 출생은 시계 시각을 서울 진태양시(대개 시계보다 29분 안팎 이른 시각)로 바꿔 시주를 세웁니다. 1954~1961년의 UTC+8:30 시계와 서머타임도 자동으로 되돌립니다. 한국 밖 출생은 입력한 시계 시각 그대로 씁니다.</p>
-          </div>
+            <p class="hint">태어난 곳 시계에 찍힌 시각을 그대로 넣으세요.</p>
+            <p class="hint tz-hist" id="tz-hist-note">한국 출생은 서머타임, 옛 표준시, 서울 경도까지 자동으로 보정합니다.</p>
+          </details>
 
           <div class="dst-box" id="dst-box" hidden>
-            <label class="check" for="dst-already">
-              <input type="checkbox" id="dst-already" name="dst-already">
-              <span data-i18n="form.dstAlready">서머타임 1시간을 이미 뺀 시각을 넣었어요</span>
-            </label>
-            <p class="hint" data-i18n="form.dstHint">한국은 1948~1951년, 1955~1960년, 1987~1988년 여름에 서머타임을 썼습니다. 그 기간의 출생은 1시간을 자동으로 되돌립니다. 표준시로 이미 고쳐 넣었을 때만 체크하세요.</p>
+            <label class="check" for="dst-already"><input type="checkbox" id="dst-already" name="dst-already"><span>서머타임 1시간을 이미 뺀 시각을 넣었어요</span></label>
+            <p class="hint">태어난 해 여름에 서머타임이 있었습니다. 1시간은 자동으로 되돌리니, 이미 빼고 넣었을 때만 체크하세요.</p>
           </div>
 
-          <button class="btn btn-primary btn-block" type="submit" data-i18n="form.submit">사주 보기</button>
+          <button class="btn btn-primary btn-block" type="submit">내 사주 보기</button>
           <p class="form-error" id="form-error" role="alert" hidden></p>
         </form>
+        <p class="form-aside"><button type="button" class="linkish" data-sample="1990-06-15">예시 사주로 먼저 보기</button></p>
       </div>
-
-      <p class="form-aside">
-        <span data-i18n="form.sample">예시로 해 보기:</span> <button type="button" class="linkish" data-sample="1990-06-15" data-i18n="form.sampleDate">1990년 6월 15일 14:30</button>
-      </p>
     </div>
   </section>
 
@@ -372,18 +319,21 @@
         <div id="year-ahead-body"></div>
       </article>
 
-<!-- 리포트 안내: 2027 미리보기 바로 아래 -->
-<aside class="results-cta" id="results-cta" aria-labelledby="results-cta-title">
-  <div class="results-cta-copy">
-    <p class="eyebrow">다음 단계 · 주문 접수 중</p>
-    <h3 id="results-cta-title">19쪽 정밀 리포트 · <span class="price">~2027-02-28 15,000원(정가 30,000원)</span></h3>
-    <p class="results-cta-note">지금 19쪽 마스터 리포트를 주문하실 수 있습니다. 구성과 샘플은 먼저 보실 수 있습니다.</p>
-  </div>
-  <div class="results-cta-actions">
-    <a class="btn btn-primary results-cta-btn" href="#full">리포트 안내 보기</a>
-    <a class="sample-link results-cta-sample" href="../sample_master_report_ko.pdf" target="_blank" rel="noopener">샘플 19쪽 미리 보기</a>
-  </div>
-</aside>
+      <!-- 리포트 안내: 2027 미리보기 바로 아래 (build/ko_src/results_cta.html) -->
+      <aside class="results-cta" id="results-cta" aria-labelledby="results-cta-title">
+        <div class="results-cta-copy">
+          <h3 id="results-cta-title">여기서부터는 16쪽 리포트에 있어요</h3>
+          <ul class="ko-locked">
+            <li><b>1부</b><span>타고난 그릇과 용신 깊이 읽기</span></li>
+            <li><b>2부</b><span>2027년 좋은 달과 낮은 달 · 일, 돈, 연애</span></li>
+            <li><b>3부</b><span>10년 대운과 실전 성찰 질문 8개</span></li>
+          </ul>
+          <p class="results-cta-note">~2027-02-28 특가 15,000원 (정가 30,000원). 방금 넣은 생년월일은 주문서에 그대로 채워집니다.</p>
+        </div>
+        <div class="results-cta-actions">
+          <a class="btn btn-primary results-cta-btn" href="order/" data-order-link="result">15,000원에 내 리포트 받기</a>
+        </div>
+      </aside>
 
       <!-- 무료 2027 가이드로 이어지는 자리 (계산 결과 아래, 2026-12-20) -->
       <aside class="results-guide" aria-labelledby="results-guide-title">
@@ -398,97 +348,53 @@
 
     </div>
   </section>
+
+  <!-- ───────────────────────────── 리포트 주문 카드 하나 (build/ko_src/order_card.html) ───────────────────────────── -->
   <section id="order-prep" class="order-prep" aria-labelledby="order-prep-title">
-  <div class="wrap">
-    <div class="order-prep-card">
-      <p class="eyebrow">19쪽 마스터 리포트 · 주문 접수 중</p>
-      <h2 id="order-prep-title">~2027-02-28 <span class="nw">15,000원</span><wbr>(정가 30,000원)</h2>
-      <p class="order-prep-lede">결제 버튼을 누르면 리틀리 공식 결제 페이지로 이동합니다. 결제 후 24시간 이내에 맞춤 PDF(19쪽)를 이메일로 보내 드립니다.</p>
-      <a class="btn btn-primary btn-block order-copy-btn" href="https://litt.ly/siumyeongri/sale/Of55gV4" target="_blank" rel="noopener noreferrer">15,000원에 주문하기</a>
-
-      <ul class="order-notes">
-        <li>발신 주소: 리포트는 <strong>butterfly023023@gmail.com</strong> (보내는 이름: 시우명리 · 명성TCS)에서 보냅니다. 스팸함에 들어가지 않도록 주소록에 추가해 주세요.</li>
-        <li>개인정보 보호를 위해 PDF 파일은 <strong>생년월일 6자리(YYMMDD) 비밀번호</strong>로 잠겨 발송됩니다.</li>
-        <li>주소를 잘못 적으셨다면 제목을 <strong>[주소수정]</strong>으로 하여 <a href="mailto:butterfly023023@gmail.com?subject=%5B%EC%A3%BC%EC%86%8C%EC%88%98%EC%A0%95%5D">butterfly023023@gmail.com</a>에 메일을 보내 주세요.</li>
-      </ul>
-    </div>
-
-    <div class="order-prep-card review-card" id="review-line" aria-labelledby="review-line-title">
-      <p class="eyebrow">한줄평 후기</p>
-      <h2 id="review-line-title">후기 남겨주세요 — 한줄평</h2>
-      <p class="order-prep-lede">받아 보신 느낌을 한 줄로 편하게 남겨 주세요. 별명·이니셜로 소개해 드릴게요.</p>
-      <form id="review-form" class="review-form" novalidate>
-        <div class="field order-field-nick">
-          <label for="rv-nick">별명/이니셜 <span class="order-opt">(선택)</span></label>
-          <input type="text" id="rv-nick" name="rv-nick" maxlength="20" autocomplete="nickname" placeholder="예: 하늘, J.K.">
-        </div>
-        <div class="field order-field-review">
-          <label for="rv-text">한줄평</label>
-          <textarea id="rv-text" name="rv-text" rows="2" maxlength="200" placeholder="예: 제 사주를 이렇게 풀어 주다니, 2027년 계획을 다시 보게 됐어요."></textarea>
-        </div>
-        <label class="check order-consent" for="rv-consent">
-          <input type="checkbox" id="rv-consent">
-          <span>별명·이니셜로 소개해도 괜찮아요 <span class="order-consent-sub">(인스타그램·블로그 등 · 제공받은 리포트의 후기임을 표기)</span></span>
-        </label>
-        <p class="field-error" id="rv-error" role="alert" hidden></p>
-        <button type="submit" class="btn btn-ghost btn-block order-review-btn" id="rv-submit" disabled>후기 남기기</button>
-        <p class="review-done" id="rv-done" role="status" aria-live="polite" hidden>후기 감사합니다! 한 줄 남겨 주셔서 정말 고마워요.</p>
-      </form>
-    </div>
-  </div>
-</section>
-
-  <!-- ───────────────────────────── 정밀 리포트 · 리틀리 결제 (한국어판) ───────────────────────────── -->
-  <section id="full" class="report-section">
+    <span id="full" class="anchor" aria-hidden="true"></span>
     <div class="wrap">
-          <article class="report-cta">
-            <div class="report-cta-inner">
-              <div class="report-intro">
-                <p class="eyebrow" data-i18n="report.eyebrow">정밀 리포트</p>
-                <h3 data-i18n-html="report.title"><span class="price">~2027-02-28 15,000원(정가 30,000원)</span> · 2027 정미년 개인 사주 마스터 리포트, 열아홉 쪽 PDF</h3>
-                <p data-i18n="report.body">위의 무료 사주는 당신이 무엇으로 이루어졌는지 보여 줍니다. 리포트는 여덟 글자를 명리 고전 《자평진전(子平眞詮)》을 연구한 사람의 방식으로 풀어, 한 사람의 사주에 맞춰 엮은 19쪽 PDF입니다. 사주에 어떤 오행이 필요한지, 힘이 실제로 어디에 실렸는지, 2027년 열두 달이 그 사주와 어떻게 만나는지 짚습니다.</p>
-                <ul class="includes">
-                  <li data-i18n="report.i1">지장간까지 모두 적은 사주 원국</li>
-                  <li data-i18n-html="report.i2">용신(<span class="notranslate" translate="no">用神</span>) 풀이: 내 사주에 필요한 오행</li>
-                  <li data-i18n="report.i3">일과 돈, 그리고 내 야망의 모양</li>
-                  <li data-i18n="report.i4">사랑하는 방식과 배우자에게 바라는 것</li>
-                  <li data-i18n="report.i5">2027년 열두 달을 한 달씩</li>
-                  <li data-i18n="report.i6">태어나서 여든까지의 대운</li>
-                  <li data-i18n="report.i7">책 한 쪽처럼 짠 열아홉 쪽 인쇄용 PDF</li>
-                </ul>
-
-                <figure class="sample">
-                  <figcaption data-i18n-html="report.sampleCap">샘플 한 대목 · 용신 페이지, 예시 사주(<span class="notranslate" translate="no">辛亥</span> 일주 · 웹 샘플)에서 · 샘플 PDF는 별도 예시 사주입니다</figcaption>
-                  <blockquote data-i18n="report.quote">“당신의 용신은 도움입니다. 배움, 자격, 보호, 기관이나 뒤에 서 주는 사람. 가만히 있으라는 처방은 아닙니다. 배우고, 보호받고, 뒷받침받는 데 쓴 시간이 밀어붙이는 데 쓴 시간보다 이 삶에서 더 크게 돌아온다는 뜻입니다.”</blockquote>
-                </figure>
-              </div>
-
-              <div class="chapters">
-                <h4 data-i18n="report.inside">리포트 구성</h4>
-                <ol id="chapter-list"></ol>
-                <div class="buy">
-  <p class="buy-note vat-note" data-i18n="report.vatNote">~2027-02-28 15,000원(정가 30,000원) · 부가세 포함</p>
-  <a class="btn btn-primary btn-block" id="checkout" href="https://litt.ly/siumyeongri/sale/Of55gV4" target="_blank" rel="noopener noreferrer" data-i18n="report.buy">15,000원에 주문하기</a>
-  <p class="buy-note" id="checkout-note" data-i18n="report.buyNote">결제 버튼을 누르면 리틀리 공식 결제 페이지로 이동합니다. 결제 후 24시간 이내에 맞춤 PDF(19쪽)를 이메일로 보내 드립니다.</p>
-  <a class="sample-link sample-pdf" href="../sample_master_report_ko.pdf" target="_blank" rel="noopener noreferrer" data-i18n="report.sampleLink">샘플 19쪽 미리 보기</a>
-  <div class="buy-premium">
-    <p class="buy-premium-eyebrow" data-i18n="report.premiumEyebrow">1:1 개인 간명 · 준비 중</p>
-    <p class="buy-premium-title" data-i18n-html="report.premiumTitle">시우 박사 1:1 개인 간명 · 잠시 중단</p>
-    <p class="buy-premium-body" data-i18n="report.premiumBody">테스트 기간(2027년 2월 28일까지)에는 1:1 개인 간명 예약을 받지 않습니다. 마스터 리포트는 위에서 바로 주문하실 수 있습니다.</p>
-    <button type="button" class="btn btn-ghost btn-block is-locked" id="checkout-premium" disabled aria-disabled="true" data-i18n="report.premiumBuy">1:1 개인 간명 · 준비 중 · 예약 미접수</button>
-    <p class="buy-note" data-i18n="report.premiumNote">준비 중입니다. 현재 예약·결제를 받지 않습니다.</p>
-  </div>
-  <a class="sample-link" data-guide href="../ko/siu-saju-2027-free-guide-ko.pdf" target="_blank" rel="noopener noreferrer" data-i18n="guide.report">리포트 전에 무료로 먼저 — 2027 정미년 가이드 5쪽 PDF 바로 보기</a>
-  <p class="buy-note buy-legal"><a href="#notice" data-i18n="report.legalLink">환불·청약철회·개인정보 안내 보기</a></p>
-</div>
-              </div>
-            </div>
-          </article>
+      <div class="order-prep-card ko-order-card">
+        <div class="ko-order-copy">
+          <h2 id="order-prep-title">내 사주 리포트 16쪽</h2>
+          <p class="ko-order-lede">나에게 필요한 기운, 일과 돈, 인연, 2027년 열두 달을 내 생년월일시로 새로 계산해 PDF로 보내 드려요.</p>
+          <p class="ko-price">~2027-02-28 특가 <strong>15,000원</strong> (정가 30,000원)</p>
+          <ul class="ko-ticks">
+            <li>24시간 이내 이메일 발송</li>
+            <li>제작 착수 전 전액 환불</li>
+          </ul>
+          <p class="ko-basis">신강신약·조후·억부를 아우르는 《자평진전》 격국론 기반 — 그릇과 10년 대운을 읽는다</p>
+        </div>
+        <a class="ko-order-shots" href="order/" data-order-link="card_images" aria-label="샘플 세 쪽 크게 보기">
+          <img src="order/sample-cover.webp" width="840" height="1189" loading="lazy" decoding="async" alt="샘플 리포트 표지">
+          <img src="order/sample-yongsin.webp" width="840" height="1189" loading="lazy" decoding="async" alt="샘플 리포트 용신 쪽">
+          <img src="order/sample-months.webp" width="840" height="1189" loading="lazy" decoding="async" alt="샘플 리포트 2027년 열두 달 쪽">
+        </a>
+        <div class="ko-order-go">
+          <a class="btn btn-primary btn-block" id="order-start" href="order/" data-order-link="card">샘플 보고 주문하기</a>
+          <p class="ko-mini-soon">1,900원 맛보기 카드(개인 리포트 구매 시 전액 차감)는 준비 중</p>
+        </div>
+      </div>
     </div>
   </section>
 
-  <!-- ───────────────────────────── method ───────────────────────────── -->
-  <section id="method" class="method">
+  <!-- 무료 콘텐츠 · 계산 방식과 학위(접이식) · 한줄평 (build/ko_src/more.html) -->
+  <section class="ko-more" aria-labelledby="ko-more-title">
+    <div class="wrap">
+      <h2 id="ko-more-title">무료로 더 보기</h2>
+      <ul class="ko-more-list">
+        <li><a href="mulsang/"><b>내 단비 찾기</b><span>생일로 만나는 계절 캐릭터</span></a></li>
+        <li><a href="iljin/"><b>오늘의 일진</b><span>오늘 하루 한 줄과 달력</span></a></li>
+        <li><a href="column/"><b>명리 칼럼</b><span>2027년은 언제 시작할까</span></a></li>
+        <li><a data-guide href="../ko/siu-saju-2027-free-guide-ko.pdf" target="_blank" rel="noopener"><b>2027 가이드</b><span>5쪽 PDF, 가입 없이</span></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="ko-folds" aria-label="자세히 보기">
+    <div class="wrap">
+      <details id="about-fold">
+        <summary>계산 방식과 만든 사람 자세히 보기</summary>
+<section id="method" class="method">
     <div class="wrap">
       <p class="eyebrow" data-i18n="method.eyebrow">계산 방식</p>
       <h2 data-i18n="method.title">이 사주를 계산하는 방법</h2>
@@ -517,9 +423,7 @@
       </ol>
     </div>
   </section>
-
-  <!-- ───────────────────────────── author ───────────────────────────── -->
-  <section id="author" class="method author">
+<section id="author" class="method author">
     <div class="wrap">
       <p class="eyebrow" data-i18n="about.eyebrow">읽는 사람</p>
       <h2 data-i18n="about.title">이 사주를 읽는 사람</h2>
@@ -582,6 +486,31 @@
       </dialog>
     </div>
   </section>
+      </details>
+      <details id="review-line">
+        <summary>리포트를 받으셨다면, 한줄평 남기기</summary>
+        <form id="review-form" class="review-form" novalidate>
+          <div class="field">
+            <label for="rv-nick">별명이나 이니셜 (선택)</label>
+            <input type="text" id="rv-nick" name="rv-nick" maxlength="20" autocomplete="nickname" placeholder="예: 하늘, J.K.">
+          </div>
+          <div class="field">
+            <label for="rv-text">한줄평</label>
+            <textarea id="rv-text" name="rv-text" rows="2" maxlength="200"></textarea>
+          </div>
+          <label class="check order-consent" for="rv-consent">
+            <input type="checkbox" id="rv-consent">
+            <span>별명·이니셜로 소개해도 괜찮아요 (인스타그램·블로그 등, 무료로 제공받은 리포트는 그 사실을 표기)</span>
+          </label>
+          <p class="field-error" id="rv-error" role="alert" hidden></p>
+          <button type="submit" class="btn btn-ghost btn-block order-review-btn" id="rv-submit" disabled>후기 남기기</button>
+          <p class="review-done" id="rv-done" role="status" aria-live="polite" hidden>한 줄 남겨 주셔서 고맙습니다.</p>
+        </form>
+      </details>
+    </div>
+  </section>
+
+
 
   <!-- ───────────────────────────── faq ───────────────────────────── -->
   <section id="faq" class="faq">
@@ -615,95 +544,73 @@
         </details>
         <details>
           <summary data-i18n="faq.q6">정밀 리포트는 가격이 얼마이고, 실제로 무엇을 받나요?</summary>
-          <p data-i18n="faq.a6">2027 정미년 개인 사주 마스터 리포트는 ~2027-02-28 15,000원(정가 30,000원)이며, 지금 주문하실 수 있습니다. 생년월일시로 새로 계산해 사주에 맞춰 엮은 열아홉 쪽 PDF입니다. 지장간까지 적은 여덟 글자 전체, 사주에 실제로 필요한 오행과 그 오행 곁에 서는 법, 일과 돈, 인연, 2027년 열두 달, 그리고 대운이 들어 있습니다. 같은 구성의 샘플 19쪽은 위 리포트 안내의 '샘플 19쪽 미리 보기'에서 바로 열립니다. PDF는 결제 후 24시간 이내에 butterfly023023@gmail.com에서 이메일로 보내 드립니다. 개인정보 보호를 위해 PDF 파일은 생년월일 6자리(YYMMDD) 비밀번호로 잠겨 발송됩니다. 1:1 개인 간명은 테스트 기간(2027년 2월 28일까지) 준비 중이라 예약을 받지 않습니다.</p>
+          <p>2027 정미년 개인 사주 마스터 리포트는 ~2027-02-28 특가 15,000원 (정가 30,000원)이며, 지금 주문하실 수 있습니다. 생년월일시로 새로 계산해 사주에 맞춰 엮은 16쪽 PDF입니다. 지장간까지 적은 여덟 글자 전체, 사주에 실제로 필요한 오행과 그 오행 곁에 서는 법, 일과 돈, 인연, 2027년 열두 달, 대운이 들어 있습니다. 같은 구성의 샘플 리포트는 주문 화면에서 먼저 보실 수 있습니다. PDF는 결제 후 24시간 이내에 butterfly023023@gmail.com에서 이메일로 보내 드립니다. 파일은 생년월일 6자리(주민번호 앞자리, 예: 900101)를 비밀번호로 걸어 보내 드립니다. 음력으로 주문하셨다면 적어 주신 음력 날짜 6자리입니다. 1:1 개인 간명은 준비 중입니다.</p>
         </details>
         <details>
           <summary data-i18n="faq.q7">환불이나 청약철회는 어떻게 하나요?</summary>
-          <p data-i18n="faq.a7">마스터 리포트는 PDF를 이메일로 보내드리기 전에는 전액 환불해 드립니다. 보낸 뒤에는 디지털콘텐츠 제공이 시작되어 단순 변심 청약철회가 제한되지만, 받으신 내용이 안내와 다르거나 오류가 있으면 받은 날부터 3개월 이내(안 날부터 30일 이내) 환불·재제작을 요청하실 수 있습니다. 1:1 개인 간명은 테스트 기간(2027년 2월 28일까지) 준비 중이라 예약·결제를 받지 않습니다. 일반적인 청약철회 기간은 주문 내용을 받은 날부터 7일입니다. butterfly023023@gmail.com 으로 주문번호와 함께 보내주세요.</p>
+          <p data-i18n="faq.a7">제작 착수 전 전액 환불해 드립니다. 받으신 뒤에는 디지털콘텐츠 제공이 시작되어 단순 변심에 의한 청약철회가 제한되지만, 받으신 내용이 안내와 다르거나 오류가 있으면 받은 날부터 3개월 이내(안 날부터 30일 이내)에 환불·재제작을 요청하실 수 있습니다. 1:1 개인 간명은 준비 중이라 예약과 결제를 받지 않습니다. 요청은 butterfly023023@gmail.com 으로 주문번호와 함께 보내 주세요.</p>
         </details>
         <details>
           <summary data-i18n="faq.q8">주문하면서 보낸 개인정보는 어떻게 처리되나요?</summary>
-          <p data-i18n="faq.a8">성함·생년월일시·이메일은 리포트 제작과 발송, 1:1 간명 진행에만 씁니다. 다른 목적으로 쓰거나 제3자에게 넘기지 않고, 발송(간명 완료) 후 3개월(90일) 동안 보관한 뒤 파기합니다. 무료 사주 계산에 입력한 생년월일은 브라우저 밖으로 나가지 않습니다. 후기 한줄평은 별명·이니셜로 소개하는 데 동의하신 경우에만 외부에 소개합니다. 유료 결제 시 결제 정보는 리틀리를 통해 처리됩니다. 자세한 내용은 아래 '환불·개인정보 안내'와 개인정보 처리방침을 확인해 주세요.</p>
+          <p data-i18n="faq.a8">성함·생년월일시·이메일은 리포트 제작과 발송에만 씁니다. 다른 목적으로 쓰거나 제3자에게 넘기지 않고, 발송 후 3개월(90일) 동안 보관한 뒤 파기합니다. 무료 사주 계산에 입력한 생년월일은 브라우저 밖으로 나가지 않습니다. 후기 한줄평은 별명·이니셜로 소개하는 데 동의하신 경우에만 외부에 소개합니다. 유료 결제 정보는 리틀리에서 처리합니다. 자세한 내용은 아래 '환불·개인정보 안내'와 개인정보 처리방침을 확인해 주세요.</p>
         </details>
       </div>
     </div>
   </section>
 
-<section id="notice" class="faq notice">
-  <div class="wrap">
-    <p class="eyebrow">주문 전에</p>
-    <h2>환불·개인정보 안내</h2>
-    <div class="faq-grid">
-
+  <section id="notice" class="faq notice">
+    <div class="wrap">
+      <h2>환불·개인정보 안내</h2>
+      <div class="faq-grid">
       <details>
         <summary>환불·청약철회는 어떻게 되나요?</summary>
         <div class="notice-body">
-          <p>· 소비자는 관련 법령에서 정한 기간과 요건에 따라 청약철회를 요청할 수 있습니다. 일반적인 청약철회 기간은 계약내용에 관한 서면(주문 내용)을 받은 날부터 7일이며, 재화등의 공급이 늦어진 경우에는 공급받거나 공급이 시작된 날부터 7일입니다(전자상거래법 제17조 제1항).</p>
-          <p>· <strong>마스터 리포트(~2027-02-28 15,000원(정가 30,000원))</strong>: 생년월일시로 새로 계산해 사주에 맞춰 엮은 19쪽 PDF(디지털콘텐츠)입니다. PDF를 이메일로 보내드리기 전에는 전액 환불해 드립니다. PDF를 보낸 뒤에는 디지털콘텐츠 제공이 개시되어 단순 변심에 의한 청약철회가 제한됩니다(전자상거래법 제17조 제2항 제5호). 주문 전에 같은 구성의 샘플 리포트 19쪽 전체를 미리 보세요(같은 법 시행령 제21조의2의 시험 사용에 해당. 샘플은 예시 사주 기준이며, 해석과 분량은 사주마다 다릅니다). 샘플은 위 리포트 안내의 <a href="#full">샘플 19쪽 미리 보기</a>에서 바로 열립니다. 2026년 12월 25일 행사로 받으신 리포트는 결제·환불·지연배상이 적용되지 않으며, 계산·표기 오류가 있으면 수령 후 3개월(그 사실을 안 날부터 30일) 이내에 추가 비용 없이 수정·재발송해 드립니다.</p>
-          <p>· <strong>1:1 개인 간명</strong>: 테스트 기간(2027년 2월 28일까지)에는 준비 중이라 예약·결제를 받지 않습니다. 다시 열면 가격·진행 방식·환불 기준을 여기에 먼저 안내합니다.</p>
-          <p>· 받으신 내용이 안내와 다르거나 오류가 있으면, 받으신 날부터 3개월 이내(그 사실을 안 날부터 30일 이내)에 환불·재제작을 요청하실 수 있습니다(전자상거래법 제17조 제3항). 생년월일시를 잘못 적어 다른 사주로 만들어졌다면 정확한 정보를 보내주시면 다시 만들어 드립니다.</p>
-          <p>· 요청 방법: <strong><a href="mailto:butterfly023023@gmail.com">butterfly023023@gmail.com</a></strong>로 주문번호·성함·결제일·결제금액·사유(선택)를 보내주세요. 아래 청약철회 요청서를 쓰시면 편합니다. 메일을 받지 못하셨다면 알려 주세요. 다시 보내드립니다.</p>
+          <p>· <strong>제작 착수 전 전액 환불</strong>해 드립니다. PDF를 받으신 뒤에는 디지털콘텐츠 제공이 시작되어 단순 변심에 의한 청약철회가 제한됩니다(전자상거래법 제17조 제2항 제5호). 이 제한은 주문 화면에서 따로 확인을 받습니다.</p>
+          <p>· 주문 전에 같은 구성의 <a href="../sample_master_report_ko.pdf" target="_blank" rel="noopener">샘플 리포트 전체</a>를 미리 보세요(같은 법 시행령 제21조의2의 시험 사용에 해당). 샘플은 예시 사주 기준이며, 해석과 분량은 사주마다 다릅니다.</p>
+          <p>· 일반적인 청약철회 기간은 계약내용에 관한 서면(주문 내용)을 받은 날부터 7일이며, 재화등의 공급이 늦어진 경우에는 공급받거나 공급이 시작된 날부터 7일입니다(전자상거래법 제17조 제1항).</p>
+          <p>· 받으신 내용이 안내와 다르거나 오류가 있으면, 받으신 날부터 3개월 이내(그 사실을 안 날부터 30일 이내)에 환불·재제작을 요청하실 수 있습니다(전자상거래법 제17조 제3항). 생년월일시를 잘못 적어 다른 사주로 만들어졌다면 정확한 정보를 보내 주세요. 다시 만들어 드립니다.</p>
+          <p>· 요청 방법: <strong><a href="mailto:butterfly023023@gmail.com">butterfly023023@gmail.com</a></strong>로 주문번호·성함·결제일·결제금액·사유(선택)를 보내 주세요. 아래 청약철회 요청서를 쓰시면 편합니다.</p>
           <p>· 환불은 요청을 받은 날부터 3영업일 이내에 결제 취소 등으로 처리합니다. 늦어지면 법에 따라 연 15%의 지연배상금을 드립니다(전자상거래법 제18조 제2항, 같은 법 시행령 제21조의3). 청약철회를 이유로 위약금이나 손해배상을 청구하지 않습니다.</p>
           <p>· 불만·분쟁: 같은 연락처로 접수하면 영업일 기준 2일 이내 회신합니다. 해결되지 않으면 한국소비자원(국번 없이 1372) 또는 전자문서·전자거래분쟁조정위원회에 조정을 신청하실 수 있습니다.</p>
           <p>· 미성년자가 법정대리인의 동의 없이 결제한 경우 본인 또는 법정대리인이 계약을 취소할 수 있습니다. 가족 등 다른 분의 사주는 그분께 알리고 동의를 받아 주문해 주세요(만 14세 미만은 부모님이 주문).</p>
-          <p class="notice-form"><strong>[청약철회·환불 요청서]</strong> 주문번호: __ / 주문자 성함: __ / 결제일: __ / 결제금액: __ / 상품: 마스터 리포트 · 1:1 개인 간명(해당 표시) / 사유(선택): __ / 환불받을 방법: 결제 카드·간편결제 취소 · 기타(__) / 연락처 이메일: __</p>
+          <p>· 1:1 개인 간명은 준비 중이라 예약과 결제를 받지 않습니다.</p>
+          <p class="notice-form"><strong>[청약철회·환불 요청서]</strong> 주문번호: __ / 주문자 성함: __ / 결제일: __ / 결제금액: __ / 상품: 마스터 리포트 / 사유(선택): __ / 환불받을 방법: 결제 카드·간편결제 취소 · 기타(__) / 연락처 이메일: __</p>
         </div>
       </details>
-
       <details>
-        <summary>개인정보는 어떻게 수집·이용하고 파기하나요?</summary>
+        <summary>개인정보는 어떻게 쓰고 언제 지우나요?</summary>
         <div class="notice-body">
           <p>· <strong>무료 사주 계산</strong>: 입력하신 생년월일·출생시간은 브라우저 안에서만 계산하고 서버로 보내거나 저장하지 않습니다.</p>
-          <p>· <strong>2026년 12월 25일 행사 신청 정보</strong>: 새 신청은 받지 않습니다. 이미 신청하신 분의 이름·받을 이메일·사주 정보(성별·양력/음력/윤달·생년월일·출생시간·출생지 시간대·만세력 4주·사주 한 줄 요약)는 리포트 제작과 이메일 발송에만 씁니다. Google Forms(Google LLC, 미국)에 보관하며, 발송 후 90일(3개월)이 지나면 파기합니다. 한줄평 후기는 별명·이니셜과 한줄평만 받고, 외부 소개에 동의하신 경우에만 별명·이니셜로 소개합니다.</p>
-          <p>· <strong>유료 리포트·1:1 간명</strong>: 주문 확인, 결제, 리포트 제작·이메일 발송, 통화 간명 일정 조율·상담, 환불과 고객 응대에만 씁니다. 주문·리포트 제작에 필요한 정보는 계약 이행을 위해 처리하며, 질문·통화 희망 시간대 같은 선택 항목은 동의를 받아 처리합니다.</p>
-          <p>  – 수집 항목: 성함, 성별, 양력/음력(윤달), 생년월일, 출생시간, 출생 도시(해외 출생 시), 이메일, (선택) 질문 1가지·통화 희망 시간대, 간명 상담 내용. 결제 과정에서 리틀리를 통해 이름·휴대폰번호·이메일·결제 정보가 처리됩니다.</p>
-          <p>  – 보유·이용 기간: 리포트 발송 후(1:1 간명은 간명 완료 후) 3개월(90일) 동안 보관하고 그 뒤 지체 없이 파기합니다. 다만 전자상거래법 시행령 제6조에 따라 계약·결제·공급 기록은 5년, 소비자 불만·분쟁 처리 기록은 3년, 표시·광고 기록은 6개월 보관합니다. 리틀리 주문 기록은 리틀리 정책에 따릅니다.</p>
-          <p>  – 제3자 제공: 없습니다. 결제·주문 알림은 리틀리, 결제대행은 ㈜페이플, 12월 25일 행사 신청 정보와 한줄평 후기 보관은 Google Forms(Google LLC), 이메일 발송·보관은 메일 서비스 사업자가 처리합니다.</p>
-          <p>  – 파기 방법: 전자 파일은 복구할 수 없도록 삭제합니다.</p>
-          <p>  – 정보주체의 권리: 열람·정정·삭제·처리 정지를 요청하실 수 있고, 동의는 언제든지 철회하실 수 있습니다. 선택 항목 동의를 거부하실 수 있으나, 필수 정보가 없으면 리포트 제작·발송이나 간명 진행이 어렵습니다.</p>
-          <p>  – 문의·열람·정정·삭제 요청: 개인정보 보호책임자 최영 (<a href="mailto:butterfly023023@gmail.com">butterfly023023@gmail.com</a>)</p>
-          <p>  – 이메일 발송·PDF 잠금: 맞춤 PDF는 <strong>butterfly023023@gmail.com</strong>(보내는 이름: 시우명리 · 명성TCS)에서 보냅니다. 개인정보 보호를 위해 PDF 파일은 <strong>생년월일 6자리(YYMMDD) 비밀번호</strong>로 잠겨 발송됩니다. 주소를 잘못 적으셨거나 메일을 받지 못하셨다면 제목을 [주소수정]으로 하여 <a href="mailto:butterfly023023@gmail.com">butterfly023023@gmail.com</a>에 메일을 보내 주세요. (유료 리틀리 주문은 리틀리 접수 문자에 답장해도 됩니다.)</p>
-          <p>· 무료 가이드(PDF)는 이 사이트에서 바로 받으시며, 가입이나 개인정보 입력이 필요하지 않습니다. 자세한 내용은 <a href="privacy.html">개인정보 처리방침</a>에서 확인하실 수 있습니다.</p>
+          <p>· <strong>주문서 작성</strong>: 적으신 내용은 이 브라우저 탭에만 잠깐 남고(sessionStorage), 탭을 닫거나 '입력한 정보 지우기'를 누르면 사라집니다. 결제 페이지에 직접 붙여 넣기 전에는 저희에게 오지 않습니다.</p>
+          <p>· <strong>유료 리포트</strong>: 성함, 성별, 달력 구분, 생년월일, 출생시간, 이메일, (선택) 고민·일 형태·궁금한 장을 리포트 제작과 발송, 환불, 고객 응대에만 씁니다. 결제할 때 리틀리에서 이름·휴대폰번호·이메일·결제 정보가 처리됩니다.</p>
+          <p>· <strong>보관</strong>: 리포트 발송 후 3개월(90일)이 지나면 지체 없이 파기합니다. 전자상거래법 시행령 제6조에 따라 계약·결제·공급 기록은 5년, 소비자 불만·분쟁 처리 기록은 3년, 표시·광고 기록은 6개월 보관합니다.</p>
+          <p>· <strong>처리하는 곳</strong>: 주문·결제는 리틀리와 ㈜페이플, 이메일 발송·보관은 Gmail(Google LLC, 미국), 한줄평 보관은 Google Forms(Google LLC, 미국)입니다. 제3자에게 제공하지 않습니다.</p>
+          <p>· <strong>PDF 잠금</strong>: 맞춤 PDF는 butterfly023023@gmail.com(보내는 이름: 시우명리 · 명성TCS)에서 보냅니다. 파일은 생년월일 6자리(주민번호 앞자리, 예: 900101)를 비밀번호로 걸어 보내 드립니다. 음력으로 주문하셨다면 적어 주신 음력 날짜 6자리입니다. 메일이 안 왔거나 주소를 잘못 적으셨다면 제목을 [주소수정]으로 하여 같은 주소로 알려 주세요.</p>
+          <p>· 열람·정정·삭제·처리 정지 요청: 개인정보 보호책임자 최영 (<a href="mailto:butterfly023023@gmail.com">butterfly023023@gmail.com</a>). 자세한 내용은 <a href="privacy.html">개인정보 처리방침</a>에 있습니다.</p>
         </div>
       </details>
-
       <details>
         <summary>사업자 정보 · 이용약관</summary>
         <div class="notice-body">
-          <p>상호 명성TCS (브랜드: 시우명리 · 사주팔자) · 대표 최영 · 사업자등록번호 366-11-03183 · <a href="mailto:butterfly023023@gmail.com">butterfly023023@gmail.com</a> · 개인정보 보호책임자 최영 · 사업장 소재지: 인천광역시 연수구 송도과학로 80, 101동 412호(송도동, 송도 AIT센터) · 호스팅서비스 제공자: GitHub, Inc. (GitHub Pages)</p>
-          <p>통신판매업 신고번호: 제2026-인천연수구-3267호</p>
-          <p>가격은 모두 부가세(VAT) 포함 금액입니다. 유료 결제·주문은 리틀리(litt.ly/siumyeongri)에서 이루어지며, 리틀리는 통신판매중개자로서 거래의 당사자가 아닙니다. 주문은 리틀리 결제 페이지에서 하실 수 있습니다. 상품 제공과 거래에 대한 책임은 판매자 명성TCS에 있습니다.</p>
+          <p>상호 명성TCS (브랜드: 시우명리 · 사주팔자) · 대표 최영 · 사업자등록번호 366-11-03183 · 통신판매업 신고번호 제2026-인천연수구-3267호 · 인천광역시 연수구 송도과학로 80, 101동 412호(송도동, 송도 AIT센터) · butterfly023023@gmail.com · 개인정보 보호책임자 최영 · 호스팅 GitHub, Inc. (GitHub Pages)</p>
+          <p>가격은 모두 부가세(VAT) 포함 금액입니다. 유료 결제·주문은 리틀리(litt.ly/siumyeongri)에서 이루어지며, 리틀리는 통신판매중개자로서 거래의 당사자가 아닙니다. 상품 제공과 거래 책임은 판매자 명성TCS에 있습니다.</p>
           <p>상품은 전통 명리 해석에 따른 참고 자료로, 미래의 사건이나 결과를 보장하지 않으며 의료·법률·재정·투자·심리 상담이 아닙니다.</p>
-          <p><a href="terms.html">이용약관</a> · <a href="privacy.html">개인정보 처리방침</a> · <a href="#notice">환불·청약철회 안내</a></p>
+          <p><a href="terms.html">이용약관</a> · <a href="privacy.html">개인정보 처리방침</a></p>
         </div>
       </details>
-
+      </div>
     </div>
-  </div>
-</section>
+  </section>
 </main>
 
-<footer class="site-foot">
-  <div class="wrap foot-grid">
-    <div>
-      <span class="brand-text notranslate" translate="no">SIU MYEONGRI <em>· 사주팔자</em></span>
-      <p class="small" data-i18n-html="foot.tag">네 기둥을 차분히 읽습니다.<br>사주팔자 · 시우명리학 · 인천 · 2026년부터</p>
-      <p class="small foot-guide"><a data-guide href="../ko/siu-saju-2027-free-guide-ko.pdf" target="_blank" rel="noopener" data-i18n="guide.foot">2027 무료 가이드북 (5쪽 PDF) 바로 받기</a></p>
-      <p class="small foot-guide"><a href="iljin/">오늘의 일진 · 월별 일진 달력 (무료)</a></p>
-      <p class="small foot-guide"><a href="column/">명리 칼럼 · 사주와 절기를 읽는 글 (무료)</a></p>
-    </div>
-    <div class="foot-note">
-      <p class="small" data-i18n="foot.disclaimer">사주는 전통 해석 체계입니다. 이 사이트는 사주를 돌아보고 즐기는 용도로 내놓으며, 의료·법률·재정·심리 상담이나 사건 예언으로 내놓지 않습니다. 당신의 삶을 가장 잘 아는 사람은 당신입니다.</p>
-      <p class="small" data-i18n-html="foot.copy">© 2026 <span class="notranslate" translate="no">명성TCS (시우명리 · 사주팔자)</span>. 모든 사주는 브라우저 안에서 계산합니다.</p>
-    </div>
+<footer class="site-foot ko-foot">
+  <div class="wrap">
+    <p class="ko-foot-name">시우명리</p>
+    <p class="ko-foot-links"><a href="#notice">환불 안내</a> <a href="privacy.html">개인정보 처리방침</a> <a href="terms.html">이용약관</a> <a href="mailto:butterfly023023@gmail.com">문의</a></p>
+    <p>상호 명성TCS (브랜드: 시우명리 · 사주팔자) · 대표 최영 · 사업자등록번호 366-11-03183 · 통신판매업 신고번호 제2026-인천연수구-3267호 · 인천광역시 연수구 송도과학로 80, 101동 412호(송도동, 송도 AIT센터) · butterfly023023@gmail.com · 개인정보 보호책임자 최영 · 호스팅 GitHub, Inc. (GitHub Pages)</p>
+    <p>사주는 전통 해석 체계입니다. 돌아보고 즐기는 용도로 내놓으며, 의료·법률·재정·심리 상담이나 사건 예언이 아닙니다.</p>
+    <p>© 2026 명성TCS (시우명리 · 사주팔자)</p>
   </div>
-  <div class="wrap foot-biz-wrap">
-  <p class="small foot-biz">
-    명성TCS · 대표 최영 · 사업자등록번호 366-11-03183 · <a href="mailto:butterfly023023@gmail.com">butterfly023023@gmail.com</a> · 개인정보 보호책임자 최영<br>
-    사업장 소재지: 인천광역시 연수구 송도과학로 80, 101동 412호(송도동, 송도 AIT센터) · 호스팅서비스 제공자: GitHub, Inc. (GitHub Pages)<br>
-    통신판매업 신고번호: 제2026-인천연수구-3267호 · <a href="#notice">환불·청약철회 안내</a> · <a href="privacy.html">개인정보 처리방침</a> · <a href="terms.html">이용약관</a>
-  </p>
-</div>
 </footer>
 
 <script src="../js/vsop-earth.js"></script>
@@ -713,7 +620,6 @@
 <script src="../js/content_ko.js"></script>
 <script src="../js/i18n.js"></script>
 <script src="../js/analytics.js"></script>
-<script src="../js/reviews.js"></script>
 <script src="../js/app.js"></script>
 <script src="../js/email-guard.js"></script>
 </body>

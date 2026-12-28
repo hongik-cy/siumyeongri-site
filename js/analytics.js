@@ -25,7 +25,9 @@
     view_iljin: "ViewContent", iljin_select_stem: "CustomizeProduct", iljin_share_card: "Share",
     iljin_copy_link: "Share", view_mulsang: "ViewContent", generate_lead: "Lead",
     // 2026-12-24 최소 4이벤트: 물상 결과 확인 · 일진 이동 · 신청폼 시작 · 신청 제출(파라미터는 placement 하나뿐)
-    mulsang_complete: "CompleteRegistration", iljin_click: "ViewContent", form_start: "InitiateCheckout", form_submit: "SubmitApplication"
+    mulsang_complete: "CompleteRegistration", iljin_click: "ViewContent", form_start: "InitiateCheckout", form_submit: "SubmitApplication",
+    // 2026-12-28 /ko/order/ 주문서 단계(값은 placement 하나뿐): 시작 · 단계 이동 · 주문 정보 복사 · 리틀리로 이동
+    order_start: "InitiateCheckout", order_step: "ViewContent", order_copy: "AddPaymentInfo", littly_click: "InitiateCheckout"
   };
   var PARAM_KEYS = { method: 1, format: 1, placement: 1, product: 1, utm_source: 1, utm_medium: 1, utm_campaign: 1, utm_content: 1, utm_term: 1 };
   var UTM_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"];
@@ -49,7 +51,8 @@
     "html.siu-consent-on body{padding-bottom:56px !important;}" +
     "html.siu-consent-on{scroll-padding-bottom:64px;}" +
     "@media (min-width:700px){#siu-consent-banner{padding:8px 16px 8px 20px;gap:10px;}#siu-consent-banner .siu-consent-text{font-size:13px;}}" +
-    "@media (max-width:360px){#siu-consent-banner{padding:5px 8px calc(5px + env(safe-area-inset-bottom,0px)) 10px;gap:6px;}#siu-consent-banner .siu-consent-text{font-size:11.5px;}#siu-consent-banner .siu-consent-btn{padding:0 10px;font-size:12.5px;}}";
+    "@media (max-width:420px){#siu-consent-banner{padding:5px 8px calc(5px + env(safe-area-inset-bottom,0px)) 10px;gap:6px;border-radius:10px 10px 0 0;}#siu-consent-banner .siu-consent-text{font-size:12px;}#siu-consent-banner .siu-consent-btn{min-height:34px;padding:0 10px;font-size:12.5px;}}" +
+    "@media (max-width:360px){#siu-consent-banner .siu-consent-text{font-size:11px;}#siu-consent-banner .siu-consent-btn{padding:0 8px;font-size:12px;}}";
   var TOKEN = /^[a-z0-9_.\-]{1,40}$/;
 
   function clean(v) {
@@ -205,7 +208,7 @@
     var p = d.createElement("p");
     p.id = "siu-consent-text";
     p.className = "siu-consent-text";
-    p.textContent = ko ? "방문 통계와 맞춤 안내를 위해 쿠키를 사용합니다." : "We use cookies for analytics & ad measurement.";
+    p.textContent = ko ? "방문 통계와 맞춤 안내에 쿠키를 씁니다." : "We use cookies for analytics & ad measurement.";
     el.appendChild(p);
     el.appendChild(makeConsentButton(d, "siu-consent-deny", ko ? "거부" : "Decline", false));
     el.appendChild(makeConsentButton(d, "siu-consent-allow", ko ? "동의" : "Accept", true));
@@ -272,15 +275,15 @@
         if (/\/ko\/iljin(\/|$)/.test(p)) track("iljin_click", { placement: page });
       }, true);
     }
-    // form_start: 무료 신청 섹션(#order-prep) 안에서 처음 입력칸을 만졌을 때 한 번
-    var prep = d.getElementById("order-prep");
-    if (prep) {
+    // form_start: /ko/ 무료 사주 입력(#cast)에서 처음 입력칸을 만졌을 때 한 번(2026-12-28: #order-prep에는 입력칸이 없다)
+    var cast = /^\/ko\/?(index\.html)?$/.test(path) ? d.getElementById("cast") : null;
+    if (cast) {
       var started = false;
-      prep.addEventListener("focusin", function (ev) {
+      cast.addEventListener("focusin", function (ev) {
         var t = ev.target && ev.target.tagName;
         if (started || !(t === "INPUT" || t === "TEXTAREA" || t === "SELECT")) return;
         started = true;
-        track("form_start", { placement: "order_prep" });
+        track("form_start", { placement: "cast" });
       });
     }
   }

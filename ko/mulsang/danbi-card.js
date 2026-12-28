@@ -292,25 +292,51 @@
       im.src = src;
     });
   }
+  /* 일간 10종 data URL 번들(danbi-assets.js, 1.2MB)은 첫 화면에서 받지 않는다. file://·opaque origin 웹뷰이거나
+     그림 파일을 못 읽을 때만 읽는다(2026-12-28: 첫 결과 3초). */
+  var stemBundlePromise = null;
+  function loadStemBundle() {
+    if (global.DANBI_ASSETS) return Promise.resolve(global.DANBI_ASSETS);
+    if (stemBundlePromise) return stemBundlePromise;
+    stemBundlePromise = new Promise(function (resolve) {
+      try {
+        if (typeof document === 'undefined') { resolve(null); return; }
+        var s = document.createElement('script');
+        s.async = true;
+        s.onload = function () { resolve(global.DANBI_ASSETS || null); };
+        s.onerror = function () { resolve(null); };
+        s.src = 'danbi-assets.js?v=20261226v3';
+        (document.head || document.documentElement).appendChild(s);
+      } catch (e) { resolve(null); }
+    });
+    return stemBundlePromise;
+  }
   /* 일간 10종(v3) — 일주 계산 전 기본값이자 60일주 로딩 실패 시 폴백 */
   function loadStemCharacter(stemIdx) {
     var key = STEM_KEYS[stemIdx] || STEM_KEYS[0];
     var c = imgCache[key];
     if (c && c.status === 'ok') return Promise.resolve(c.img);
     if (c && c.status === 'fail') return Promise.resolve(null);
-    /* data URL(danbi-assets.js)을 먼저 쓴다 — file://·opaque origin 웹뷰에서도 캔버스가 taint 되지 않는다 */
-    var cands = [];
-    if (global.DANBI_ASSETS && typeof global.DANBI_ASSETS[key] === 'string' && global.DANBI_ASSETS[key]) cands.push(global.DANBI_ASSETS[key]);
-    cands.push('assets/danbi_' + key + '.jpg');
-    cands.push('assets/danbi_' + key + '.jpg?r=3');
-    function tryNext(i) {
-      if (i >= cands.length) { imgCache[key] = { status: 'fail' }; return Promise.resolve(null); }
-      return loadImageOnce(cands[i]).then(function (im) {
-        if (im && im.naturalWidth) { imgCache[key] = { status: 'ok', img: im }; return im; }
-        return tryNext(i + 1);
+    function fromBundle() {
+      return loadStemBundle().then(function (B) {
+        if (!B || typeof B[key] !== 'string' || !B[key]) return null;
+        return loadImageOnce(B[key]);
       });
     }
-    return tryNext(0);
+    function fromUrl() {
+      return loadImageOnce('assets/danbi_' + key + '.jpg').then(function (im) {
+        if (im && im.naturalWidth) return im;
+        return loadImageOnce('assets/danbi_' + key + '.jpg?r=3');
+      });
+    }
+    var first = OPAQUE_ORIGIN ? fromBundle : fromUrl, second = OPAQUE_ORIGIN ? fromUrl : fromBundle;
+    return first().then(function (im) {
+      if (im && im.naturalWidth) return im;
+      return second();
+    }).then(function (im) {
+      if (im && im.naturalWidth) { imgCache[key] = { status: 'ok', img: im }; return im; }
+      imgCache[key] = { status: 'fail' }; return null;
+    });
   }
 
   /* 일주 60종 그림 — https에서는 파일(assets/ilju, ~45KB)을 지연 로딩하고,

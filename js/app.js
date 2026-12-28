@@ -76,7 +76,7 @@
   var lunarPick = $("#lunar-pick");
   var lunarY = $("#lunar-y"), lunarM = $("#lunar-m"), lunarD = $("#lunar-d");
 
-  var lastChart = null, lastDates = null, lastErr = null, lastErrVars = null;
+  var lastChart = null, lastDates = null, lastOrder = null, sampleRun = false, lastErr = null, lastErrVars = null;
 
   function setTimeHint() {
     $("#time-hint").textContent = t(unknownBox.checked ? "timeHintUnknown" : "timeHintKnown");
@@ -87,11 +87,12 @@
   // 화면에는 숫자로 바로 치는 칸과 연/월/일 · 시/분 셀렉트를 두어 서로 맞춘다.
   // 숫자 8자리(19700512 · 1970.05.12 · 1970/05/12)면 1970-05-12로 바꿔 넣는다. 브라우저 달력창은 띄우지 않는다.
   var dateFast = $("#date-fast");
-  var dateText = $("#birth-date-text");
+  // /ko/는 숫자 입력 칸 없이 고르는 칸만 쓴다(2026-12-28). 그럴 때는 화면에 없는 칸이 같은 값을 들고 있게 한다.
+  var dateText = $("#birth-date-text") || document.createElement("input");
   var dateErrBox = $("#date-error");
   var selY = $("#birth-y"), selM = $("#birth-m"), selD = $("#birth-d");
   var timeFast = $("#time-fast");
-  var timeText = $("#birth-time-text");
+  var timeText = $("#birth-time-text") || document.createElement("input");
   var timeErrBox = $("#time-error");
   var selH = $("#birth-h"), selMin = $("#birth-min");
   var genderField = $("#gender-field");
@@ -428,7 +429,7 @@
     leapWrap.hidden = !on;
     var lunarHint = $("#lunar-hint");
     if (lunarHint) lunarHint.hidden = !on;
-    dateLabel.setAttribute("for", on ? "lunar-y" : "birth-date-text");
+    dateLabel.setAttribute("for", on ? "lunar-y" : (dateText.id || "birth-y"));
     leapBox.checked = false;   // 토글할 때마다 평달에서 시작한다(윤달은 사용자가 직접 체크)
     if (on) {
       // 양력 칸에 적힌 연·월·일 숫자를 그대로 음력 칸으로 옮긴다 (환산하지 않는다)
@@ -472,7 +473,9 @@
       tzSelect.value = "9";
       updateTzHistNote();
       syncDstBox();
+      sampleRun = true;   // 예시 사주의 날짜는 주문서로 넘기지 않는다
       form.dispatchEvent(new Event("submit", { cancelable: true }));
+      sampleRun = false;
       $("#cast").scrollIntoView({ behavior: "smooth" });
     });
   });
@@ -574,6 +577,13 @@
     chart.dstManual = dstAlready.checked && !dstBox.hidden;
     lastChart = chart;
     lastDates = { basis: basis, solar: { year: y, month: m, day: d }, lunar: lunar };
+    // 주문서(/ko/order/)로 넘길 입력값. 주문 버튼을 누를 때만 sessionStorage에 적는다(주소에는 싣지 않는다).
+    var od = basis === "lunar" ? lunar : lastDates.solar;
+    lastOrder = sampleRun ? null : {
+      v: 1, g: gender === "male" ? "m" : "f", b: basis === "lunar" ? "l" : "s", lp: basis === "lunar" && lunar.leap ? 1 : 0,
+      d: od.year + "-" + pad(od.month) + "-" + pad(od.day), u: unknown ? 1 : 0, t: unknown ? "" : timeInput.value,
+      z: tzSelect.value, n: ""
+    };
     render();
 
     var results = $("#results");
@@ -978,7 +988,9 @@
   }
 
   function renderChapters() {
-    $("#chapter-list").innerHTML = C().CHAPTERS.map(function (ch, i) {
+    var list = $("#chapter-list");   // /ko/에는 리포트 목차 구역이 없다(2026-12-28)
+    if (!list) return;
+    list.innerHTML = C().CHAPTERS.map(function (ch, i) {
       return '<li><span class="num">' + pad(i + 1) + '</span><span><span class="ch-title">' + ch.title +
         '</span><span class="ch-blurb">' + ch.blurb + '</span></span></li>';
     }).join("");
@@ -995,7 +1007,7 @@
       btn.rel = "noopener noreferrer";
     }
     // 샘플 PDF 링크는 결과 화면 유료 CTA(2026-12-21)와 리포트 섹션 두 곳에 있다 — 모두 같은 언어의 샘플로 연결한다.
-    // /ko/ 두 곳 모두 <a>로 열려 ../sample_master_report_ko.pdf(오류 0건 새 샘플 19쪽)를 가리킨다.
+    // /ko/ 두 곳 모두 <a>로 열려 ../sample_master_report_ko.pdf(한글 16쪽 샘플)를 가리킨다.
     $$(".sample-link").forEach(function (a) {
       if (a.tagName !== "A" || a.getAttribute("aria-disabled") === "true") return;
       a.href = siteFile(L.sample);
@@ -1092,6 +1104,13 @@
   // 바로 사주를 세워 결과(#results)로 스크롤하며, 해시와 저장값은 읽자마자 지운다.
   // 해시·저장값이 없으면(일반 방문·기존 해시) 아무 일도 하지 않는다.
   var HANDOFF_KEY = "siumyeongri.saju.prefill";
+
+  // 주문 버튼([data-order-link])을 누르면 방금 세운 사주의 입력값을 주문서가 읽도록 적어 둔다(2026-12-28).
+  document.addEventListener("click", function (ev) {
+    var a = ev.target && ev.target.closest ? ev.target.closest("[data-order-link]") : null;
+    if (!a || !lastOrder) return;
+    try { window.sessionStorage.setItem(HANDOFF_KEY, JSON.stringify(lastOrder)); } catch (e) { /* 저장소가 막히면 주문서에서 새로 받는다 */ }
+  }, true);
 
   function b64urlDecode(s) {
     var b = String(s).replace(/-/g, "+").replace(/_/g, "/");

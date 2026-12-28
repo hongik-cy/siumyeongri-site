@@ -3,20 +3,28 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>오늘의 일진 · 월별 일진 달력 · 내 일간 한 줄 운세 | 시우명리학</title>
+<title>오늘의 일진 · 월별 일진 달력 · 내 일간 한 줄 운세 | 시우명리</title>
 <meta name="description" content="오늘의 년주·월주·일주와 절기 디데이, 내 일간 기준 한 줄 운세, 월별 일진 달력을 무료로 봅니다. 서버 없이 브라우저 안에서만 계산합니다.">
-<meta property="og:title" content="오늘의 일진 · 월별 일진 달력 | 시우명리학">
-<meta property="og:description" content="오늘의 일주와 내 일간 기준 한 줄 운세. 《자평진전》 격국론 기반 시우명리학의 무료 일진.">
+<meta property="og:title" content="오늘의 일진 · 월별 일진 달력 | 시우명리">
+<meta property="og:description" content="오늘의 일주와 내 일간 기준 한 줄 운세. 《자평진전》 격국론 기반 시우명리의 무료 일진.">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://siumyeongri.com/ko/iljin/">
 <meta property="og:image" content="https://siumyeongri.com/ko/mulsang/og-mulsang-ko.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="오늘의 일진 · 월별 일진 달력 | 시우명리">
+<meta name="twitter:description" content="오늘의 일주와 내 일간 기준 한 줄 운세. 《자평진전》 격국론 기반 시우명리의 무료 일진.">
+<meta name="twitter:image" content="https://siumyeongri.com/ko/mulsang/og-mulsang-ko.png">
 <link rel="canonical" href="https://siumyeongri.com/ko/iljin/">
+<link rel="alternate" hreflang="ko" href="https://siumyeongri.com/ko/iljin/">
+<link rel="alternate" hreflang="x-default" href="https://siumyeongri.com/ko/iljin/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2317150F'/%3E%3Ctext x='32' y='44' font-size='34' font-family='serif' text-anchor='middle' fill='%23C8A97E'%3E%E5%9B%9B%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="../../css/style.css">
 <style>
-.ij-body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); overflow-x: hidden; }
+.ij-body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); overflow-x: hidden;
+  --ink-faint: #5F5646; --earth: #7F6431; --metal: #5A626B; }   /* 작은 글자 대비 4.5:1 이상(2026-12-28) */
 .ij-wrap { max-width: 640px; margin: 0 auto; padding: 20px 16px 48px; }
 .ij-top { display: flex; justify-content: space-between; align-items: center; font-size: 14px; margin-bottom: 18px; }
 .ij-top a { color: var(--ink-soft); text-decoration: none; }
@@ -44,7 +52,7 @@
 .ij-stem .h { display: block; font-family: var(--serif); font-size: 20px; line-height: 1.1; }
 .ij-stem .k { display: block; font-size: 12px; color: var(--ink-soft); }
 .ij-stem[aria-pressed="true"] { background: var(--vermilion); border-color: var(--vermilion); color: #fff; }
-.ij-stem[aria-pressed="true"] .k { color: #fff; }
+.ij-stem[aria-pressed="true"] .k, .ij-stem[aria-pressed="true"] .h { color: #fff; }
 .ij-birth { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 4px; }
 .ij-birth input { font: inherit; padding: 9px 10px; border: 1px solid var(--line); border-radius: 8px; background: #fff; min-width: 0; flex: 1 1 150px; color: var(--ink); }
 .ij-btn { font: inherit; display: inline-block; padding: 11px 16px; border-radius: 8px; border: 1px solid var(--vermilion); background: var(--vermilion); color: #fff; text-decoration: none; text-align: center; cursor: pointer; font-weight: 600; }
@@ -124,7 +132,7 @@
 </head>
 <body class="ij-body">
 <div class="ij-wrap">
-  <div class="ij-top"><a class="ij-brand" href="../">시우명리학</a><a href="../">무료 사주 계산기</a></div>
+  <div class="ij-top"><a class="ij-brand" href="../">시우명리</a><a href="../">무료 사주 계산기</a></div>
   <h1 class="ij-h1">오늘의 일진</h1>
   <p class="ij-lead">서울(KST) 기준 오늘의 년주·월주·일주를 세고, 내 일간과 맞대어 한 줄로 읽습니다. 모든 계산은 이 브라우저 안에서 끝납니다.</p>
 
@@ -175,7 +183,7 @@
     <h2 class="ij-h2" id="h-cta">내 사주도 이어서 보기</h2>
     <div class="ij-cta">
       <div><p>① 오늘 일진 위에 내 날씨를 올려 봅니다. 3D 단비와 계절 구슬이 열립니다.</p><a class="ij-btn alt main" style="display:block" href="../mulsang/" data-track="view_mulsang" data-handoff="mulsang">내 3D 단비 · 계절 구슬 열어 보기</a></div>
-      <div><p>② 월령에서 용신을 세우고 대운까지 읽은 열아홉 쪽 PDF입니다.</p><a class="ij-btn main" style="display:block" href="../#order-prep" data-track="generate_lead" data-handoff="ko">19쪽 정밀 리포트 안내</a></div>
+      <div><p>② 월령에서 용신을 세우고 10년 대운까지 읽는 16쪽 PDF입니다.</p><a class="ij-btn main" style="display:block" href="../order/" data-track="generate_lead" data-handoff="ko">16쪽 내 사주 리포트 보기</a></div>
     </div>
     <p class="ij-note" id="ij-handoff-note">생년월일을 넣고 눌렀다면 이 탭 안에서만 잠깐 넘겨 다시 적지 않게 합니다. 주소창과 서버에는 남기지 않습니다.</p>
   </section>
@@ -185,7 +193,7 @@
     <summary>풀이 기준과 한계</summary>
     <p>월운은 절기 기준으로 바뀌고, 일진은 60갑자가 하루에 한 칸씩 도는 순환이라 100% 단정할 수 없다. 이 풀이는 일간과 일진 간지의 십성·12운성·합충만 읽은 가벼운 참고용이다.</p>
     <p>절기는 태양 황경(VSOP87D)으로 계산한 서울 시각이고, 월주는 그날 정오 기준이다. 절기가 바뀌는 날은 절기 시각 앞뒤로 월주가 갈린다.</p>
-    <p>일주는 자정(00:00)에 바뀐다. 생년월일로 찾은 일간은 자정 기준이라 23시대 출생과 서머타임(1948~51·55~60·87~88년) 시기는 따로 보정하지 않았다. 정확한 길흉은 년·월·시 전체와 투간·대운까지 보고 용신·상신을 세워야 달라진다. 일진 격국 칸은 일주·월주 두 기둥만 쓴 간이판이다.</p>
+    <p>일주는 자정(00:00)에 바뀐다. 이 칸은 태어난 시각을 묻지 않는다. 자정 직후(서머타임이 있던 해에는 새벽 2시 전)에 태어난 분은 서머타임·옛 표준시·서울 경도를 보정하는 <a href="../">무료 사주</a>와 일주가 하루 다르게 나오기도 하니, 거기서 시각까지 넣어 확인하면 된다. 정확한 길흉은년·월·시 전체와 투간·대운까지 보고 용신·상신을 세워야 달라진다. 일진 격국 칸은 일주·월주 두 기둥만 쓴 간이판이다.</p>
   </details>
 </div>
 
@@ -304,7 +312,7 @@
       '<ul class="ij-lines">' + sixth + '</ul>' + geukBlock(P) + loveBlock(P) + spiceBlock(P) +
       '<p class="ij-quote">“' + esc(last.sentence) + '”</p>' +
       '<p class="ij-next">내일은 <b>' + nx.han + '(' + nx.kr + ')일</b> · ' + GOD_KR[ng] + ' — ' + C.NEXT_KEY[ng] + '</p>' +
-      '<p class="ij-bridge">일진 한 줄은 격국 위에 얹는 가벼운 참고입니다. 정확한 길흉은 년·월·시 전체와 대운까지 본 19쪽 리포트에서 가립니다.</p>';
+      '<p class="ij-bridge">일진 한 줄은 격국 위에 얹는 가벼운 참고입니다. 정확한 길흉은 년·월·시 전체와 대운까지 본 16쪽 리포트에서 가립니다.</p>';
   }
 
   // 격국 1차 필터: 내 일주×월주 칸의 엔진 라벨(용·상·기)에 오늘 일진을 대 본다.
@@ -320,7 +328,7 @@
       (f.tag ? '<p><span class="tag">변동 태그 · ' + esc(f.tag.name) + '</span>' + esc(f.tag.text) + '</p>' : '') +
       (f.inner ? '<p>' + esc(f.inner) + '</p>' : '') +
       (jh ? '<p>' + esc(jh) + '</p>' : '') +
-      '<p class="ij-note">월령·일주 기준 간이 격국 용신 — 투간·대운까지 교차 검증한 전체 구조는 19쪽 리포트에서 봅니다.</p></div>';
+      '<p class="ij-note">월령·일주 기준 간이 격국 용신 — 투간·대운까지 교차 검증한 전체 구조는 16쪽 리포트에서 봅니다.</p></div>';
   }
   // 오늘의 애정운 · 만남 힌트: 격국 점수와 섞지 않는 별도 소카드.
   // 관계 상태 탭(솔로/썸/연애 중)은 메모리에만 두고 기본 '솔로' — 저장·전송하지 않는다.
@@ -463,7 +471,7 @@
     birth = { y: sy, m: sm, d: sd, gender: $("ij-bg").value, yearBranch: yr.branch, dayBranch: idx % 12, dayIdx: idx, monthIdx: C.idx60(mp.stem, mp.branch) };
     setStem(idx % 10, "birth");
     loadGK(function () { renderCard(); });
-    msg.textContent = r.note + "내 일간은 " + S.STEMS[idx % 10].han + "(" + STEM_KR[idx % 10] + ") " + EL_KR[S.STEMS[idx % 10].element] + "입니다. 입력한 생년월일은 저장하지 않았습니다. 자정 기준 일주이며, 23시대 출생과 서머타임 시기는 따로 보정하지 않았습니다.";
+    msg.textContent = r.note + "내 일간은 " + S.STEMS[idx % 10].han + "(" + STEM_KR[idx % 10] + ") " + EL_KR[S.STEMS[idx % 10].element] + "입니다. 입력한 생년월일은 저장하지 않았습니다. 시각은 묻지 않아, 자정 직후(서머타임 해에는 새벽 2시 전)에 태어난 분은 무료 사주와 일주가 하루 다르게 나오기도 합니다.";
   };
 
   // 단비(/ko/mulsang/)에서 건너온 양력 생일·성별을 이 탭의 sessionStorage에서 한 번만 읽어
@@ -575,8 +583,8 @@
         sessionStorage.setItem("siuseason.unknown", "1");
         sessionStorage.setItem("siuseason.basis", "solar");
         if (birth.gender) sessionStorage.setItem("siuseason.gender", birth.gender === "f" ? "female" : "male");
-      } else if (kind === "ko" && birth.gender) {
-        sessionStorage.setItem("siumyeongri.saju.prefill", JSON.stringify({ v: 1, g: birth.gender, b: "s", lp: 0, d: dt, t: "", u: 1, n: "", z: "9" }));
+      } else if (kind === "ko") {   // 주문서(/ko/order/)로. 시각은 여기서 묻지 않았으므로 '모름'이 아니라 빈 값으로 넘긴다
+        sessionStorage.setItem("siumyeongri.saju.prefill", JSON.stringify({ v: 1, g: birth.gender, b: "s", lp: 0, d: dt, t: "", u: 0, n: "", z: "9" }));
       }
     } catch (err) { /* 저장소가 막힌 인앱 브라우저는 평소 링크로 간다 */ }
   }

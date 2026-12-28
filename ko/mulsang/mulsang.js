@@ -443,9 +443,9 @@
     var cta = el('div', 'ms3-cta');
     cta.appendChild(el('p', 'ms3-cta-text', en
       ? 'Want your full 8-character reading, hidden imagery, and a custom 1:1 3D portrait?'
-      : '내 8글자 전체에 담긴 숨은 물상·조후 빛과 1:1 맞춤 3D 그림, 자세한 간명은?'));
-    var ctaLink = el('a', 'ms3-cta-btn', en ? 'Explore the Full Report →' : '정밀 사주 리포트 보기 →');
-    ctaLink.href = en ? 'https://siumyeongri.com/' : 'https://siumyeongri.com/ko/';
+      : '내 8글자 전체와 10년 대운을 읽는 PDF 리포트가 있어요.'));
+    var ctaLink = el('a', 'ms3-cta-btn', en ? 'Explore the Full Report →' : '내 사주 리포트 보기 →');
+    ctaLink.href = en ? 'https://siumyeongri.com/' : 'https://siumyeongri.com/ko/order/';
     ctaLink.id = 'ms3-cta-link';
     cta.appendChild(ctaLink);
     container.appendChild(cta);
