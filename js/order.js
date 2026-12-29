@@ -12,7 +12,8 @@
   var L = global.KoreanLunar, S = global.Saju;
 
   // 리포트 쪽수·가격은 여기 한 곳에서만 정한다. build/make_ko_page.js가 읽어 /ko/·/ko/order/에 넣는다.
-  var PAGES = 16, PRICE = 15000, LIST_PRICE = 30000;
+  // 손님에게 보이는 쪽수는 개인별 맞춤 15~19쪽(PAGE_RANGE). PAGES는 샘플·생성기 기준 쪽수다.
+  var PAGES = 16, PAGE_RANGE = "15~19", PRICE = 15000;
 
   function pad(n) { return (n < 10 ? "0" : "") + n; }
   function oneLine(s, max) {
@@ -119,7 +120,7 @@
     } catch (e) { return null; }
   }
 
-  global.SiuOrder = { PAGES: PAGES, PRICE: PRICE, LIST_PRICE: LIST_PRICE, orderText: orderText, dateError: dateError, emailOk: emailOk, emailFix: emailFix, fromPrefill: fromPrefill, fromHash: fromHash, firstMissing: firstMissing, timeError: timeError, oneLine: oneLine };
+  global.SiuOrder = { PAGES: PAGES, PAGE_RANGE: PAGE_RANGE, PRICE: PRICE,orderText: orderText, dateError: dateError, emailOk: emailOk, emailFix: emailFix, fromPrefill: fromPrefill, fromHash: fromHash, firstMissing: firstMissing, timeError: timeError, oneLine: oneLine };
   if (!global.document || !global.document.getElementById("od-chat")) return;
 
   // ------------------------------------------------------------------ 화면
