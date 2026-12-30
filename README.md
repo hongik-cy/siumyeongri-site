@@ -13,6 +13,6 @@ js/app.js             UI + chart picker
 js/content.js         English copy
 js/saju-engine.js     four-pillar engine
 js/vsop-earth.js      solar longitude (VSOP87)
-sample_master_report.pdf   18-page sample report
+sample_master_report.pdf   sample report
 CNAME                 custom domain (siumyeongri.com)
 ```
