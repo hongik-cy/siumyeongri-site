@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Siu Myeongri · Saju calculator (English)</title>
+<link rel="canonical" href="https://siumyeongri.com/">
+<script>
+/* /en/ 은 없는 주소(404)였다. 영어 첫 화면은 / 이다. lang=en 을 붙여 전에 한국어를 고른 사람도 영어를 보게 하고,
+   주소의 나머지 값(utm 등)과 #위치는 그대로 가져간다. */
+(function () {
+  var rest = location.search.replace(/^\?/, "").split("&").filter(function (p) { return p && p.split("=")[0] !== "lang"; });
+  location.replace("../?" + ["lang=en"].concat(rest).join("&") + location.hash);
+})();
+</script>
+<meta http-equiv="refresh" content="0; url=../?lang=en">
+</head>
+<body>
+<!-- 대역: 영어 첫 화면은 siumyeongri.com 입니다. -->
+<p>The English page is at <a href="../?lang=en">siumyeongri.com</a>.</p>
+</body>
+</html>
