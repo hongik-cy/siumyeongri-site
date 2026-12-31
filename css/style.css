@@ -1235,11 +1235,12 @@ html[lang="ko"] .buy .sample-link.is-locked::after { content: none; }
 .apply-keywords, .apply-eta, .apply-echo, .apply-echo-fix { margin: 0 0 .45rem; font-size: .84rem; line-height: 1.6; color: var(--ink); word-break: keep-all; overflow-wrap: anywhere; }
 .apply-echo-fix { font-size: .78rem; color: var(--ink-soft); }
 
-/* ── /ko/ 상단 후기 슬롯 (2026-12-25) — hidden이면 공간도 차지하지 않는다 ── */
+/* ── /ko/ 공개 후기 (2026-12-31, 한줄평 남기기 바로 위) — hidden이면 공간도 차지하지 않는다 ── */
 .review-slot[hidden] { display: none; }
-.review-slot { padding: 1.6rem 0 .4rem; }
-.review-slot-title { margin: 0 0 .9rem; font-size: 1.05rem; text-align: center; }
-.review-slot-list { list-style: none; margin: 0; padding: 0; display: grid; gap: .8rem; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
-.review-slot-card { padding: .9rem 1rem; border: 1px solid var(--gold-soft); border-radius: 10px; background: #fff; }
-.review-slot-text { margin: 0 0 .4rem; font-size: .92rem; line-height: 1.6; color: var(--ink); word-break: keep-all; overflow-wrap: anywhere; }
-.review-slot-who { margin: 0; font-size: .78rem; color: var(--ink-faint); }
+.review-slot { margin: 1.1rem 0 1rem; }
+.review-slot-title { margin: 0 0 .75rem; font-size: 1.3rem; font-weight: 700; }
+.review-slot-list { list-style: none; margin: 0; padding: 0; display: grid; gap: .6rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
+.review-slot-card { display: flex; flex-direction: column; align-items: flex-start; padding: .85rem 1rem; border: 1px solid var(--gold-soft); border-radius: 14px; background: #fff; }
+.review-slot-badge { margin: 0 0 .45rem; padding: .05rem .55rem; border-radius: 999px; background: var(--paper-3); font-size: .8125rem; line-height: 1.5; color: var(--ink-2); }
+.review-slot-text { margin: 0 0 .5rem; font-size: .9375rem; line-height: 1.65; color: var(--ink); word-break: keep-all; overflow-wrap: anywhere; }
+.review-slot-who { margin: auto 0 0; font-size: .8125rem; color: var(--ink-faint); }

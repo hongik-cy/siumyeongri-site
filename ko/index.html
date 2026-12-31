@@ -339,11 +339,11 @@
       <aside class="results-guide" aria-labelledby="results-guide-title">
         <div class="results-guide-copy">
           <p class="eyebrow" data-i18n="rguide.eyebrow">무료 · 2027 가이드</p>
-          <h3 id="results-guide-title" data-i18n="rguide.title">한 해 앞을 다섯 쪽으로</h3>
+          <h3 id="results-guide-title" data-i18n="rguide.title">한 해 앞을 미리 보기</h3>
           <p data-i18n-html="rguide.body">2027 무료 가이드는 정미(<span class="notranslate" translate="no">丁未</span>), 붉은 양의 해를 읽습니다. 그해가 사주에 묻는 것, 년주로 한 해를 읽는 법, 신살 하나(화개 <span class="notranslate" translate="no">華蓋</span>) 맛보기, 그리고 해가 바뀌기 전에 써 보는 워크시트를 담았습니다.</p>
-          <p class="results-guide-note" data-i18n="rguide.note">버튼을 누르면 5쪽 PDF가 바로 열립니다. 가입도 이메일도 필요 없고, 위에서 넣은 생년월일은 보내지 않습니다.</p>
+          <p class="results-guide-note" data-i18n="rguide.note">버튼을 누르면 PDF가 바로 열립니다. 가입도 이메일도 필요 없고, 위에서 넣은 생년월일은 보내지 않습니다.</p>
         </div>
-        <a class="btn results-guide-btn" data-guide href="../ko/siu-saju-2027-free-guide-ko.pdf" target="_blank" rel="noopener" data-i18n="rguide.btn">무료 5쪽 가이드 PDF 바로 받기</a>
+        <a class="btn results-guide-btn" data-guide href="../ko/siu-saju-2027-free-guide-ko.pdf" target="_blank" rel="noopener" data-i18n="rguide.btn">무료 가이드 PDF 바로 받기</a>
       </aside>
 
     </div>
@@ -386,7 +386,7 @@
         <li><a href="mulsang/"><b>내 단비 찾기</b><span>생일로 만나는 계절 캐릭터</span></a></li>
         <li><a href="iljin/"><b>오늘의 일진</b><span>오늘 하루 한 줄과 달력</span></a></li>
         <li><a href="column/"><b>명리 칼럼</b><span>2027년은 언제 시작할까</span></a></li>
-        <li><a data-guide href="../ko/siu-saju-2027-free-guide-ko.pdf" target="_blank" rel="noopener"><b>2027 가이드</b><span>5쪽 PDF, 가입 없이</span></a></li>
+        <li><a data-guide href="../ko/siu-saju-2027-free-guide-ko.pdf" target="_blank" rel="noopener"><b>2027 가이드</b><span>PDF, 가입 없이</span></a></li>
       </ul>
     </div>
   </section>
@@ -488,6 +488,10 @@
     </div>
   </section>
       </details>
+      <section id="review-slot" class="review-slot" aria-labelledby="review-slot-title" data-src="reviews.json" hidden>
+        <h2 id="review-slot-title" class="review-slot-title">실제 후기</h2>
+        <ul id="review-slot-list" class="review-slot-list"></ul>
+      </section>
       <details id="review-line">
         <summary>리포트를 받으셨다면, 한줄평 남기기</summary>
         <form id="review-form" class="review-form" novalidate>
@@ -623,5 +627,6 @@
 <script src="../js/analytics.js"></script>
 <script src="../js/app.js"></script>
 <script src="../js/email-guard.js"></script>
+<script src="../js/reviews.js"></script>
 </body>
 </html>
